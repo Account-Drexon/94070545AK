@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardro X Pro | Account Gateway</title>
+    <title>Cardro X Pro</title>
     <style>
         :root {
             --bg-color: #0a0a0c;
@@ -1825,6 +1825,174 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time-Based Greeting Toast</title>
+  <style>
+    /* Basic page styling */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+
+    /* Toast container positioned at the top-right */
+    .toast {
+      position: fixed;
+      top: 100px;
+      right: 24px;
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 340px;
+      z-index: 1000;
+      
+      /* Initial hidden state for smooth slide-in */
+      opacity: 0;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    /* Active state that brings the toast onto the screen */
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .toast-content {
+      flex: 1;
+    }
+
+    .toast-title {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 16px;
+      margin: 0 0 4px 0;
+    }
+
+    .toast-subtitle {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    /* Close button styling */
+    .toast-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .toast-close:hover {
+      color: #ffffff;
+    }
+
+    .replay-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification Element -->
+  <div id="greetingToast" class="toast" role="status" aria-live="polite">
+    <div id="toastIcon" class="toast-icon"></div>
+    <div class="toast-content">
+      <p id="toastTitle" class="toast-title">Hello, Drexon!</p>
+      <p id="toastSubtitle" class="toast-subtitle">Welcome to Cardro X Pro</p>
+    </div>
+    <but class="6" onclick="hideToast()" aria-label="Close notification">&times;</button>
+  </div>
+
+  <script>
+    let hideTimeout;
+
+    function getGreetingData() {
+      const currentHour = new Date().getHours();
+
+      if (currentHour >= 5 && currentHour < 12) {
+        return {
+          title: "Good morning, Drexon!",
+          subtitle: "Hope your day is off to a great start.",
+          icon: "☀️"
+        };
+      } else if (currentHour >= 12 && currentHour < 18) {
+        return {
+          title: "Good afternoon, Drexon!",
+          subtitle: "Thanks for stopping by today.",
+          icon: "🌤️"
+        };
+      } else {
+        return {
+          title: "Good evening, Drexon!",
+          subtitle: "We are glad to have you here tonight.",
+          icon: "🌙"
+        };
+      }
+    }
+
+    function showGreetingToast() {
+      const toast = document.getElementById("greetingToast");
+      const titleEl = document.getElementById("toastTitle");
+      const subtitleEl = document.getElementById("toastSubtitle");
+      const iconEl = document.getElementById("toastIcon");
+
+      // Update text and icon based on current hour
+      const greeting = getGreetingData();
+      titleEl.textContent = greeting.title;
+      subtitleEl.textContent = greeting.subtitle;
+      iconEl.textContent = greeting.icon;
+
+      // Clear any existing timer if triggered multiple times
+      clearTimeout(hideTimeout);
+
+      // Show the toast
+      toast.classList.add("show");
+
+      // Automatically hide after 5 seconds (5000ms)
+      hideTimeout = setTimeout(() => {
+        hideToast();
+      }, 10000);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById("greetingToast");
+      toast.classList.remove("show");
+    }
+
+    // Trigger the toast automatically when the page finishes loading
+    window.addEventListener("DOMContentLoaded", () => {
+      // Small 300ms delay so the user sees the slide-in animation smoothly
+      setTimeout(showGreetingToast, 300);
+    });
+  </script>
+
+</body>
+</html>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -2056,23 +2224,23 @@ const botResponses = [
   },
   {
     keywords: ['policy', 'key', 'activation', 'activate'],
-    message: '❌<span style="font-weight:bold; color:#FFFFFF;">ACTIVATION POLICY:</span> The requested account profile or administrative action is restricted to verified accounts. For security and verification purposes, unauthorized access attempts are restricted.' + getTimestamp()
+    message: '♻️<span style="font-weight:bold; color:#FFFFFF;">ACTIVATION POLICY:</span> The requested account profile or administrative action is restricted to verified accounts. For security and verification purposes, unauthorized access attempts are restricted.' + getTimestamp()
   },
   {
     keywords: ['human', 'agent', 'person', 'support', 'help'],
-    message: '👋<span style="font-weight:bold; color:#FFFFFF;">ROUTING INQUIRY:</span> Your conversation is being transferred to a live support representative. Our team typically responds within 15 minutes. Thank you for your patience.' + getTimestamp()
+    message: '⚡<span style="font-weight:bold; color:#FFFFFF;">ROUTING INQUIRY:</span> Your conversation is being transferred to a live support representative. Our team typically responds within 15 minutes. Thank you for your patience.' + getTimestamp()
   },
   {
     keywords: ['error', 'bug', 'broken', 'fail', 'issue'],
-    message: '🛠️ <span style="font-weight:bold; color:#FFFFFF;">SYSTEM ALERT:</span> An unexpected issue was detected, and diagnostic logs have been automatically captured. To help us expedite a resolution, please reply with any visible error codes or steps to reproduce the issue.' + getTimestamp()
+    message: '🛠️<span style="font-weight:bold; color:#FFFFFF;">SYSTEM ALERT:</span> An unexpected issue was detected, and diagnostic logs have been automatically captured. To help us expedite a resolution, please reply with any visible error codes or steps to reproduce the issue.' + getTimestamp()
   },
   {
-    keywords: ['please', 'drexon', '94070545AK'],
+    keywords: ['status', 'drexon', '94070545ak'],
     message: '⚡<span style="font-weight:bold; color:#FFFFFF;">ACCOUNT STATUS:</span> To help us expedite a resolution, send: USER ID /ACCOUNT STATUS to get your status.' + getTimestamp()
   },
   {
-    keywords: ['status', 'Account'],
-    message: '⛑️<span style="font-weight:bold; color:#7C3AED;">ACCOUNT DIAGNOSTICS:</span> An anomaly has been recorded in our system logs. To accelerate troubleshooting, please provide the specific exception code or a brief summary of the action that caused the failure.' + getTimestamp()
+    keywords: ['please', 'help'],
+    message: '⛑️<span style="font-weight:bold; color:#7C3AED;">ACCOUNT DIAGNOSTICS:</span> An anomaly has been recorded in our system logs. To accelerate troubleshooting, please provide the specific exception code or a brief summary of the action that caused the failure. Our team typically responds within 15 minutes.' + getTimestamp()
   }
   ];
     // Load persistent state from localStorage on page load
