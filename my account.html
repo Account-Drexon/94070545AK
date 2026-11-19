@@ -134,6 +134,13 @@
             --border: #cbd5e1;
             --bg-light: #f8fafc;
         }
+        .no-copy {
+      -webkit-user-select: none; /* Safari */
+      -moz-user-select: none;    /* Firefox */
+      -ms-user-select: none;     /* IE/Edge */
+      user-select: none;         /* Standard */
+      cursor: pointer;
+    }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -310,7 +317,13 @@
             <!-- Interactivity Control Dock -->
             <div class="legal-action-bar">
                 <button class="legal-btn legal-btn-decline" onclick="window.location.href='index.html'">Decline</button>
-                <button class="legal-btn legal-btn-accept" onclick="executeCloseModal()">Accept & Continue</button>
+                <button 
+  class="legal-btn legal-btn-accept no-copy" 
+  onclick="executeCloseModal(); window.location.href='https://account-drexon.github.io/Cardro.End-User-License-Agreement/';"
+  oncontextmenu="return false;"
+  ondragstart="return false;">
+  Accept &amp; Continue
+</button>
             </div>
 
         </div>
@@ -902,8 +915,8 @@
         gap: 100px;
         
         /* Slide-in & Fade animation */
-        animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
-                   fadeOut 0.3s ease forwards 2.7s; 
+animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+           fadeOut 0.3s ease forwards 9.7s;
     }
 
     /* Style variant for destructive/logout actions */
@@ -937,28 +950,145 @@
 </head>
 <body>
 
-    <!-- Main Navigation Container -->
-    <div class="profile-container">
-        <button class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
-        
-            <div class="avatar"><svg xmlns="http://www.w3.org/2000/svg" width="50.0" height="50.0" viewBox="0 0 40.0 40.0">
-  <g>
-    <path d="M20 38.7515C30.3562 38.7515 38.7516 30.3562 38.7516 20C38.7516 9.64377 30.3562 1.24841 20 1.24841C9.64383 1.24841 1.24847 9.64377 1.24847 20C1.24847 30.3562 9.64383 38.7515 20 38.7515Z" fill="#000000" stroke="#4F4C4D" stroke-width="1.0" />
-    <path d="M13.0645 22.2285H19.8618L15.2413 34.5326L27.3065 18.1985H20.5091L25.0998 5.87207L13.0645 22.2285Z" fill="#FFCC00" stroke="#4F4C4D" stroke-width="1.0" />
+    <style>
+  .profile-container {
+    display: inline-block;
+    position: relative;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+    .profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 10px;
+    background-color: #141414;
+    color: #ffffff;
+    border: 1.5px solid #333333;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    /* Removes the default blue tap flash and click outline */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    user-select: none;
     
-    <!-- Rotates 360 degrees around the center (20, 20) every 2 seconds -->
-    <animateTransform
-      attributeName="transform"
-      type="rotate"
-      from="0 20 20"
-      to="360 20 20"
-      dur="2s"
-      repeatCount="indefinite" />
-  </g>
-</svg>
+    transition: 
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.2s ease;
+  }
+
+  /* Keeps a clean gold outline ONLY for keyboard (Tab) users */
+  .profile-btn:focus-visible {
+    outline: 2px solid #FFCC00;
+    outline-offset: 3px;
+  }
+
+    
+    /* Smooth spring-like transition for hover and press */
+    transition: 
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.2s ease;
+  }
+
+  /* Subtle light sweep effect across the button */
+  .profile-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 204, 0, 0.2),
+      transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+  }
+
+  /* HOVER STATE: Lifts up, glows gold, and triggers the light sweep */
+  .profile-btn:hover {
+    transform: translateY(-2px);
+    border-color: #FFCC00;
+    background-color: #1c1c1c;
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.25);
+  }
+
+  .profile-btn:hover::before {
+    left: 150%;
+  }
+
+  /* PRESSED (ACTIVE) STATE: Snaps down with an intense electric surge */
+  .profile-btn:active {
+    transform: translateY(2px) scale(0.96);
+    background-color: #292200; /* Deep golden-black tint */
+    border-color: #FFE066;
+    color: #FFCC00;
+    /* Tight inner and outer electric glow */
+    box-shadow: 
+      0 0 12px rgba(255, 204, 0, 0.6),
+      inset 0 0 10px rgba(255, 204, 0, 0.35);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  /* Avatar container alignment */
+  .avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    transition: transform 0.25s ease;
+  }
+
+  .avatar svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Slightly enlarges the badge on hover, shrinks slightly on press */
+  .profile-btn:hover .avatar {
+    transform: scale(1.08);
+  }
+
+  .profile-btn:active .avatar {
+    transform: scale(0.92);
+  }
+</style>
+
+<!-- Main Navigation Container -->
+<div class="profile-container">
+  <button class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="50.0" height="50.0" viewBox="0 0 40.0 40.0">
+        <g>
+          <path d="M20 38.7515C30.3562 38.7515 38.7516 30.3562 38.7516 20C38.7516 9.64377 30.3562 1.24841 20 1.24841C9.64383 1.24841 1.24847 9.64377 1.24847 20C1.24847 30.3562 9.64383 38.7515 20 38.7515Z" fill="#000000" stroke="#4F4C4D" stroke-width="1.0" />
+          <path d="M13.0645 22.2285H19.8618L15.2413 34.5326L27.3065 18.1985H20.5091L25.0998 5.87207L13.0645 22.2285Z" fill="#FFCC00" stroke="#4F4C4D" stroke-width="1.0" />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 20 20"
+            to="360 20 20"
+            dur="2s"
+            repeatCount="indefinite" />
+        </g>
+      </svg>
+    </div>
+    <span>Account Verification Status</span>
+  </button>
 </div>
-            <span>Account Verification Status</span>
-        </button>
+
 
         <div class="profile-card" id="profileCard">
   <div>
@@ -1021,9 +1151,10 @@
     toast.textContent = message;
     toastContainer.appendChild(toast);
 
+    // Changed from 5000 (5 seconds) to 10000 (10 seconds)
     setTimeout(() => {
       toast.remove();
-    }, 5000);
+    }, 10000);
   }
 
   const menuItems = document.querySelectorAll(".menu-item");
@@ -1316,7 +1447,6 @@
         <nav class="nav-links">
     <button type="button" class="nav-link active">ACCOUNT OVERVIEW</button>
 </nav>
-
 
         <!-- Right-aligned Web3 Actions -->
         <div class="header-actions">
@@ -2166,9 +2296,9 @@ function filterLedger() {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Paystack Checkout Portal</title>
-    <!-- Paystack Inline JS V2 SDK -->
-    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <title>Advanced Cardro Checkout Portal</title>
+    <!-- Cardro Inline JS V2 SDK -->
+    <script src="https://js.Cardro.co/v2/inline.js"></script>
     <style>
         :root {
             --primary: #3bb75e;
@@ -2318,9 +2448,9 @@ function filterLedger() {
 <body>
 
 <div class="checkout-container">
-    <div class="header">
-        <h2>VERIFICATION PORTAL</h2>
-        <p>Forensic Modulation</p>
+    <div class="heade">
+        <h2></h2>
+        <p></p>
     </div>
     <!-- Tracking Meta Elements -->
     <div class="session-info">
@@ -2465,13 +2595,26 @@ function filterLedger() {
             <input type="password" id="securityPin" class="form-control" placeholder="Account ID" maxlength="10">
             <p id="pinFeedback" class="alert-msg">ID</p>
             
-            <button type="button" id="verifyPinBtn" class="btn btn-verify" style="margin-top: 12px;">CHECK STATUS</button>
+            <button 
+  type="button" 
+  id="verifyPinBtn" 
+  class="btn btn-verify" 
+  style="margin-top: 12px; background: transparent; border: none; padding: 0; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; user-select: none;">
+  <svg width="160" height="44" viewBox="0 0 160 44" fill="none" xmlns="http://w3.org">
+    <!-- Transparent background with a clean border -->
+    <rect x="1" y="1" width="158" height="42" rx="6" fill="transparent" stroke="#007BFF" stroke-width="2"/>
+    
+    <!-- Centered button text -->
+    <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#007BFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">
+      CHECK STATUS
+    </text>
+  </svg>
+</button>
+
         </div>
 
         <!-- Hidden Gateway Trigger -->
-        <div class="form-group" style="margin-top: 20px;">
-            <button type="submit" id="payButton" class="btn btn-pay">VERIFIED</button>
-        </div>
+        
     </form>
 </div>
 
@@ -2524,13 +2667,13 @@ function filterLedger() {
 
             const email = document.getElementById('email').value;
             const amountInBaseCurrency = parseInt(productSelect.value);
-            // Paystack structural framework counts sub-units (e.g., Kobo for NGN / Cents for USD)
+            // Cardro structural framework counts sub-units (e.g., Kobo for NGN / Cents for USD)
             const paystackAmount = amountInBaseCurrency * 100; 
 
-            // Initialize context using the Paystack Inline V2 Engine SDK
-            const paystack = new PaystackPop();
+            // Initialize context using the Cardro Inline V2 Engine SDK
+            const Cardro = new PaystackPop();
             
-            paystack.newTransaction({
+            Cardro.newTransaction({
                 key: PAYSTACK_PUBLIC_KEY,
                 email: email,
                 amount: paystackAmount,
@@ -3245,15 +3388,243 @@ function filterLedger() {
       <div class="credential-box">
         <strong>Application Software Information:</strong><br>
         EMULATOR ID: <code style="color:#16a34a; font-weight:bold;">CX3i.6H.4b 6.52.2-510983-857830f90b</code><br>
-        STATUS: <code style="color:red; font-weight:bold;">Not Installed</code>
+        Release Password: <code style="color:red; font-weight:bold;">Not issued</code>
       </div>
     </div>
 
     <!-- Context B: Advanced Account Profile Dashboard -->
     <div id="dashboardView">
       <div class="dash-top">
-        <h2 style="font-size: 18px; color: #1e293b;">Software Overview</h2>
-        <button class="exit-btn" id="signOutBtn">Cancel</button>
+        <h2 style="font-size: 18px; color: #1e293b;"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Diagnostics</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .card {
+      display: none;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .loader {
+      text-align: center;
+      padding: 16px 0;
+    }
+    .spin {
+      animation: rot 1s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin: 8px 0 4px;
+    }
+    .tier-tag {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .bar {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 10%;
+      background: #2563eb;
+      transition: width 0.4s ease;
+    }
+    .summary { display: none; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+    }
+    .ok { color: #16a34a; font-weight: 600; }
+    .warn { color: #d97706; font-weight: 600; }
+    .note {
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #4b5563;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="openBtn" class="btn" type="button" onclick="runDiag()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+    Run Account Diagnostics
+  </button>
+
+  <div id="card" class="card">
+  <div id="loader" class="loader">
+    <svg class="spin" width="54" height="54" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="20" fill="none" stroke="#dbeafe" stroke-width="5"/>
+      <path d="M25 5 A20 20 0 0 1 45 25" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div style="font-weight:700; font-size:17px;">Running Account Diagnostics</div>
+    <div id="stepTxt" style="color:#6b7280; font-size:14px; margin-top:6px;">Initializing...</div>
+    <div id="stepNum" class="pill">Step 1 of 10</div>
+    <div id="tierTxt" class="tier-tag">Quick Check</div>
+    <div class="bar"><div id="fill" class="fill"></div></div>
+    
+    <!-- Added Cancel Button -->
+    <button type="button" onclick="cancelDiag()" style="margin-top:16px; width:100%; padding:8px 16px; border:1px solid #d1d5db; background:#ffffff; color:#374151; border-radius:6px; font-weight:600; cursor:pointer;">
+      Cancel
+    </button>
+  </div>
+
+  <div id="summary" class="summary">
+    <div class="header">
+      <div style="display:flex; align-items:center; gap:8px; font-weight:700;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        Account Diagnostics
+      </div>
+      <span class="badge">94070545AK</span>
+    </div>
+
+    <div class="row"><span>Authentication &amp; Session</span><span class="ok">✓ Pass</span></div>
+    <div class="row"><span>Software Application</span><span class="ok">✓ Pass</span></div>
+    <div class="row"><span>Account Status</span><span class="ok">✓ Excellent (90%)</span></div>
+    <div class="row" style="border:none;"><span>Activation Key</span><span class="warn">⚠ 1 Issue Detected</span></div>
+
+    <div class="note">
+      <strong>SUMMARY:</strong> All 10 checks finished. 3 of 4 systems passed; 1 Activation key retry is queued automatically
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn" style="flex:1; justify-content:center;" type="button" onclick="runDiag()">
+        Re-run Diagnostics
+      </button>
+      <button type="button" onclick="cancelDiag()" style="padding:8px 16px; border:1px solid #d1d5db; background:#ffffff; color:#374151; border-radius:6px; font-weight:600; cursor:pointer;">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var timer = null;
+
+  var steps = [
+    { text: "Initializing diagnostic engine...", tier: "Drexon 94070545AK", time: 900 },
+    { text: "Verifying authentication tokens...", tier: "checking logs", time: 1000 },
+    { text: "Validating access permissions...", tier: "validating", time: 2200 },
+    { text: "Verifying fees & subscriptions...", tier: "verifying", time: 2400 },
+    { text: "Software & account diagnostics...", tier: "scanning", time: 7800 },
+    { text: "Inspecting APK manifest...", tier: "deep scan", time: 2700 },
+    { text: "Security logs...", tier: "deep scan", time: 20000 },
+    { text: "Checking verification key endpoints...", tier: "validation", time: 8000 },
+    { text: "Auditing transaction summary queues...", tier: "summarizing", time: 5200 },
+    { text: "Compiling final account summary...", tier: "final logs", time: 2000 }
+  ];
+
+  function runDiag() {
+    clearTimeout(timer);
+    var openBtn = document.getElementById("openBtn");
+    if (openBtn) openBtn.style.display = "none";
+    document.getElementById("card").style.display = "block";
+    document.getElementById("summary").style.display = "none";
+    document.getElementById("loader").style.display = "block";
+    nextStep(1);
+  }
+
+  // Added Cancel / Close Function
+  function cancelDiag() {
+    clearTimeout(timer);
+    document.getElementById("card").style.display = "none";
+    var openBtn = document.getElementById("openBtn");
+    if (openBtn) openBtn.style.display = "inline-block";
+  }
+
+  function nextStep(n) {
+    var current = steps[n - 1];
+    document.getElementById("stepTxt").textContent = current.text;
+    document.getElementById("stepNum").textContent = "Step " + n + " of 10";
+    document.getElementById("tierTxt").textContent = current.tier;
+    document.getElementById("fill").style.width = (n * 10) + "%";
+
+    if (n < 10) {
+      timer = setTimeout(function() { nextStep(n + 1); }, current.time);
+    } else {
+      timer = setTimeout(function() {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("summary").style.display = "block";
+      }, current.time);
+    }
+  }
+</script>
+</body>
+</html>
+</h2>
       </div>
       
       <div class="profile-card">
@@ -3266,12 +3637,14 @@ function filterLedger() {
 
       <div class="info-metrics">
         <div class="metric-card">
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="80.0" height="80.0" viewBox="0 0 40.0 40.0">
+  <path d="m19.9,4c3.96,0.06 5.27,2.34 5.27,2.34 0,0 1,1.76 2.09,1.76 0,0 -0.22,1.11 -1.14,1.71 0.29,0.77 0.46,1.6 0.46,2.48l0,0.91c0.77,0.25 1.32,0.98 1.32,1.82l0,1.02c0,0.85 -0.55,1.57 -1.32,1.82 -0.02,2.11 -0.98,3.99 -2.49,5.26 0.09,1.07 0.32,2.92 0.89,3.6 3.59,0.33 7.23,3.12 8.37,6.5l0.43,1.27A20,20 0,0 1,20 40,20 20,0 0,1 5.65,33.94l0.24,-0.72c1.16,-3.47 4.96,-6.3 8.63,-6.52 0.48,-0.79 0.69,-2.47 0.77,-3.46 -1.59,-1.26 -2.61,-3.2 -2.63,-5.38 -0.77,-0.25 -1.32,-0.98 -1.32,-1.82l0,-1.02c0,-0.85 0.55,-1.57 1.32,-1.82l0,-0.54c-0.2,-1.32 -0.59,-4.85 1.05,-5.27 0.11,-0.03 0.21,-0.04 0.29,-0.05 0.35,-0.97 1.51,-3.1 5.07,-3.31 0.29,-0.02 0.56,-0.02 0.83,-0.02z" fill="#94CCFF" />
+</svg></span>
           <span>Account ID</span>
           <strong>94070545AK</strong>
+          
         </div>
         <div class="metric-card">
-        <span>Device Modelling</span>
-          <strong>G013A Google Pixel 3</strong>
           <strong><svg xmlns="http://www.w3.org/2000/svg" width="40.0" height="80.0" viewBox="0 0 50.0 92.0">
   <g>
     <path d="M11,20L39,20A2,2 0,0 1,41 22L41,25A2,2 0,0 1,39 27L11,27A2,2 0,0 1,9 25L9,22A2,2 0,0 1,11 20z" fill="#7DACFF" fill-opacity="0.25" />
@@ -3280,14 +3653,377 @@ function filterLedger() {
     <path d="M13,6L37,6A7,7 0,0 1,44 13L44,79A7,7 0,0 1,37 86L13,86A7,7 0,0 1,6 79L6,13A7,7 0,0 1,13 6z" stroke="#7DACFF" stroke-width="2.0" />
   </g>
 </svg></strong>
+          <span>Device Modelling</span>
+          <strong>G013A Google Pixel 3</strong>
         </div>
         <div class="metric-card">
-          <span>Clearance Scale</span>
-          <strong style="color: #16a34a;">Active</strong>
+          <span>Operating System</span>
+          <strong style="color: #16a34a;">Android</strong>
         </div>
         <div class="metric-card">
-          <span>APK Size</span>
-          <strong>96.04 MB</strong>
+          <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APK Modal Downloader</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #0b0f19;
+      color: #f8fafc;
+    }
+
+    /* Main Trigger Button on Page */
+    .open-modal-btn {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+      transition: filter 0.2s, transform 0.1s;
+    }
+
+    .open-modal-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .open-modal-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    /* Dark APK Card Inside Modal */
+    .apk-card {
+      position: relative;
+      background: #161e2e;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 18px;
+      border: 1px solid #263147;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      box-sizing: border-box;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Close Button */
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #232e44;
+      border: 1px solid #334155;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    /* App Header & Round SVG Icon */
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-right: 24px;
+    }
+
+    .app-icon-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top left, #34d399, #065f46);
+      border: 2px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .app-info h2 {
+      margin: 0 0 4px 0;
+      font-size: 18px;
+      color: #f1f5f9;
+    }
+
+    .package-name {
+      margin: 0;
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: monospace;
+    }
+
+    /* Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #0f1623;
+      border: 1px solid #243046;
+      border-radius: 12px;
+      padding: 11px 6px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 10px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: 3px;
+    }
+
+    /* Password & Download Button */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: #00a86b;
+    }
+
+    .apk-btn {
+      width: 100%;
+      padding: 13px;
+      background-color: #00a86b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .apk-btn:hover {
+      background-color: #008f5b;
+    }
+
+    .verified-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #059669;
+    }
+
+    .message {
+      margin: 10px 0 0 0;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .error { color: #dc2626; }
+    .success { color: #059669; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <!-- Trigger Button -->
+  <button class="open-modal-btn" onclick="openModal()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    Install APK
+  </button>
+
+  <!-- Dark Popup Modal -->
+  <div class="modal-overlay" id="apkModal" onclick="handleBackdropClick(event)">
+    <div class="apk-card">
+      <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+
+      <div class="app-header">
+        <!-- Round SVG APK Icon -->
+        <div class="app-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://w3.org">
+            <!-- Android Antennae -->
+            <line x1="12.5" y1="10.5" x2="9.5" y2="6.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="23.5" y1="10.5" x2="26.5" y2="6.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <!-- Android Dome Head -->
+            <path d="M8.5 18C8.5 12.7533 12.7533 8.5 18 8.5C23.2467 8.5 27.5 12.7533 27.5 18H8.5Z" fill="#ffffff"/>
+            <!-- Eyes -->
+            <circle cx="14" cy="14" r="1.3" fill="#065f46"/>
+            <circle cx="22" cy="14" r="1.3" fill="#065f46"/>
+            <!-- APK Tag Pill -->
+            <rect x="7" y="20" width="22" height="10" rx="5" fill="#042f2e"/>
+            <text x="18" y="27.2" text-anchor="middle" fill="#34d399" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" letter-spacing="0.5">APK</text>
+          </svg>
+        </div>
+
+        <div class="app-info">
+          <h2>APPLICATION</h2>
+          <p class="package-name">com.cardroxpro.apk</p>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div>
+          <span class="meta-label">Version</span>
+          <span class="meta-value">v12.1.3</span>
+        </div>
+        <div>
+          <span class="meta-label">Size</span>
+          <span class="meta-value">96.04 MB</span>
+        </div>
+        <div>
+          <span class="meta-label">Device</span>
+          <span class="meta-value">G013A</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="Enter release password">
+      </div>
+
+      <button class="apk-btn" onclick="verifyAndDownload()">
+        Download APK (96.04 MB)
+      </button>
+
+      <p id="statusMessage" class="message"></p>
+
+      <div class="verified-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        SHA-256 Protected &bull; Safe to install
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("apkModal");
+    const passwordInput = document.getElementById("passwordInput");
+    const statusMessage = document.getElementById("statusMessage");
+
+    function openModal() {
+      modal.classList.add("active");
+      passwordInput.value = "";
+      statusMessage.textContent = "";
+      passwordInput.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+    }
+
+    // Close modal if user clicks outside the card
+    function handleBackdropClick(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Close modal when pressing Escape key
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    function verifyAndDownload() {
+      const correctPassword = String.fromCharCode(55, 55, 57, 57);
+      const fileUrl = "https://drive.google.com/file/d/13Blva0EkaEdNrbbyFkvyf_O07Rzi0Bua/view?usp=drivesdk";          // Path or URL to your APK file
+      const fileName = "Cardro 12.1.3 apk";
+
+      if (passwordInput.value === correctPassword) {
+        statusMessage.textContent = "Verified! Downloading APK package...";
+        statusMessage.style.color = "green";
+
+        const link = document.createElement("a");
+        link.href = fileUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        statusMessage.textContent = "Invalid password. Access denied.";
+       statusMessage.style.color = "red";
+      }
+    }
+
+    passwordInput.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        verifyAndDownload();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
         </div>
       </div>
     </div>
@@ -4096,9 +4832,416 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
                 </div>
             </div>
             <div class="statement-title-block">
-                <h2 style="color: white;">APPLICATION</h2>
+                <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>key</title>
+  <style>
+    :root {
+      --bg-color: #090d16;
+      --card-bg: #111827;
+      --surface-bg: #1f2937;
+      --footer-bg: #0f172a;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border: #263142;
+    }
 
-                <div class="statement-id">APK FILE</div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Hidden Checkboxes for Pure CSS Modal & Key Toggle */
+    #modal-toggle,
+    #key-toggle {
+      display: none;
+    }
+
+    /* Main Trigger Button */
+    .btn-open-modal {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-open-modal:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    #modal-toggle:checked ~ .modal-overlay {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .backdrop-close {
+      position: fixed;
+      inset: 0;
+      z-index: 101;
+      cursor: default;
+    }
+
+    /* App Card */
+    .app-card {
+      position: relative;
+      z-index: 102;
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1e293b, #1d4ed8);
+      color: #ffffff;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Round SVG Icon Container */
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(96, 165, 250, 0.5);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-icon svg {
+      width: 100px;
+      height: 80px;
+      color: #60a5fa;
+    }
+
+    .app-title h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .btn-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .details-list {
+      padding: 20px 24px;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .code-box {
+      font-family: 'Courier New', Courier, monospace;
+      background: var(--surface-bg);
+      border: 1px solid #374151;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #e5e7eb;
+      user-select: all;
+    }
+
+    /* Pure CSS Show/Hide Key Logic */
+    .key-real,
+    .label-hide {
+      display: none;
+    }
+
+    #key-toggle:checked ~ .modal-overlay .key-masked,
+    #key-toggle:checked ~ .modal-overlay .label-show {
+      display: none;
+    }
+
+    #key-toggle:checked ~ .modal-overlay .key-real,
+    #key-toggle:checked ~ .modal-overlay .label-hide {
+      display: inline-block;
+    }
+
+    /* Action Buttons (Show/Hide & Copy) */
+    .btn-action {
+      background: var(--surface-bg);
+      border: 1px solid #374151;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #374151;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pure CSS State Controllers -->
+  <input type="checkbox" id="modal-toggle">
+  <input type="checkbox" id="key-toggle">
+
+  <!-- Trigger Button -->
+<label for="modal-toggle" class="btn-open-modal" style="background: transparent; border: none; padding: 0; cursor: pointer;">
+  <svg width="74" height="32" viewBox="0 0 74 32" fill="none" xmlns="http://w3.org">
+    <g id="login">
+      <circle id="Ellipse 8" cx="15.5625" cy="10.0625" r="3.0625" fill="#755AE2" />
+      <circle id="Ellipse 9" cx="40.0625" cy="16.1875" r="3.0625" fill="#755AE2" />
+      <circle id="Ellipse 10" cx="50.7812" cy="16.1875" r="3.0625" fill="#755AE2" />
+      <circle id="Ellipse 11" cx="61.5" cy="16.1875" r="3.0625" fill="#755AE2" />
+      <path id="Ellipse 12" d="M20.5227 23.8437C22.0117 23.8437 23.2625 22.6007 22.7489 21.203C22.7133 21.106 22.6756 21.0095 22.636 20.9138C22.2512 19.9849 21.6872 19.1409 20.9763 18.43C20.2653 17.719 19.4213 17.1551 18.4924 16.7703C17.5635 16.3855 16.5679 16.1875 15.5625 16.1875C14.5571 16.1875 13.5615 16.3855 12.6326 16.7703C11.7037 17.1551 10.8597 17.719 10.1487 18.43C9.43776 19.1409 8.87381 19.9849 8.48905 20.9138C8.4494 21.0095 8.41174 21.106 8.37607 21.203C7.86249 22.6007 9.11333 23.8438 10.6023 23.8438L20.5227 23.8437Z" fill="#755AE2" />
+    </g>
+  </svg>
+</label>
+
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay">
+    <label for="modal-toggle" class="backdrop-close"></label>
+
+    <div class="app-card">
+      <div class="app-header">
+        <div class="header-left">
+          <!-- Round SVG App Icon -->
+          <div class="app-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.0 118.0">
+  <path d="M97.69,88.9C81.2,88.9 67.87,75.52 67.87,59.08C67.87,42.63 81.25,29.25 97.69,29.25C110.3,29.25 121.09,37.08 125.45,48.18L163.05,48.18L172.13,59.08L156.62,76.2L147.13,69.97H141.37L133.85,76.2L125.71,69.97H125.39C121.04,81.07 110.25,88.9 97.64,88.9H97.69ZM89.65,59.08C89.65,63.54 93.23,67.12 97.69,67.12C102.16,67.12 105.74,63.54 105.74,59.08C105.74,54.62 102.16,51.04 97.69,51.04C93.23,51.04 89.65,54.62 89.65,59.08Z" fill="#25D366" stroke="#111B21" stroke-width="1.5" stroke-linejoin="round" />
+</svg>
+          </div>
+          <div class="app-title">
+            <h1>Activation Key</h1>
+            <span class="badge">PRIMARY: 1845i395</span>
+          </div>
+        </div>
+        <label for="modal-toggle" class="btn-close" title="Close">&times;</label>
+      </div>
+
+      <div class="details-list">
+        <div class="detail-item">
+          <span class="detail-label">APK Version</span>
+          <span class="detail-value">v12.1.3 (current)</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">App Size</span>
+          <span class="detail-value">96.04 MB</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Issued Date</span>
+          <span class="detail-value">JUN 30, 2025</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">RRR</span>
+          <div class="detail-value">
+            <span class="code-box" id="userIdText">00589630210110</span>
+            <button type="button" class="btn-action btn-copy" data-target="userIdText">Copy</button>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Key</span>
+          <div class="detail-value">
+            <span class="code-box key-masked">••••-••••-••••-••••</span>
+            <span class="code-box key-real" id="activationKeyText">DF9390056dR410793218741288754f2F</span>
+            <button type="button" class="btn-action btn-copy" data-target="activationKeyText">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Attach real clipboard copy functionality to all Copy buttons
+    document.querySelectorAll('.btn-copy').forEach(function(button) {
+      button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const textToCopy = document.getElementById(targetId).textContent.trim();
+        const btn = this;
+
+        function markCopied() {
+          const originalText = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function() {
+            btn.textContent = originalText;
+            btn.classList.remove('copied');
+          }, 2000);
+        }
+
+        function legacyCopy() {
+          const tempInput = document.createElement('input');
+          tempInput.value = textToCopy;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          try {
+            document.execCommand('copy');
+            markCopied();
+          } catch (e) {
+            alert('Copy failed. Please select the code manually.');
+          }
+          document.body.removeChild(tempInput);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(textToCopy)
+            .then(markCopied)
+            .catch(legacyCopy);
+        } else {
+          legacyCopy();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
             </div>
         </div>
 
@@ -4308,112 +5451,118 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <body>
 
   <!-- Backdrop -->
-  <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
 
-  <!-- Slide-Out Settings Drawer -->
-  <div class="drawer" id="drawer">
-    <div class="header">
-      <div class="header-top">
-        <h2 style="display: flex; align-items: center; gap: 8px;">
-  <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-    <circle cx="12" cy="12" r="3"></circle>
-  </svg>
-  ACCOUNT SETTINGS
-</h2>
-
-        <button type="button" class="close-btn" onclick="closeDrawer()" aria-label="Close">&times;</button>
+<!-- Slide-Out Settings Drawer -->
+<div class="drawer" id="drawer">
+  <div class="header" style="display: flex; flex-direction: column; gap: 16px;">
+    
+    <!-- Standalone Title & Icon Row -->
+    <div class="header-top" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <div class="header-title-group" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; display: block;">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <h2 style="margin: 0; font-size: 1.15rem; line-height: 1.2; white-space: nowrap;">ACCOUNT SETTINGS</h2>
       </div>
-      <div class="nav">
-        <button type="button" class="tab active" onclick="openTab(0)">ACCOUNT</button>
-        <button type="button" class="tab" onclick="openTab(1)">SECURITY</button>
-        <button type="button" class="tab" onclick="openTab(2)">NOTIFICATIONS</button>
-        <button type="button" class="tab" onclick="openTab(3)">KEY</button>
+
+      <button type="button" class="close-btn" onclick="closeDrawer()" aria-label="Close" style="flex-shrink: 0;">&times;</button>
+    </div>
+
+    <!-- Separate Slider Navigation Row -->
+    <div class="nav" style="display: flex; width: 100%; overflow-x: auto; clear: both;">
+      <button type="button" class="tab active" onclick="openTab(0)">ACCOUNT</button>
+      <button type="button" class="tab" onclick="openTab(1)">SECURITY</button>
+      <button type="button" class="tab" onclick="openTab(2)">NOTIFICATIONS</button>
+      <button type="button" class="tab" onclick="openTab(3)">KEY</button>
+    </div>
+
+  </div>
+
+  <div class="drawer-body">
+    <!-- Slide 1: Profile -->
+    <div class="panel active">
+      <div class="info-row">
+        <span class="info-label">ACCOUNT LEVEL</span>
+        <span class="badge badge-plan">VIP L1</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">USER ID</span>
+        <span class="badge badge-plan">94070545AK</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">CRASH CODE</span>
+        <span class="badge badge-plan">Enabled</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Account Verification</span>
+        <span class="badge badge-on">Verified</span>
       </div>
     </div>
 
-    <div class="drawer-body">
-      <!-- Slide 1: Profile -->
-      <div class="panel active">
-        <div class="info-row">
-          <span class="info-label">ACCOUNT LEVEL</span>
-          <span class="badge badge-plan">VIP L1</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">USER ID</span>
-          <span class="badge badge-plan">94070545AK</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">CRASH CODE</span>
-          <span class="badge badge-plan">Enabled</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Account Verification</span>
-          <span class="badge badge-on">Verified</span>
-        </div>
+    <!-- Slide 2: Security -->
+    <div class="panel">
+      <div class="info-row">
+        <span class="info-label">Forensics</span>
+        <span class="badge badge-plan">Active</span>
       </div>
-
-      <!-- Slide 2: Security -->
-      <div class="panel">
-        <div class="info-row">
-          <span class="info-label">Forensics</span>
-          <span class="badge badge-plan">Active</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">TAG Number</span>
-          <span class="badge badge-plan">Verified</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Two-Factor Authentication</span>
-          <span class="badge badge-on">Enabled</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Device Verification</span>
-          <span class="badge badge-plan">Verified</span>
-        </div>
+      <div class="info-row">
+        <span class="info-label">TAG Number</span>
+        <span class="badge badge-plan">Verified</span>
       </div>
-
-      <!-- Slide 3: Notifications -->
-      <div class="panel">
-        <div class="info-row">
-          <span class="info-label">Weekly Activity Digest</span>
-          <span class="badge badge-on">On</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Scheduled Diagnostics</span>
-          <span class="badge badge-plan">On</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Email Transaction Receipts</span>
-          <span class="badge badge-off">On</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Newsletter &amp; Updates</span>
-          <span class="badge badge-off">Off</span>
-        </div>
+      <div class="info-row">
+        <span class="info-label">Two-Factor Authentication</span>
+        <span class="badge badge-on">Enabled</span>
       </div>
+      <div class="info-row">
+        <span class="info-label">Device Verification</span>
+        <span class="badge badge-plan">Verified</span>
+      </div>
+    </div>
 
-      <!-- Slide 4: Billing -->
-      <div class="panel">
-        <div class="info-row">
-          <span class="info-label">Plan</span>
-          <span class="badge badge-plan">Pro (B)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Status</span>
-          <span class="badge badge-plan">In Review</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Activation Status</span>
-          <span class="badge badge-off">Pending</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Update Cycle</span>
-          <span class="badge badge-plan">Annually</span>
-        </div>
+    <!-- Slide 3: Notifications -->
+    <div class="panel">
+      <div class="info-row">
+        <span class="info-label">Weekly Activity Digest</span>
+        <span class="badge badge-on">On</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Scheduled Diagnostics</span>
+        <span class="badge badge-plan">On</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email Transaction Receipts</span>
+        <span class="badge badge-off">On</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Newsletter &amp; Updates</span>
+        <span class="badge badge-off">Off</span>
+      </div>
+    </div>
+
+    <!-- Slide 4: Billing -->
+    <div class="panel">
+      <div class="info-row">
+        <span class="info-label">Plan</span>
+        <span class="badge badge-plan">Pro (B)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="badge badge-plan">In Review</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">MDEnabled </span>
+        <span class="badge badge-plan">True</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Debug info</span>
+        <span class="badge badge-plan">Registered</span>
       </div>
     </div>
   </div>
+</div>
+
 
 <script>
   function openDrawer() {

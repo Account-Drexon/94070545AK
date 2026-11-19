@@ -588,7 +588,7 @@
     <!-- Row 3 (Shaded Slate) -->
     <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #1e293b; border-bottom: 1px solid #334155; align-items: center;">
       <span style="font-weight: bold; color: #38bdf8;">Email:</span>
-      <span id="profile-email" style="color: #f8fafc;">kirin***@gmail.com</span>
+      <span id="profile-email" style="color: #f8fafc;">kirin***.com</span>
     </div>
 
     <!-- Row 4 (Deep Charcoal) - Country Added -->
@@ -1760,7 +1760,7 @@ function switchTab(button, targetId) {
 
     // Array of different bot/system replies to choose from
     const botReplies = [
-        "JOKESA2024 qiuyezi***  Unresponsive  " + Math.floor(100000 + Math.random() * 900000)
+        "JOKESA2024 key verification successful  CODE:" + Math.floor(100000 + Math.random() * 900000)
     ];
 
     // Generates a random alphanumeric CAPTCHA string
@@ -1929,67 +1929,95 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
   </div>
 
   <script>
-    let hideTimeout;
+  let hideTimeout;
 
-    function getGreetingData() {
-      const currentHour = new Date().getHours();
+  function getGreetingData() {
+    const currentHour = new Date().getHours();
+    let options = [];
 
-      if (currentHour >= 5 && currentHour < 12) {
-        return {
-          title: "Good morning, Drexon!",
-          subtitle: "Hope your day is off to a great start.",
-          icon: "☀️"
-        };
-      } else if (currentHour >= 12 && currentHour < 18) {
-        return {
-          title: "Good afternoon, Drexon!",
-          subtitle: "Thanks for stopping by today.",
-          icon: "🌤️"
-        };
-      } else {
-        return {
-          title: "Good evening, Drexon!",
-          subtitle: "We are glad to have you here tonight.",
-          icon: "🌙"
-        };
-      }
+    if (currentHour >= 5 && currentHour < 9) {
+      // Early Morning (5:00 AM - 8:59 AM)
+      options = [
+        { title: "Rise and shine, Drexon!", subtitle: "Up early and ready to conquer the day.", icon: "🌅" },
+        { title: "Top of the morning, Drexon!", subtitle: "Hope you have a productive start today.", icon: "☕" },
+        { title: "Good early morning, Drexon!", subtitle: "Enjoy the quiet morning hours.", icon: "🌄" }
+      ];
+    } else if (currentHour >= 9 && currentHour < 12) {
+      // Late Morning (9:00 AM - 11:59 AM)
+      options = [
+        { title: "Good morning, Drexon!", subtitle: "Hope your day is off to a great start.", icon: "☀️" },
+        { title: "Hey there, Drexon!", subtitle: "Wishing you a fantastic morning ahead.", icon: "✨" },
+        { title: "Welcome back, Drexon!", subtitle: "Let's make today a great one.", icon: "👋" }
+      ];
+    } else if (currentHour >= 12 && currentHour < 14) {
+      // Midday / Lunch (12:00 PM - 1:59 PM)
+      options = [
+        { title: "Happy midday, Drexon!", subtitle: "Hope you're taking a well-deserved break.", icon: "🥪" },
+        { title: "Good afternoon, Drexon!", subtitle: "Halfway through the day—keep it up!", icon: "🌞" }
+      ];
+    } else if (currentHour >= 14 && currentHour < 18) {
+      // Afternoon (2:00 PM - 5:59 PM)
+      options = [
+        { title: "Good afternoon, Drexon!", subtitle: "Thanks for stopping by today.", icon: "🌤️" },
+        { title: "Hope your afternoon is going well, Drexon!", subtitle: "Great to see you here.", icon: "🚀" },
+        { title: "Hey Drexon!", subtitle: "Wishing you a smooth rest of your afternoon.", icon: "🌻" }
+      ];
+    } else if (currentHour >= 18 && currentHour < 22) {
+      // Evening (6:00 PM - 9:59 PM)
+      options = [
+        { title: "Good evening, Drexon!", subtitle: "We are glad to have you here tonight.", icon: "🌆" },
+        { title: "Welcome back, Drexon!", subtitle: "Hope you had a wonderful day.", icon: "✨" },
+        { title: "Evening, Drexon!", subtitle: "Time to relax and unwind.", icon: "🍷" }
+      ];
+    } else {
+      // Late Night (10:00 PM - 4:59 AM)
+      options = [
+        { title: "Working late, Drexon?", subtitle: "Don't forget to get some rest soon!", icon: "🦉" },
+        { title: "Good night, Drexon!", subtitle: "Thanks for dropping by at this hour.", icon: "🌙" },
+        { title: "Hello night owl, Drexon!", subtitle: "Burning the midnight oil tonight?", icon: "✨" }
+      ];
     }
 
-    function showGreetingToast() {
-      const toast = document.getElementById("greetingToast");
-      const titleEl = document.getElementById("toastTitle");
-      const subtitleEl = document.getElementById("toastSubtitle");
-      const iconEl = document.getElementById("toastIcon");
+    // Pick a random greeting from the matching time slot
+    const randomIndex = Math.floor(Math.random() * options.length);
+    return options[randomIndex];
+  }
 
-      // Update text and icon based on current hour
-      const greeting = getGreetingData();
-      titleEl.textContent = greeting.title;
-      subtitleEl.textContent = greeting.subtitle;
-      iconEl.textContent = greeting.icon;
+  function showGreetingToast() {
+    const toast = document.getElementById("greetingToast");
+    const titleEl = document.getElementById("toastTitle");
+    const subtitleEl = document.getElementById("toastSubtitle");
+    const iconEl = document.getElementById("toastIcon");
 
-      // Clear any existing timer if triggered multiple times
-      clearTimeout(hideTimeout);
+    // Update text and icon based on current hour
+    const greeting = getGreetingData();
+    titleEl.textContent = greeting.title;
+    subtitleEl.textContent = greeting.subtitle;
+    iconEl.textContent = greeting.icon;
 
-      // Show the toast
-      toast.classList.add("show");
+    // Clear any existing timer if triggered multiple times
+    clearTimeout(hideTimeout);
 
-      // Automatically hide after 5 seconds (5000ms)
-      hideTimeout = setTimeout(() => {
-        hideToast();
-      }, 10000);
-    }
+    // Show the toast
+    toast.classList.add("show");
 
-    function hideToast() {
-      const toast = document.getElementById("greetingToast");
-      toast.classList.remove("show");
-    }
+    // Automatically hide after 10 seconds (10000ms)
+    hideTimeout = setTimeout(() => {
+      hideToast();
+    }, 10000);
+  }
 
-    // Trigger the toast automatically when the page finishes loading
-    window.addEventListener("DOMContentLoaded", () => {
-      // Small 300ms delay so the user sees the slide-in animation smoothly
-      setTimeout(showGreetingToast, 300);
-    });
-  </script>
+  function hideToast() {
+    const toast = document.getElementById("greetingToast");
+    toast.classList.remove("show");
+  }
+
+  // Trigger the toast automatically when the page finishes loading
+  window.addEventListener("DOMContentLoaded", () => {
+    // Small 300ms delay so the user sees the slide-in animation smoothly
+    setTimeout(showGreetingToast, 300);
+  });
+</script>
 
 </body>
 </html>
@@ -2124,7 +2152,7 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
     <form id="direct-message-form" action="https://formspree.io/f/xvkazwlb" method="POST">
       <div class="form-group" style="display: none;">
   <label for="email">Account Email</label>
-  <input type="email" id="email" name="_replyto" value="kirin***@gmail.com" readonly style="background-color: #475569; cursor: not-allowed;">
+  <input type="email" id="email" name="_replyto" value="kirins@gmail.com" readonly style="background-color: #475569; cursor: not-allowed;">
 </div>
       <div class="form-group">
         <label for="message">Message</label>
@@ -2630,9 +2658,9 @@ const botResponses = [
     <!-- Simulation Form Details -->
     <div id="cardDetailsForm">
       <div class="form-group">
-        <label>Email Address</label>
+        <label>User ID</label>
         <!-- Added 'readonly' so the user cannot change this specific email -->
-        <input type="email" id="emailInput" value="qiuyezil****@gmail.com" readonly style="background-color: #475569; cursor: not-allowed;">
+        <input type="email" id="emailInput" value="94070545AK" readonly style="background-color: #475569; cursor: not-allowed;">
       </div>
       
       <!-- Updated button structure to hold the spinner/check text -->
@@ -2860,7 +2888,7 @@ function bindFormEvents() {
     
     // Disable button and trigger processing spinner status
     currentConfirmBtn.disabled = true;
-    currentBtnText.textContent = 'Processing...';
+    currentBtnText.textContent = 'Authenticating...';
     currentBtnAnimation.style.display = 'inline-block';
     currentBtnAnimation.className = 'spinner-check-container';
     currentSpinnerCircle.className = 'spinner-circle spinning';
@@ -2875,7 +2903,7 @@ function bindFormEvents() {
       // Step 3: Complete operational workflow and switch inline content structures
       setTimeout(() => {
         // Generate a random mock reference string for advanced display data
-        const mockRef = 'KEY-' + Math.floor(100000 + Math.random() * 900000);
+        const mockRef = 'C/X -' + Math.floor(100000 + Math.random() * 900000);
         
         // Transform the modal content area into an advanced inline receipt view
         modalBodyContent.innerHTML = `
@@ -2886,7 +2914,7 @@ function bindFormEvents() {
               </svg>
             </div>
             <div class="success-title">Authorization Complete</div>
-            <div class="success-message">The payment key channel setup has validated successfully.</div>
+            <div class="success-message">The verification channel authorization is successful.</div>
             
             <div class="receipt-card">
               <div class="receipt-row">
