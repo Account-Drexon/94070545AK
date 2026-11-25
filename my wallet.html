@@ -116,8 +116,11 @@
         }
 
         .btn-explorer {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
             display: inline-block;
-            background-color: transparent;
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
             padding: 10px 20px;
@@ -125,12 +128,60 @@
             font-size: 14px;
             font-weight: 500;
             text-decoration: none;
-            transition: background-color 0.2s, border-color 0.2s;
+            -webkit-backdrop-filter: blur(0px);
+            backdrop-filter: blur(0px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: background 0.35s ease, border-color 0.35s ease,
+                        box-shadow 0.35s ease, backdrop-filter 0.35s ease,
+                        transform 0.35s cubic-bezier(.2,.75,.25,1);
+        }
+
+        .btn-explorer::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -45%;
+            left: -75%;
+            width: 48%;
+            height: 190%;
+            pointer-events: none;
+            opacity: 0;
+            transform: skewX(-24deg);
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 28%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0.12) 72%, transparent 100%);
+            transition: left 0.75s cubic-bezier(.18,.7,.2,1), opacity 0.2s ease;
         }
 
         .btn-explorer:hover {
-            background-color: var(--border-color);
-            border-color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(255, 255, 255, 0.72);
+            -webkit-backdrop-filter: blur(12px) saturate(155%);
+            backdrop-filter: blur(12px) saturate(155%);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16),
+                        0 0 18px rgba(255, 255, 255, 0.13),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-explorer:hover::before,
+        .btn-explorer:focus-visible::before {
+            left: 135%;
+            opacity: 1;
+        }
+
+        .btn-explorer:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.85);
+            outline-offset: 3px;
+        }
+
+        .btn-explorer:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-explorer,
+            .btn-explorer::before {
+                transition: none;
+            }
         }
 
         @media (max-width: 480px) {
@@ -228,33 +279,49 @@
 
         /* Toggle Button Styles */
         .toggle-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            color: var(--text-secondary);
-            width: 20px;
-            height: 20px;
+            position: relative;
+            isolation: isolate;
+            background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.16), transparent 48%), linear-gradient(145deg, #17243d, #091426 72%);
+            border: 1px solid rgba(255,213,133,.78);
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: all 0.2s ease-in-out;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 0 2px rgba(255,255,255,.12), 0 0 10px rgba(255,255,255,.72), 0 0 22px rgba(255,255,255,.34), 0 3px 10px rgba(0,0,0,.55);
+            transition: background .32s ease, color .32s ease, border-color .32s ease, transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease;
         }
 
         .toggle-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-            transform: scale(1.05);
+            background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.18), transparent 48%), linear-gradient(145deg, #171717, #020202 72%);
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateY(-1px) scale(1.08);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 0 0 2px rgba(255,255,255,.24), 0 0 14px rgba(255,255,255,.95), 0 0 29px rgba(255,255,255,.55), 0 5px 15px rgba(0,0,0,.42);
         }
+        .toggle-btn:active { transform: scale(.94); }
+        .toggle-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
         .toggle-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 21px;
+            height: 21px;
+            overflow: visible;
             fill: none;
             stroke: currentColor;
-            stroke-width: 2;
+            stroke-width: 1.65;
             stroke-linecap: round;
             stroke-linejoin: round;
+            transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease, filter .32s ease;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 7px rgba(255,255,255,.9));
+        }
+        .toggle-btn:hover svg {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 4px rgba(255,255,255,1)) drop-shadow(0 0 12px rgba(255,255,255,1));
         }
 
         /* Balance Presentation */
@@ -341,6 +408,10 @@
 }
 
     </style>
+<style id="wallet-anti-flash-root-paint">
+html, body { background-color:#061329 !important; }
+html { min-height:100%; }
+</style>
 </head>
 <body>
 
@@ -367,12 +438,8 @@
                 <div id="obf-element"></div><script>(function(_0x1a2b,_0x3c4d){var _0x5e6f=function(_0x7a8b){while(--_0x7a8b){_0x1a2b['push'](_0x1a2b['shift']());}};_0x5e6f(++_0x3c4d);}(_0x321a=[0x30,0x32,0x2d,0x43,0x52,0x54,0x54,0x45,0x4c,0x4c,0x41,0x57,0x3e,0x68,0x32,0x3c,0x3e,0x6e,0x61,0x70,0x73,0x3c,0x22,0x65,0x6c,0x74,0x69,0x74,0x2d,0x74,0x65,0x73,0x73,0x61,0x22,0x3d,0x73,0x73,0x61,0x6c,0x63,0x20,0x76,0x69,0x64,0x3c,0x3c,0x2f,0x68,0x32,0x3e,0x3c,0x2f,0x73,0x70,0x61,0x6e,0x3e,0x3c,0x2f,0x64,0x69,0x76,0x3e],0x1b));var _0x4d3e=function(_0x2b1a,_0x1f2c){_0x2b1a=_0x2b1a-0x0;var _0x5c4b=_0x321a[_0x2b1a];return _0x5c4b;};document.getElementById('obf-element').outerHTML=atob('PGRpdiBjbGFzcz0iYXNzZXQtdGl0bGUiPjxoMj5XQUxMRVQ8c3Bhbj5UUkMtMjA8L3NwYW4+PC9oMj48L2Rpdj4=');</script>
             </div>
             <!-- Toggle Visibility Action Button (Starts with Hidden View Eye-Off SVG) -->
-            <button class="toggle-btn" id="toggleVisibility" title="Toggle Balance Visibility">
-                <svg id="eyeIcon" viewBox="0 0 24 24">
-                    <!-- Eye Off SVG Path (Initial state) -->
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
+            <button type="button" class="toggle-btn" id="toggleVisibility" title="Toggle Balance Visibility" aria-label="Show balance" aria-pressed="false">
+                <svg id="eyeIcon" viewBox="0 0 32 32" width="22" height="22" role="img" aria-label="Balance hidden" xmlns="http://www.w3.org/2000/svg"><path d="M3 16s4.7-8.1 13-8.1S29 16 29 16s-4.7 8.1-13 8.1S3 16 3 16Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 4.2 27.8 27.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
         </div>
 
@@ -414,16 +481,64 @@
     const toggleBtn = document.getElementById('toggleVisibility');
     const eyeIcon = document.getElementById('eyeIcon');
 
-    // Pure SVG String Paths for Smooth Interchanging
+    // Premium luminous SVG artwork, with its own gradients and glow filter.
+    const eyeDefs = `
+        <defs>
+            <linearGradient id="eyeNeonStroke" x1="2" y1="8" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".48" stop-color="#d9d9d9"/>
+                <stop offset="1" stop-color="#ffffff"/>
+            </linearGradient>
+            <radialGradient id="eyeIrisFill" cx="38%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#fffdf5"/>
+                <stop offset=".28" stop-color="#eeeeee"/>
+                <stop offset="1" stop-color="#777777"/>
+            </radialGradient>
+            <filter id="eyeNeonGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="1.35" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+        </defs>
+    `;
+
     const eyeOnSVG = `
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-        <circle cx="12" cy="12" r="3"></circle>
+        ${eyeDefs}
+        <g filter="url(#eyeNeonGlow)">
+            <path d="M2.8 16s4.7-8.15 13.2-8.15S29.2 16 29.2 16s-4.7 8.15-13.2 8.15S2.8 16 2.8 16Z"
+                  fill="none" stroke="url(#eyeNeonStroke)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5.7 11.5C8.2 9.35 11.3 7.85 16 7.85c4.7 0 7.8 1.5 10.3 3.65"
+                  fill="none" stroke="#ffffff" stroke-width=".75" stroke-opacity=".65" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="5.15" fill="none" stroke="#e5e5e5" stroke-width=".8" stroke-opacity=".6"/>
+            <circle cx="16" cy="16" r="4.05" fill="url(#eyeIrisFill)" stroke="#fff7e5" stroke-width=".8"/>
+            <circle cx="16" cy="16" r="1.85" fill="#050505" stroke="none"/>
+            <circle cx="14.65" cy="14.55" r=".95" fill="#fff" stroke="none" opacity=".98"/>
+            <path d="m25.2 5.4.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z"
+                  fill="#ffffff" stroke="none"/>
+        </g>
     `;
 
     const eyeOffSVG = `
-        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-        <line x1="1" y1="1" x2="23" y2="23"></line>
+        ${eyeDefs}
+        <g filter="url(#eyeNeonGlow)">
+            <path d="M3 16s4.55-8.05 13-8.05c3.05 0 5.65 1.05 7.75 2.6M29 16s-4.6 8.05-13 8.05S3 16 3 16Z"
+                  fill="none" stroke="url(#eyeNeonStroke)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.8 12.8a4.55 4.55 0 0 0 6.4 6.4"
+                  fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M4.1 4.1 27.9 27.9"
+                  fill="none" stroke="#ffffff" stroke-width="2.15" stroke-linecap="round"/>
+            <path d="M4.1 4.1 27.9 27.9"
+                  fill="none" stroke="#bdbdbd" stroke-width=".7" stroke-linecap="round" opacity=".85"/>
+            <path d="m8.1 8.1-1.7-1.7M23.9 23.9l1.7 1.7"
+                  fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity=".72" stroke-linecap="round"/>
+        </g>
     `;
+
+    function setEyeArtwork(hidden) {
+        eyeIcon.innerHTML = hidden ? eyeOffSVG : eyeOnSVG;
+        eyeIcon.setAttribute('aria-label', hidden ? 'Balance hidden' : 'Balance visible');
+        toggleBtn.setAttribute('aria-pressed', String(!hidden));
+        toggleBtn.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
+    }
 
     // Execute loading animation on page refresh
     window.addEventListener("DOMContentLoaded", () => {
@@ -433,7 +548,7 @@
         currencySymbolEl.style.display = "none";
         
         // Match the eye icon immediately to the saved state while loading
-        eyeIcon.innerHTML = isHidden ? eyeOffSVG : eyeOnSVG;
+        setEyeArtwork(isHidden);
 
         // 2. Clear loader and respect the saved state after simulated timing
         setTimeout(() => {
@@ -441,12 +556,13 @@
                 balanceValueEl.textContent = maskedText;
                 equityValueEl.textContent = maskedEquity;
                 currencySymbolEl.style.display = "none";
-                eyeIcon.innerHTML = eyeOffSVG;
+                setEyeArtwork(true);
             } else {
                 balanceValueEl.textContent = actualBalance;
                 equityValueEl.textContent = actualEquity;
+                currencySymbolEl.textContent = (JSON.parse(localStorage.getItem("walletPreferences")||"{}").prefCurrency === "USD") ? "$" : "ᴜsᴅᴛ";
                 currencySymbolEl.style.display = "inline";
-                eyeIcon.innerHTML = eyeOnSVG;
+                setEyeArtwork(false);
             }
         }, 1900); // 1.9 Seconds delay
     });
@@ -465,7 +581,7 @@
             currencySymbolEl.style.display = "none";
             
             // Switch to Eye Off SVG
-            eyeIcon.innerHTML = eyeOffSVG;
+            setEyeArtwork(true);
         } else {
             // Reveal financial data 
             balanceValueEl.textContent = actualBalance;
@@ -473,7 +589,7 @@
             currencySymbolEl.style.display = "inline";
 
             // Switch to Eye On SVG
-            eyeIcon.innerHTML = eyeOnSVG;
+            setEyeArtwork(false);
         }
     }
 
@@ -481,6 +597,24 @@
     toggleBtn.addEventListener('click', toggleBalanceDisplay);
 </script>
 
+
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
 
 </body>
 </html>
@@ -628,6 +762,24 @@
             document.body.removeChild(tempTextArea);
         }
     </script>
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
+
 </body>
 </html>
 </span>
@@ -639,7 +791,7 @@
         </div>
 <head>
 <svg xmlns="http://www.w3.org/2000/svg" width="34.0" height="34.0" viewBox="0 0 17.0 17.0">
-<a href="" onclick="window.print()">
+<a href="" onclick="downloadCenteredColorPDF(); return false;">
   <path d="M12.088,2.501H4.467C4.364,2.496 4.261,2.512 4.164,2.548C4.067,2.584 3.979,2.64 3.905,2.711C3.83,2.782 3.771,2.868 3.73,2.963C3.69,3.058 3.669,3.16 3.669,3.263V14.252L4.697,13.295C4.781,13.222 4.888,13.183 4.998,13.183C5.109,13.183 5.216,13.222 5.3,13.295L6.647,14.5L7.976,13.295C8.061,13.226 8.167,13.188 8.277,13.188C8.387,13.188 8.493,13.226 8.579,13.295L9.908,14.5L11.255,13.295C11.339,13.222 11.446,13.183 11.556,13.183C11.667,13.183 11.774,13.222 11.858,13.295L12.885,14.252V3.263C12.886,3.16 12.865,3.058 12.824,2.963C12.784,2.868 12.724,2.782 12.65,2.711C12.575,2.64 12.487,2.584 12.39,2.548C12.294,2.512 12.191,2.496 12.088,2.501ZM6.079,5.159H8.348C8.419,5.159 8.486,5.187 8.536,5.237C8.586,5.287 8.614,5.355 8.614,5.425C8.614,5.496 8.586,5.563 8.536,5.613C8.486,5.663 8.419,5.691 8.348,5.691H6.079C6.009,5.691 5.941,5.663 5.891,5.613C5.842,5.563 5.814,5.496 5.814,5.425C5.814,5.355 5.842,5.287 5.891,5.237C5.941,5.187 6.009,5.159 6.079,5.159ZM10.475,10.299H6.079C6.009,10.299 5.941,10.271 5.891,10.222C5.842,10.172 5.814,10.104 5.814,10.033C5.814,9.963 5.842,9.895 5.891,9.846C5.941,9.796 6.009,9.768 6.079,9.768H10.475C10.545,9.768 10.613,9.796 10.663,9.846C10.713,9.895 10.741,9.963 10.741,10.033C10.741,10.104 10.713,10.172 10.663,10.222C10.613,10.271 10.545,10.299 10.475,10.299ZM10.475,7.995H6.079C6.009,7.995 5.941,7.967 5.891,7.917C5.842,7.868 5.814,7.8 5.814,7.729C5.814,7.659 5.842,7.591 5.891,7.541C5.941,7.492 6.009,7.464 6.079,7.464H10.475C10.545,7.464 10.613,7.492 10.663,7.541C10.713,7.591 10.741,7.659 10.741,7.729C10.741,7.8 10.713,7.868 10.663,7.917C10.613,7.967 10.545,7.995 10.475,7.995Z" fill="#48D38A" />
 </svg>
         <div class="footer">
@@ -647,6 +799,24 @@
 </div>
 
     </div>
+
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
 
 </body>
 </html>
@@ -818,6 +988,24 @@
     updateIndicator();
     setInterval(updateIndicator, 1000);
   </script>
+
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
 
 </body>
 </html>
@@ -1422,7 +1610,15 @@
         <!-- Center Navigation Links -->
         <nav class="nav-links">
             <nav class="nav-links">
-    <button type="button" class="nav-link active">MY WALLET</button>
+    <button type="button" class="nav-link active" style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
+  <svg style="flex-shrink: 0;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+    <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+  </svg>
+  <span>MY WALLET</span>
+</button>
+
 </nav>
 
 </a>
@@ -1434,12 +1630,10 @@
                 <span id="networkName">Drexon</span>
 </div>
             <a href="my wallet.html" class="connect-wallet-btn" id="walletBtn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
-        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
-        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
-    </svg>
-    <span id="walletBtnText">WALLET</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24.0" height="24.0" viewBox="0 0 25.0 24.0">
+  <path d="M12.81,2C12.384,2 12.04,2.344 12.04,2.77V2.901C12.04,3.269 11.782,3.597 11.418,3.657C11.243,3.684 11.068,3.718 10.895,3.756C10.538,3.839 10.178,3.637 10.037,3.298L9.987,3.179C9.824,2.786 9.375,2.599 8.982,2.762C8.589,2.925 8.402,3.374 8.566,3.767L8.616,3.891C8.759,4.228 8.645,4.63 8.333,4.823C8.182,4.917 8.034,5.016 7.892,5.119C7.592,5.332 7.18,5.283 6.92,5.023L6.828,4.93C6.527,4.63 6.04,4.63 5.739,4.93C5.44,5.231 5.44,5.717 5.739,6.018L5.833,6.11C6.092,6.37 6.141,6.783 5.928,7.082C5.826,7.224 5.726,7.372 5.633,7.524C5.44,7.836 5.038,7.949 4.699,7.809L4.576,7.758C4.185,7.596 3.733,7.781 3.57,8.175C3.408,8.566 3.594,9.016 3.987,9.179L4.108,9.227C4.445,9.368 4.648,9.728 4.566,10.086C4.528,10.259 4.493,10.433 4.465,10.608C4.407,10.971 4.079,11.23 3.711,11.23H3.579C3.154,11.23 2.81,11.575 2.81,12C2.81,12.425 3.154,12.77 3.579,12.77H3.711C4.079,12.77 4.407,13.028 4.466,13.392C4.493,13.567 4.528,13.741 4.566,13.914C4.648,14.272 4.447,14.632 4.108,14.773L3.989,14.823C3.596,14.986 3.408,15.434 3.572,15.827C3.734,16.221 4.183,16.408 4.576,16.244L4.701,16.193C5.04,16.052 5.44,16.166 5.634,16.476C5.728,16.628 5.826,16.776 5.928,16.92C6.143,17.219 6.094,17.632 5.835,17.89L5.739,17.983C5.44,18.284 5.44,18.771 5.739,19.07C6.04,19.372 6.527,19.372 6.828,19.07L6.922,18.979C7.181,18.719 7.592,18.668 7.892,18.883C8.036,18.986 8.184,19.085 8.333,19.179C8.645,19.372 8.761,19.774 8.62,20.112L8.568,20.233C8.405,20.626 8.593,21.077 8.984,21.241C9.377,21.403 9.826,21.218 9.99,20.824L10.039,20.704C10.179,20.367 10.54,20.163 10.897,20.244C11.07,20.284 11.243,20.318 11.42,20.347C11.78,20.403 12.04,20.731 12.04,21.099V21.23C12.04,21.656 12.384,22 12.81,22C13.235,22 13.579,21.656 13.579,21.23V21.099C13.579,20.731 13.837,20.403 14.201,20.343C14.376,20.316 14.551,20.282 14.724,20.244C15.081,20.161 15.442,20.363 15.582,20.702L15.633,20.821C15.795,21.214 16.244,21.401 16.637,21.238C17.03,21.075 17.218,20.626 17.053,20.233L17.003,20.109C16.862,19.77 16.976,19.37 17.286,19.175C17.437,19.081 17.585,18.984 17.729,18.881C18.029,18.667 18.441,18.715 18.699,18.975L18.793,19.07C19.094,19.37 19.581,19.37 19.88,19.07C20.181,18.769 20.181,18.282 19.88,17.982L19.788,17.888C19.529,17.628 19.478,17.217 19.692,16.918C19.795,16.774 19.895,16.626 19.988,16.474C20.181,16.164 20.583,16.049 20.922,16.19L21.043,16.242C21.436,16.404 21.886,16.217 22.05,15.825C22.213,15.433 22.027,14.984 21.634,14.819L21.513,14.771C21.176,14.63 20.973,14.27 21.053,13.913C21.093,13.74 21.127,13.567 21.156,13.39C21.212,13.029 21.54,12.77 21.908,12.77H22.04C22.465,12.77 22.81,12.425 22.81,12C22.81,11.575 22.465,11.23 22.04,11.23H21.908C21.54,11.23 21.212,10.972 21.153,10.608C21.126,10.433 21.091,10.259 21.053,10.086C20.971,9.728 21.173,9.368 21.511,9.227L21.63,9.177C22.024,9.014 22.211,8.566 22.047,8.173C21.885,7.779 21.436,7.592 21.043,7.756L20.918,7.807C20.58,7.947 20.179,7.834 19.985,7.524C19.891,7.372 19.794,7.224 19.691,7.08C19.476,6.781 19.525,6.368 19.784,6.11L19.88,6.017C20.179,5.716 20.179,5.229 19.88,4.928C19.579,4.628 19.092,4.628 18.791,4.928L18.699,5.023C18.44,5.283 18.027,5.333 17.727,5.119C17.583,5.016 17.435,4.917 17.284,4.823C16.974,4.63 16.86,4.228 17.001,3.889L17.051,3.767C17.214,3.375 17.028,2.923 16.635,2.761C16.244,2.599 15.793,2.784 15.631,3.177L15.58,3.298C15.44,3.635 15.079,3.839 14.722,3.756C14.55,3.718 14.376,3.684 14.2,3.655C13.837,3.597 13.579,3.269 13.579,2.901V2.77C13.579,2.344 13.235,2 12.81,2ZM12.809,5.847C15.946,5.847 18.531,8.196 18.91,11.23H14.139C13.865,10.754 13.357,10.462 12.809,10.462H12.807L10.422,6.326C11.156,6.018 11.962,5.847 12.809,5.847ZM9.093,7.102L11.478,11.23C11.343,11.465 11.271,11.729 11.271,12C11.271,12.269 11.343,12.533 11.478,12.766L9.091,16.896C7.613,15.771 6.656,13.999 6.656,12C6.656,9.999 7.615,8.227 9.093,7.102ZM14.139,12.77H18.91C18.531,15.804 15.946,18.153 12.809,18.153C11.962,18.153 11.156,17.982 10.422,17.673L12.807,13.538H12.809C13.358,13.538 13.865,13.244 14.139,12.77Z" fill="#48D38A" />
+</svg>
+    <span id="walletBtnText">Settings</span>
 </a>
     </header>
 
@@ -1459,6 +1653,24 @@
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
     </script>
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
+
 </body>
 </html>
 
@@ -1700,74 +1912,731 @@
 
   </div>
 
-  <script>
-    const fabContainer = document.getElementById('draggableFab');
-    const fabToggle = document.getElementById('fabToggle');
-    
-    let isDragging = false;
-    let dragStarted = false;
-    let startX, startY, initialX, initialY;
+  <script id="wallet-fab-full-screen-drag">
+    (() => {
+      const fabContainer = document.getElementById('draggableFab');
+      const fabToggle = document.getElementById('fabToggle');
+      if (!fabContainer || !fabToggle) return;
 
-    // Toggle menu expansion
-    fabToggle.addEventListener('click', (e) => {
-      if (dragStarted) return; 
-      fabContainer.classList.toggle('open');
-    });
+      let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+      let suppressClick = false;
 
-    // Draggable functionality setup
-    fabToggle.addEventListener('mousedown', startDrag);
-    window.addEventListener('mousemove', drag);
-    window.addEventListener('mouseup', stopDrag);
-
-    fabToggle.addEventListener('touchstart', startDrag, { passive: true });
-    window.addEventListener('touchmove', drag, { passive: false });
-    window.addEventListener('touchend', stopDrag);
-
-    function startDrag(e) {
-      isDragging = true;
-      dragStarted = false;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      
-      startX = clientX;
-      startY = clientY;
-      
-      const rect = fabContainer.getBoundingClientRect();
-      initialX = window.innerWidth - rect.right;
-      initialY = window.innerHeight - rect.bottom;
-    }
-
-    function drag(e) {
-      if (!isDragging) return;
-      
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      
-      const deltaX = startX - clientX;
-      const deltaY = startY - clientY;
-
-      if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
-        dragStarted = true;
+      function viewport() {
+        const vv = window.visualViewport;
+        return { width: vv ? vv.width : document.documentElement.clientWidth,
+                 height: vv ? vv.height : document.documentElement.clientHeight,
+                 offsetLeft: vv ? vv.offsetLeft : 0,
+                 offsetTop: vv ? vv.offsetTop : 0 };
       }
-
-      if (dragStarted) {
-        if (e.cancelable) e.preventDefault();
-        const newRight = initialX + deltaX;
-        const newBottom = initialY + deltaY;
-        
-        // Boundaries safety check
-        const finalRight = Math.max(10, Math.min(window.innerWidth - 70, newRight));
-        const finalBottom = Math.max(10, Math.min(window.innerHeight - 70, newBottom));
-
-        fabContainer.style.right = finalRight + 'px';
-        fabContainer.style.bottom = finalBottom + 'px';
+      function clampPosition(left, top) {
+        const v = viewport();
+        const w = fabContainer.offsetWidth || 68;
+        const h = fabContainer.offsetHeight || 68;
+        return { left: Math.max(v.offsetLeft + 4, Math.min(v.offsetLeft + v.width - w - 4, left)),
+                 top: Math.max(v.offsetTop + 4, Math.min(v.offsetTop + v.height - h - 4, top)) };
       }
-    }
-
-    function stopDrag() {
-      isDragging = false;
-      setTimeout(() => { dragStarted = false; }, 50);
-    }
+      function place(left, top) {
+        const pos = clampPosition(left, top);
+        fabContainer.style.setProperty('left', pos.left + 'px', 'important');
+        fabContainer.style.setProperty('top', pos.top + 'px', 'important');
+        fabContainer.style.setProperty('right', 'auto', 'important');
+        fabContainer.style.setProperty('bottom', 'auto', 'important');
+      }
+      function point(e) {
+        const t = e.touches && e.touches[0];
+        return { x: t ? t.clientX : e.clientX, y: t ? t.clientY : e.clientY };
+      }
+      function startDrag(e) {
+        if (e.type === 'mousedown' && e.button !== 0) return;
+        const p = point(e), rect = fabContainer.getBoundingClientRect();
+        dragging = true; moved = false;
+        startX = p.x; startY = p.y; startLeft = rect.left; startTop = rect.top;
+        // Do not cancel the initial press: a tap must still generate the button click.
+        // The move handler prevents default only after the user actually drags.
+      }
+      function moveDrag(e) {
+        if (!dragging) return;
+        const p = point(e), dx = p.x - startX, dy = p.y - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        if (moved) {
+          if (e.cancelable) e.preventDefault();
+          place(startLeft + dx, startTop + dy);
+        }
+      }
+      function stopDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 250);
+        }
+      }
+      fabToggle.addEventListener('click', e => {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); return; }
+        fabContainer.classList.toggle('open');
+      });
+      fabToggle.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag, { passive: false });
+      window.addEventListener('mouseup', stopDrag);
+      fabToggle.addEventListener('touchstart', startDrag, { passive: false });
+      window.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', stopDrag);
+      window.addEventListener('touchcancel', stopDrag);
+      window.addEventListener('resize', () => {
+        const r = fabContainer.getBoundingClientRect();
+        place(r.left, r.top);
+      });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
+        const r = fabContainer.getBoundingClientRect(); place(r.left, r.top);
+      });
+    })();
   </script>
+
+
+<!-- Extra inset so both floating corner controls remain fully inside the visible screen. -->
+<style id="wallet-corner-controls-safe-inset">
+#tinyClock {
+  left: max(28px, calc(env(safe-area-inset-left) + 20px)) !important;
+  right: auto !important;
+  bottom: calc(42px + env(safe-area-inset-bottom)) !important;
+  max-width: min(42vw, 180px) !important;
+}
+#draggableFab {
+  right: max(28px, calc(env(safe-area-inset-right) + 20px)) !important;
+  left: auto !important;
+  bottom: calc(42px + env(safe-area-inset-bottom)) !important;
+  max-width: 76px !important;
+}
+@media (max-width: 480px) {
+  #tinyClock { left: 24px !important; bottom: calc(38px + env(safe-area-inset-bottom)) !important; min-width: 118px !important; }
+  #draggableFab { right: 24px !important; bottom: calc(38px + env(safe-area-inset-bottom)) !important; }
+}
+</style>
+
+<style id="wallet-timer-full-visibility-fix">
+/* Lift the running clock clear of the mobile browser's bottom toolbar/screen edge. */
+#tinyClock {
+  bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  left: max(18px, env(safe-area-inset-left)) !important;
+  z-index: 2147483002 !important;
+  max-width: calc(100vw - 36px) !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    left: max(18px, env(safe-area-inset-left)) !important;
+    min-width: 124px !important;
+  }
+}
+</style>
+
 </body>
+
+<style id="centered-color-pdf-print">
+@media print {
+  @page { margin: 12mm; size: auto; }
+  html, body { width: 100% !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: #07152b !important; color: #f1f5ff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; }
+  body > * { max-width: 100% !important; }
+  .receipt-card, .wallet-card, .agreement, .agreement-section, main, .main-content, .container { margin-left: auto !important; margin-right: auto !important; }
+  .receipt-card, .wallet-card { width: 100% !important; max-width: 700px !important; box-sizing: border-box !important; break-inside: avoid; background-color: #0d2340 !important; color: #f1f5ff !important; border-color: #29466b !important; box-shadow: none !important; }
+  .fab-container, .floating-menu, .menu-toggle, button.no-print, .no-print { display: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+</style>
+<script id="color-pdf-print-handler">
+function downloadCenteredColorPDF() { window.print(); }
+</script>
 </html>
+
+<style id="navy-theme-responsive-fix">
+:root {
+  --bg-color:#07152b !important; --card-bg:#0d2340 !important; --card-border:rgba(120,170,235,.22) !important;
+  --text-primary:#eaf2ff !important; --text-secondary:#a9bfdc !important; --accent-color:#4f9dff !important;
+  --primary:#174a91 !important; --primary-hover:#2563eb !important; --bg:#0d2340 !important;
+  --text:#eaf2ff !important; --text-main:#eaf2ff !important; --text-muted:#a9bfdc !important;
+  --border-color:rgba(120,170,235,.22) !important;
+}
+html { width:100%; max-width:100%; overflow-x:hidden; }
+*, *::before, *::after { box-sizing:border-box; }
+body { width:100%; max-width:100%; min-width:0; margin:0; overflow-x:hidden; background:#07152b !important; color:#eaf2ff !important; padding:clamp(12px,3vw,28px) !important; }
+.receipt-card, .wallet-card, .modal-card, .card, .panel, .container, .section, .content, [class*="card"] { background-color:#0d2340 !important; color:#eaf2ff !important; border-color:rgba(120,170,235,.22) !important; }
+.wallet-card { width:min(100%,420px) !important; }
+.receipt-card { width:min(100%,480px) !important; }
+button, .open-btn, .verify-btn, .copy-btn, [class*="btn"] { background:#174a91 !important; color:#f4f8ff !important; border-color:#3978c7 !important; max-width:100%; }
+button:hover, .open-btn:hover, .verify-btn:hover, .copy-btn:hover { background:#2563eb !important; }
+input, textarea, select { width:100%; max-width:100%; min-width:0; background:#081a31 !important; color:#eaf2ff !important; border-color:#31577f !important; }
+.modal-card { width:min(92vw,450px) !important; max-height:90vh; overflow:auto; }
+.detail-row, .wallet-header, .wallet-footer, .balance-row { min-width:0; flex-wrap:wrap; }
+.detail-value { overflow-wrap:anywhere; word-break:break-word; max-width:70%; }
+img, svg, video, iframe { max-width:100%; }
+@media (max-width:600px) {
+ body { padding:12px !important; align-items:flex-start !important; justify-content:center !important; }
+ .wallet-card, .receipt-card, .modal-card { padding:clamp(14px,4vw,22px) !important; border-radius:16px !important; }
+ .main-balance { font-size:clamp(22px,7vw,30px) !important; }
+ .detail-row { gap:8px; } .detail-label { min-width:80px !important; } .detail-value { max-width:100% !important; text-align:left !important; }
+ .input-group { flex-wrap:wrap; } .input-group button { width:100%; }
+}
+</style>
+
+
+<style id="center-layout-fix">
+/* Center the main panels horizontally across desktop and mobile */
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+.wallet-card, .receipt-card, .modal-card {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.wallet-card, .receipt-card {
+  position: relative;
+  left: auto !important;
+  right: auto !important;
+}
+/* Keep floating controls anchored to the viewport, not the centered layout */
+#draggableFab {
+  position: fixed !important;
+  margin: 0 !important;
+  align-self: auto !important;
+}
+</style>
+
+<!-- Wallet information panel -->
+<div id="walletInfoOverlay" class="wallet-info-overlay" aria-hidden="true">
+  <section class="wallet-info-modal" role="dialog" aria-modal="true" aria-labelledby="walletInfoTitle">
+    <button type="button" class="wallet-info-close" id="walletInfoClose" aria-label="Close">&times;</button>
+    <h2 id="walletInfoTitle">WALLET  INFORMATION</h2>
+    <p class="wallet-info-note">Do not expose this information to anyone.</p>
+    <div class="wallet-info-item"><span class="wallet-info-label">Wallet status</span><strong>Activated</strong></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Network</span><strong>USDT (TRC-20)</strong></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Wallet address</span><div class="wallet-info-copyrow"><code id="sampleWalletAddress" class="wallet-info-sensitive blurred">TW7Fo6PB49M9kxnsMeHR4ksCrzLXR2eJ</code><button type="button" class="wallet-info-reveal" data-reveal-target="sampleWalletAddress">Show</button><button type="button" class="wallet-info-copy" data-copy-target="sampleWalletAddress">Copy</button></div></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Seed phrase (updated)</span><div class="wallet-info-copyrow wallet-info-seed"><code id="sampleWalletSeed" class="wallet-info-sensitive blurred">being orbit velvet mango cedar ribbon planet copper window gentle silver meadow</code><button type="button" class="wallet-info-reveal" data-reveal-target="sampleWalletSeed">Show</button><button type="button" class="wallet-info-copy" data-copy-target="sampleWalletSeed">Copy</button></div></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Private key</span><div class="wallet-info-value">Encrypted. Available on your application</div></div>
+    <div class="wallet-info-actions"><button type="button" class="wallet-info-preferences" id="walletPreferencesOpen">Preferences</button><button type="button" class="wallet-info-done" id="walletInfoDone">Close</button></div>
+  </section>
+</div>
+<style id="wallet-info-panel-styles">
+.wallet-info-overlay { display:none; position:fixed; inset:0; z-index:999999; padding:0; background:rgba(2,8,20,.58); backdrop-filter:blur(4px); align-items:stretch; justify-content:flex-end; }
+.wallet-info-overlay.open { display:flex; }
+.wallet-info-modal { position:relative; width:min(100%,440px); height:100dvh; max-height:100dvh; overflow:auto; padding:28px 26px; border:1px solid #31577f; border-right:0; border-radius:18px 0 0 18px; background:linear-gradient(160deg,#102b4d,#0d2340 45%); color:#eaf2ff; box-shadow:-22px 0 70px rgba(0,0,0,.48); transform:translateX(100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+.wallet-info-overlay.open .wallet-info-modal { transform:translateX(0); }
+.wallet-info-modal h2 { margin:0 36px 10px 0; font-size:1.35rem; }
+.wallet-info-note { color:#a9bfdc; font-size:.9rem; margin:0 0 18px; line-height:1.5; }
+.wallet-info-close { position:absolute; top:10px; right:12px; border:0; background:transparent !important; color:#eaf2ff !important; font-size:28px; line-height:1; padding:6px 10px; cursor:pointer; }
+.wallet-info-item { padding:12px 0; border-top:1px solid rgba(120,170,235,.2); display:flex; flex-direction:column; gap:6px; }
+.wallet-info-label { font-size:.78rem; color:#a9bfdc; text-transform:uppercase; letter-spacing:.07em; }
+.wallet-info-value, .wallet-info-item strong { font-size:.95rem; line-height:1.5; overflow-wrap:anywhere; font-weight:600; }
+.wallet-info-done { width:100%; margin-top:16px; padding:12px 16px; border-radius:10px; border:1px solid #3978c7; background:#174a91 !important; color:#f4f8ff !important; font-weight:700; cursor:pointer; }
+@media(max-width:480px) { .wallet-info-modal { width:min(100%,420px); padding:22px 18px; border-radius:16px 0 0 16px; } }
+.wallet-info-copyrow { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+.wallet-info-copyrow code { flex:1; min-width:0; padding:9px 10px; border:1px solid rgba(120,170,235,.25); border-radius:8px; background:#07152b; color:#eaf2ff; font: .85rem/1.5 monospace; overflow-wrap:anywhere; white-space:normal; }
+.wallet-info-seed code { line-height:1.8; }
+.wallet-info-copy { flex:0 0 auto; border:1px solid #3978c7; border-radius:8px; padding:9px 12px; background:#174a91 !important; color:#f4f8ff !important; cursor:pointer; font-weight:700; }
+.wallet-info-copy:active { transform:scale(.97); }
+.wallet-info-sensitive.blurred { filter:blur(6px); user-select:none; transition:filter .2s ease; }
+.wallet-info-sensitive:not(.blurred) { filter:none; }
+.wallet-info-reveal { flex:0 0 auto; border:1px solid rgba(120,170,235,.35); border-radius:8px; padding:9px 12px; background:#0d2340 !important; color:#eaf2ff !important; cursor:pointer; font-weight:700; }
+@media(max-width:400px) { .wallet-info-copyrow { flex-direction:column; width:100%; } .wallet-info-copy { align-self:flex-start; } }
+@media print { .wallet-info-overlay { display:none !important; } }
+</style>
+<script id="wallet-info-panel-handler">
+(function(){
+  const walletButton = document.getElementById('walletBtn');
+  const overlay = document.getElementById('walletInfoOverlay');
+  const closeButton = document.getElementById('walletInfoClose');
+  const doneButton = document.getElementById('walletInfoDone');
+  if (!walletButton || !overlay) return;
+  function openWalletInfo(event){ event.preventDefault(); if(overlay.classList.contains('open')){closeWalletInfo();return;} overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); closeButton.focus(); }
+  function closeWalletInfo(){ overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); walletButton.focus(); }
+  walletButton.addEventListener('click', openWalletInfo);
+  closeButton.addEventListener('click', closeWalletInfo);
+  doneButton.addEventListener('click', closeWalletInfo);
+  overlay.addEventListener('click', function(event){ if(event.target === overlay) closeWalletInfo(); });
+  overlay.querySelectorAll('[data-reveal-target]').forEach(function(button){
+    button.addEventListener('click', function(){
+      const target = document.getElementById(button.getAttribute('data-reveal-target'));
+      if (!target) return;
+      const isBlurred = target.classList.toggle('blurred');
+      button.textContent = isBlurred ? 'Show' : 'Hide';
+    });
+  });
+  function showCopyToast(message, type){
+    let toast=document.getElementById('walletCopyToast');
+    if(!toast){toast=document.createElement('div');toast.id='walletCopyToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}
+    toast.textContent=message;toast.dataset.type=type||'success';toast.classList.add('show');
+    clearTimeout(window.__walletCopyToastTimer);window.__walletCopyToastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+  }
+  function walletCopyConfirm(label){
+    return new Promise(function(resolve){
+      let dialog=document.getElementById('walletCopyConfirmDialog');
+      if(!dialog){
+        dialog=document.createElement('div');dialog.id='walletCopyConfirmDialog';dialog.className='wallet-copy-confirm-overlay';
+        dialog.innerHTML='<section class=\"wallet-copy-confirm\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"walletCopyConfirmTitle\"><h3 id=\"walletCopyConfirmTitle\">Confirm copy</h3><p id=\"walletCopyConfirmMessage\"></p><div class=\"wallet-copy-confirm-actions\"><button type=\"button\" id=\"walletCopyConfirmCancel\">Cancel</button><button type=\"button\" id=\"walletCopyConfirmOk\">Copy</button></div></section>';
+        document.body.appendChild(dialog);
+      }
+      dialog.querySelector('#walletCopyConfirmMessage').textContent='Copy this '+label.toLowerCase()+' to your clipboard?';
+      dialog.classList.add('open');
+      const cancel=dialog.querySelector('#walletCopyConfirmCancel'), ok=dialog.querySelector('#walletCopyConfirmOk');
+      function finish(result){dialog.classList.remove('open');cancel.removeEventListener('click',onCancel);ok.removeEventListener('click',onOk);dialog.removeEventListener('click',onBackdrop);resolve(result);}
+      function onCancel(){finish(false)} function onOk(){finish(true)} function onBackdrop(e){if(e.target===dialog)finish(false)}
+      cancel.addEventListener('click',onCancel);ok.addEventListener('click',onOk);dialog.addEventListener('click',onBackdrop);ok.focus();
+    });
+  }
+  overlay.querySelectorAll('[data-copy-target]').forEach(function(button){
+    button.addEventListener('click', async function(){
+      const target = document.getElementById(button.getAttribute('data-copy-target'));
+      if (!target || button.dataset.copyBusy==='1') return;
+      let prefs={}; try{prefs=JSON.parse(localStorage.getItem('walletPreferences')||'{}')}catch(e){}
+      const label=button.getAttribute('data-copy-target')==='sampleWalletSeed'?'Seed phrase':'Wallet address';
+      if(prefs.prefConfirmCopy && !(await walletCopyConfirm(label))){showCopyToast('Copy cancelled','neutral');return;}
+      const original = button.textContent;button.dataset.copyBusy='1';button.disabled=true;
+      let copied=false;
+      const copyValue=target.textContent.trim();
+      try {
+        if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(copyValue);copied=true;}
+      } catch (err) { copied=false; }
+      if(!copied){
+        let temp=null;
+        try{
+          temp=document.createElement('textarea');temp.value=copyValue;temp.setAttribute('readonly','');
+          temp.style.position='fixed';temp.style.top='0';temp.style.left='-9999px';temp.style.opacity='0';
+          document.body.appendChild(temp);temp.focus();temp.select();temp.setSelectionRange(0,temp.value.length);
+          copied=!!document.execCommand('copy');
+        }catch(fallbackErr){copied=false;}
+        finally{if(temp && temp.parentNode)temp.parentNode.removeChild(temp);}
+      }
+      if(prefs.prefCopyFeedback !== false){
+        button.textContent=copied?'✓ Copied':'Copy failed';
+        button.classList.toggle('copy-success',copied);button.classList.toggle('copy-error',!copied);
+        showCopyToast(copied?'✓ '+label+' copied to clipboard':'⚠ Could not copy. Select the text and copy manually.',copied?'success':'error');
+      }
+      setTimeout(function(){button.textContent=original;button.classList.remove('copy-success','copy-error');button.disabled=false;button.dataset.copyBusy='0';},2200);
+    });
+  });
+  document.addEventListener('keydown', function(event){ if(event.key === 'Escape' && overlay.classList.contains('open')) closeWalletInfo(); });
+})();
+</script>
+
+
+<!-- Wallet preferences (demo UI; settings are stored locally in this browser) -->
+<div class="wallet-preferences-overlay" id="walletPreferencesOverlay" aria-hidden="true">
+  <section class="wallet-preferences-modal" role="dialog" aria-modal="true" aria-labelledby="walletPreferencesTitle">
+    <button type="button" class="wallet-preferences-close" id="walletPreferencesClose" aria-label="Close preferences">&times;</button>
+    <h2 id="walletPreferencesTitle">Wallet Preferences</h2>
+    <p class="wallet-preferences-note">Preferences are saved for this gateway. They are different from your application preferences.</p>
+    <div class="wallet-pref-row"><div><strong>Mask sensitive information</strong><small>Blur the address and seed phrase when the wallet opens.</small></div><label class="wallet-pref-switch"><input id="prefMaskSensitive" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-row"><div><strong>Auto-hide revealed details</strong><small>Hide sensitive details again after the selected time.</small></div><select id="prefAutoHide"><option value="0">Never (until closed)</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Confirm before copying</strong><small>Ask before copying address or seed phrase.</small></div><label class="wallet-pref-switch"><input id="prefConfirmCopy" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option><option>Ethereum Sepolia (testnet)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Currency display</strong><small>Preferred currency label (no live conversion).</small></div><select id="prefCurrency"><option value="USDT">USDT (₮)</option><option value="USD">USD ($)</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Reduce animations</strong><small>Use less motion for transitions.</small></div><label class="wallet-pref-switch"><input id="prefReduceMotion" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-row"><div><strong>Copy feedback</strong><small>Show a brief copied confirmation.</small></div><label class="wallet-pref-switch"><input id="prefCopyFeedback" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-row"><div><strong>Auto-lock after inactivity</strong><small>Blur sensitive wallet details and close the wallet panel after idle time.</small></div><select id="prefIdleLock"><option value="0">Off</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Privacy blur when switching tabs</strong><small>Hide revealed address and seed when this tab is not active.</small></div><label class="wallet-pref-switch"><input id="prefBlurOnHidden" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-row"><div><strong>Compact wallet panel</strong><small>Reduce spacing inside the wallet information panel.</small></div><label class="wallet-pref-switch"><input id="prefCompactPanel" type="checkbox"><span></span></label></div>
+    <div class="wallet-pref-actions"><button type="button" id="prefReset">Reset defaults</button><button type="button" id="prefSave">Save preferences</button></div>
+    <p id="walletPreferencesStatus" class="wallet-preferences-status" role="status" aria-live="polite"></p>
+  </section>
+</div>
+<style id="wallet-preferences-styles">
+.wallet-info-actions{display:flex;gap:10px;margin-top:16px}.wallet-info-actions button{flex:1;margin-top:0}
+.wallet-info-preferences{padding:12px 16px;border-radius:10px;border:1px solid #31577f;background:#0d2340!important;color:#eaf2ff!important;font-weight:700;cursor:pointer}
+.wallet-preferences-overlay{display:none;position:fixed;inset:0;z-index:1000000;padding:16px;background:rgba(2,8,20,.8);backdrop-filter:blur(5px);align-items:center;justify-content:center}.wallet-preferences-overlay.open{display:flex}
+.wallet-preferences-modal{position:relative;width:min(100%,500px);max-height:90vh;overflow:auto;padding:24px;border:1px solid #31577f;border-radius:18px;background:#0d2340;color:#eaf2ff;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+.wallet-preferences-modal h2{margin:0 36px 8px 0;font-size:1.3rem}.wallet-preferences-note{color:#a9bfdc;font-size:.85rem;line-height:1.5;margin:0 0 12px}
+.wallet-preferences-close{position:absolute;top:9px;right:12px;border:0;background:transparent!important;color:#eaf2ff!important;font-size:28px;padding:6px 10px;cursor:pointer}
+.wallet-pref-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(120,170,235,.2)}.wallet-pref-row>div{min-width:0;display:flex;flex-direction:column;gap:4px}.wallet-pref-row strong{font-size:.9rem}.wallet-pref-row small{color:#a9bfdc;font-size:.78rem;line-height:1.45}.wallet-pref-row select{width:auto;min-width:145px;max-width:48%;padding:8px;border:1px solid #31577f;border-radius:8px;background:#081a31!important;color:#eaf2ff!important}
+.wallet-pref-switch{position:relative;display:inline-flex;flex-shrink:0;width:44px;height:24px}.wallet-pref-switch input{opacity:0;width:0;height:0}.wallet-pref-switch span{position:absolute;inset:0;border-radius:20px;background:#33465f;border:1px solid #54708f;cursor:pointer;transition:.2s}.wallet-pref-switch span:before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#eaf2ff;transition:.2s}.wallet-pref-switch input:checked+span{background:#2563eb}.wallet-pref-switch input:checked+span:before{transform:translateX(20px)}.wallet-pref-switch input:focus-visible+span{outline:2px solid #93c5fd;outline-offset:2px}
+.wallet-pref-actions{display:flex;gap:10px;margin-top:14px}.wallet-pref-actions button{flex:1;border-radius:9px;padding:11px 14px;border:1px solid #3978c7;background:#174a91!important;color:#f4f8ff!important;font-weight:700;cursor:pointer}.wallet-pref-actions #prefReset{background:#0d2340!important}.wallet-preferences-status{min-height:1.2em;margin:8px 0 0;color:#9fd0ff;font-size:.82rem}
+.wallet-info-sensitive{transition:filter .18s ease}html.wallet-compact-wallet #walletInfoOverlay .wallet-info-modal{padding:18px 18px}html.wallet-compact-wallet #walletInfoOverlay .wallet-info-item{padding:8px 0}html.wallet-compact-wallet #walletInfoOverlay .wallet-info-note{margin-bottom:10px}html.wallet-reduce-motion *,html.wallet-reduce-motion *:before,html.wallet-reduce-motion *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(max-width:420px){.wallet-preferences-modal{padding:20px 16px}.wallet-pref-row{align-items:flex-start;flex-wrap:wrap}.wallet-pref-row select{max-width:100%;width:100%}.wallet-pref-actions{flex-direction:column}.wallet-info-actions{flex-direction:column}}
+@media print{.wallet-preferences-overlay{display:none!important}}
+</style>
+<script id="wallet-preferences-handler">
+(function(){
+ const prefsOverlay=document.getElementById('walletPreferencesOverlay'), infoOverlay=document.getElementById('walletInfoOverlay');
+ const openPrefs=document.getElementById('walletPreferencesOpen'), closePrefs=document.getElementById('walletPreferencesClose');
+ const ids=['prefMaskSensitive','prefAutoHide','prefConfirmCopy','prefNetwork','prefCurrency','prefReduceMotion','prefCopyFeedback','prefIdleLock','prefBlurOnHidden','prefCompactPanel'];
+ const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Ethereum (ERC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
+ let hideTimer=null, idleLockTimer=null;
+ function getPrefs(){try{return {...defaults,...JSON.parse(localStorage.getItem('walletPreferences')||'{}')}}catch(e){return {...defaults}}}
+ function loadPrefs(){const p=getPrefs();ids.forEach(id=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=!!p[id];else el.value=p[id]??defaults[id]}})}
+ function savePrefs(showMessage=true){const p={};ids.forEach(id=>{const el=document.getElementById(id);p[id]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem('walletPreferences',JSON.stringify(p));applyPrefs(p);if(showMessage){const status=document.getElementById('walletPreferencesStatus');status.textContent='Preferences saved on this device.';}}
+ function applyPrefs(p=getPrefs()){
+  document.getElementById('sampleWalletAddress')?.classList.toggle('blurred',!!p.prefMaskSensitive);
+  document.getElementById('sampleWalletSeed')?.classList.toggle('blurred',!!p.prefMaskSensitive);
+  document.querySelectorAll('[data-reveal-target]').forEach(btn=>{const target=document.getElementById(btn.dataset.revealTarget);btn.textContent=target?.classList.contains('blurred')?'Show':'Hide'});
+  const networkText=document.querySelector('#walletInfoOverlay .wallet-info-item:nth-of-type(2) strong');if(networkText)networkText.textContent=p.prefNetwork+' tokens';
+  document.documentElement.dataset.currencyPreference=p.prefCurrency;
+  const currencyEl=document.getElementById('currencySymbol');if(currencyEl){currencyEl.textContent=p.prefCurrency==='USD'?'$':'ᴜsᴅᴛ';}
+  const balanceEl=document.getElementById('balanceValue');if(balanceEl&&!isHidden){balanceEl.textContent=actualBalance;}
+  document.documentElement.classList.toggle('wallet-reduce-motion',!!p.prefReduceMotion);
+  document.documentElement.classList.toggle('wallet-compact-wallet',!!p.prefCompactPanel);
+  startIdleLock();
+ }
+ function revealAutoHide(){clearTimeout(hideTimer);const seconds=Number(getPrefs().prefAutoHide);if(!seconds)return;hideTimer=setTimeout(()=>{['sampleWalletAddress','sampleWalletSeed'].forEach(id=>document.getElementById(id)?.classList.add('blurred'));document.querySelectorAll('[data-reveal-target]').forEach(btn=>btn.textContent='Show')},seconds*1000)}
+ function lockWalletDetails(closePanel=false){clearTimeout(hideTimer);['sampleWalletAddress','sampleWalletSeed'].forEach(id=>document.getElementById(id)?.classList.add('blurred'));document.querySelectorAll('[data-reveal-target]').forEach(btn=>btn.textContent='Show');if(closePanel&&infoOverlay?.classList.contains('open')){infoOverlay.classList.remove('open');infoOverlay.setAttribute('aria-hidden','true')}}
+ function startIdleLock(){clearTimeout(idleLockTimer);const seconds=Number(getPrefs().prefIdleLock||0);if(!seconds)return;idleLockTimer=setTimeout(()=>lockWalletDetails(true),seconds*1000)}
+ ['pointerdown','keydown','mousemove','touchstart','scroll'].forEach(type=>document.addEventListener(type,()=>{if(infoOverlay?.classList.contains('open'))startIdleLock()},{passive:true}));
+ document.addEventListener('visibilitychange',()=>{const p=getPrefs();if(document.hidden&&p.prefBlurOnHidden)lockWalletDetails(false);else if(!document.hidden&&infoOverlay?.classList.contains('open'))startIdleLock()});
+ document.getElementById('walletBtn')?.addEventListener('click',()=>{setTimeout(()=>{if(infoOverlay?.classList.contains('open'))startIdleLock();else{clearTimeout(idleLockTimer);lockWalletDetails(false)}},0)});
+ openPrefs?.addEventListener('click',()=>{loadPrefs();prefsOverlay.classList.add('open');prefsOverlay.setAttribute('aria-hidden','false');document.getElementById('prefMaskSensitive').focus()});
+ closePrefs?.addEventListener('click',()=>{prefsOverlay.classList.remove('open');prefsOverlay.setAttribute('aria-hidden','true')});
+ prefsOverlay?.addEventListener('click',e=>{if(e.target===prefsOverlay){prefsOverlay.classList.remove('open');prefsOverlay.setAttribute('aria-hidden','true')}});
+ document.getElementById('prefSave')?.addEventListener('click',()=>{savePrefs();prefsOverlay.classList.remove('open');prefsOverlay.setAttribute('aria-hidden','true')});
+ document.getElementById('prefReset')?.addEventListener('click',()=>{ids.forEach(id=>{const el=document.getElementById(id);if(el.type==='checkbox')el.checked=!!defaults[id];else el.value=defaults[id]});savePrefs(false);document.getElementById('walletPreferencesStatus').textContent='Defaults restored.'});
+ document.querySelectorAll('[data-reveal-target]').forEach(btn=>btn.addEventListener('click',()=>{if(!document.getElementById(btn.dataset.revealTarget)?.classList.contains('blurred'))revealAutoHide()}));
+ document.getElementById('walletInfoClose')?.addEventListener('click',()=>{clearTimeout(hideTimer);clearTimeout(idleLockTimer);['sampleWalletAddress','sampleWalletSeed'].forEach(id=>document.getElementById(id)?.classList.add('blurred'))});
+ document.getElementById('walletInfoDone')?.addEventListener('click',()=>{clearTimeout(hideTimer);clearTimeout(idleLockTimer);['sampleWalletAddress','sampleWalletSeed'].forEach(id=>document.getElementById(id)?.classList.add('blurred'))});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&prefsOverlay.classList.contains('open')){prefsOverlay.classList.remove('open');prefsOverlay.setAttribute('aria-hidden','true')}});
+ applyPrefs();
+})();
+</script>
+
+<style id="wallet-copy-feedback-enhancements">
+#walletCopyToast{position:fixed;z-index:999999;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:min(92vw,460px);padding:12px 18px;border:1px solid rgba(130,190,255,.38);border-radius:12px;background:rgba(8,25,48,.97);color:#edf6ff;box-shadow:0 12px 35px rgba(0,0,0,.4);font:600 14px/1.4 system-ui,sans-serif;text-align:center;transition:opacity .2s ease,transform .2s ease;backdrop-filter:blur(8px)}
+#walletCopyToast.show{opacity:1;transform:translate(-50%,0)}#walletCopyToast[data-type="success"]{border-color:#36c98a}#walletCopyToast[data-type="error"]{border-color:#ff7777;color:#ffe3e3}#walletCopyToast[data-type="neutral"]{border-color:#6e91b8}
+.wallet-info-copy.copy-success{background:#167b54!important;border-color:#36c98a!important}.wallet-info-copy.copy-error{background:#8d3131!important;border-color:#ff7777!important}.wallet-info-copy:disabled{opacity:.85;cursor:wait}
+@media(prefers-reduced-motion:reduce){#walletCopyToast{transition:none}}
+</style>
+
+<style id="wallet-copy-confirm-styles">
+.wallet-copy-confirm-overlay{display:none;position:fixed;inset:0;z-index:1000005;background:rgba(2,8,20,.76);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}.wallet-copy-confirm-overlay.open{display:flex}.wallet-copy-confirm{width:min(100%,360px);padding:22px;border-radius:15px;border:1px solid #31577f;background:#0d2340;color:#eaf2ff;box-shadow:0 20px 60px rgba(0,0,0,.55)}.wallet-copy-confirm h3{margin:0 0 9px;font-size:1.1rem}.wallet-copy-confirm p{margin:0 0 18px;color:#b8cce5;line-height:1.5}.wallet-copy-confirm-actions{display:flex;justify-content:flex-end;gap:9px}.wallet-copy-confirm-actions button{border:1px solid #3978c7;border-radius:8px;padding:9px 14px;background:#174a91;color:#f4f8ff;font-weight:700;cursor:pointer}.wallet-copy-confirm-actions #walletCopyConfirmCancel{background:#0b1c32;border-color:#526b87}
+</style>
+
+<style id="cardro-blue-stripe-wallpaper">
+/* Paint the wallet wallpaper on the root canvas too, so mobile browsers never
+   expose a black page canvas while rebuilding the body during refresh. */
+html {
+    min-height: 100%;
+    background-color: #061329 !important;
+    background-image:
+        radial-gradient(ellipse at 14% 18%, rgba(38, 112, 238, .34), transparent 34%),
+        radial-gradient(ellipse at 84% 78%, rgba(0, 190, 255, .22), transparent 32%),
+        radial-gradient(ellipse at 52% 48%, rgba(35, 75, 160, .18), transparent 48%),
+        conic-gradient(from 215deg at 78% 20%, transparent 0deg, rgba(57, 139, 255, .10) 42deg, transparent 105deg, rgba(0, 194, 255, .08) 170deg, transparent 230deg),
+        repeating-linear-gradient(135deg, rgba(126, 190, 255, .035) 0 1px, transparent 1px 54px),
+        repeating-linear-gradient(45deg, rgba(80, 153, 255, .025) 0 1px, transparent 1px 82px),
+        linear-gradient(145deg, #030a19 0%, #081b3a 48%, #061329 100%) !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+}
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: inherit;
+    background-color: #061329 !important;
+    background-image:
+        radial-gradient(ellipse at 14% 18%, rgba(38, 112, 238, .34), transparent 34%),
+        radial-gradient(ellipse at 84% 78%, rgba(0, 190, 255, .22), transparent 32%),
+        radial-gradient(ellipse at 52% 48%, rgba(35, 75, 160, .18), transparent 48%),
+        conic-gradient(from 215deg at 78% 20%, transparent 0deg, rgba(57, 139, 255, .10) 42deg, transparent 105deg, rgba(0, 194, 255, .08) 170deg, transparent 230deg),
+        repeating-linear-gradient(135deg, rgba(126, 190, 255, .035) 0 1px, transparent 1px 54px),
+        repeating-linear-gradient(45deg, rgba(80, 153, 255, .025) 0 1px, transparent 1px 82px),
+        linear-gradient(145deg, #030a19 0%, #081b3a 48%, #061329 100%) !important;
+    background-size: cover !important;
+}
+</style>
+
+<style id="fab-smooth-blur-reveal">
+/* Smooth, blurred entrance for the movable messenger trigger on every refresh. */
+#draggableFab {
+  opacity: 0;
+  filter: blur(16px);
+  transform: translate3d(0, 18px, 0) scale(.88);
+  transform-origin: center center;
+  will-change: opacity, filter, transform;
+  animation: fabSmoothReveal 1.05s cubic-bezier(.16, 1, .3, 1) .12s both;
+}
+@keyframes fabSmoothReveal {
+  0% {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translate3d(0, 18px, 0) scale(.88);
+  }
+  55% {
+    opacity: .82;
+    filter: blur(4px);
+    transform: translate3d(0, 3px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Softer, more fluid menu expansion and button feedback. */
+#draggableFab .fab-main,
+#draggableFab .fab-link-item,
+#draggableFab .fab-title,
+#draggableFab .fab-links {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1) !important;
+}
+#draggableFab .fab-main {
+  transition:
+    background-color .28s ease,
+    transform .42s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .35s ease !important;
+}
+#draggableFab .fab-main svg {
+  transition: transform .48s cubic-bezier(.22, 1, .36, 1) !important;
+}
+#draggableFab .fab-link-item {
+  transition:
+    transform .42s cubic-bezier(.22, 1, .36, 1),
+    background-color .28s ease,
+    box-shadow .32s ease !important;
+}
+#draggableFab .fab-title {
+  transition:
+    transform .38s cubic-bezier(.22, 1, .36, 1),
+    opacity .32s ease,
+    background-color .28s ease !important;
+}
+#draggableFab .fab-links {
+  transition:
+    max-height .48s cubic-bezier(.22, 1, .36, 1),
+    opacity .34s ease,
+    margin-bottom .42s cubic-bezier(.22, 1, .36, 1),
+    visibility .34s !important;
+}
+#draggableFab .fab-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+#draggableFab:active {
+  cursor: grabbing;
+}
+
+/* Keep the wallet messenger's refresh reveal reliable even when reduced-motion
+   preferences are enabled; the rest of the page still respects those preferences. */
+html.wallet-reduce-motion #draggableFab {
+  animation: fabSmoothReveal 1.05s cubic-bezier(.16, 1, .3, 1) .12s both !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #draggableFab {
+    animation: fabSmoothReveal 1.05s cubic-bezier(.16, 1, .3, 1) .12s both !important;
+  }
+  #draggableFab .fab-main,
+  #draggableFab .fab-main svg,
+  #draggableFab .fab-link-item,
+  #draggableFab .fab-title,
+  #draggableFab .fab-links {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
+
+
+
+
+<!-- Reliable viewport-level corner controls: keep outside transformed page wrappers. -->
+<style id="wallet-corner-controls-final-fix">
+html, body { overflow-x: hidden !important; }
+#tinyClock {
+  position: fixed !important;
+  left: max(14px, env(safe-area-inset-left)) !important;
+  right: auto !important;
+  bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  z-index: 2147483000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 132px !important;
+  min-height: 54px !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg,rgba(5,12,26,.96),rgba(15,31,55,.88)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.48), 0 0 18px rgba(255,255,255,.18) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  transform-origin: bottom left !important;
+  animation: walletClockEdgeRiseFix 1.15s cubic-bezier(.16,1,.3,1) .12s both !important;
+}
+#tinyClock .time-display { display:block !important; color:#fff !important; font-size:1.02rem !important; font-weight:800 !important; line-height:1.2 !important; letter-spacing:.08em !important; }
+#tinyClock .date-display { display:block !important; color:rgba(255,255,255,.76) !important; font-size:.66rem !important; line-height:1.2 !important; margin-top:4px !important; }
+#draggableFab {
+  position: fixed !important;
+  left: auto !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  z-index: 2147483001 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: max-content !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform-origin: bottom right !important;
+  animation: walletFabEdgeRiseFix 1.2s cubic-bezier(.16,1,.3,1) .2s both !important;
+}
+#draggableFab #fabToggle {
+  display:flex !important;
+  width:68px !important;
+  height:68px !important;
+  min-width:68px !important;
+  min-height:68px !important;
+  border-radius:50% !important;
+  border:1.5px solid rgba(255,255,255,.8) !important;
+  background: radial-gradient(circle at 32% 24%,#30343b 0%,#080a0e 62%,#000 100%) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.56), 0 0 0 4px rgba(255,255,255,.07), 0 0 22px rgba(255,255,255,.28) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  flex:0 0 68px !important;
+}
+#draggableFab #fabToggle svg { width:56px !important; height:56px !important; max-width:56px !important; max-height:56px !important; }
+@keyframes walletClockEdgeRiseFix {
+  0% { opacity:0; filter:blur(12px); transform:translate3d(0,115%,0) scale(.88); }
+  68% { opacity:1; filter:blur(1px); transform:translate3d(0,-4px,0) scale(1.025); }
+  100% { opacity:1; filter:blur(0); transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes walletFabEdgeRiseFix {
+  0% { opacity:0; filter:blur(14px); transform:translate3d(0,125%,0) scale(.78); }
+  68% { opacity:1; filter:blur(1px); transform:translate3d(0,-5px,0) scale(1.04); }
+  100% { opacity:1; filter:blur(0); transform:translate3d(0,0,0) scale(1); }
+}
+@media (max-width:480px) {
+  #tinyClock { left:10px !important; bottom:calc(20px + env(safe-area-inset-bottom)) !important; min-width:124px !important; }
+  #draggableFab { right:12px !important; bottom:calc(20px + env(safe-area-inset-bottom)) !important; }
+  #draggableFab #fabToggle { width:64px !important; height:64px !important; min-width:64px !important; min-height:64px !important; flex-basis:64px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tinyClock, #draggableFab { animation-duration:.01ms !important; animation-delay:0ms !important; }
+}
+</style>
+<script id="wallet-corner-controls-dom-repair">
+(function () {
+  function repairWalletCornerControls() {
+    const clock = document.getElementById('tinyClock');
+    const fab = document.getElementById('draggableFab');
+    // Direct children of body avoid clipping/stacking contexts created by page sections.
+    if (clock && clock.parentElement !== document.body) document.body.appendChild(clock);
+    if (fab && fab.parentElement !== document.body) document.body.appendChild(fab);
+    const time = document.getElementById('timeText');
+    const date = document.getElementById('dateText');
+    if (time && date) {
+      const tick = () => {
+        const now = new Date();
+        time.textContent = now.toLocaleTimeString([], {hour12:false});
+        date.textContent = now.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
+      };
+      tick();
+      if (!window.__walletCornerClockInterval) window.__walletCornerClockInterval = setInterval(tick,1000);
+    }
+    if (clock) { clock.style.display='flex'; clock.style.visibility='visible'; clock.style.opacity='1'; }
+    if (fab) { fab.style.display='flex'; fab.style.visibility='visible'; }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', repairWalletCornerControls, {once:true});
+  else repairWalletCornerControls();
+})();
+</script>
+
+<style id="wallet-fab-drag-interaction-fix">
+#draggableFab { pointer-events:auto !important; touch-action:none !important; user-select:none !important; -webkit-user-select:none !important; cursor:grab !important; bottom:calc(112px + env(safe-area-inset-bottom)) !important; right:20px !important; }
+#draggableFab:active { cursor:grabbing !important; }
+#draggableFab #fabToggle { touch-action:none !important; }
+@media (max-width:600px) { #draggableFab { bottom:calc(112px + env(safe-area-inset-bottom)) !important; right:20px !important; } }
+</style>
+
+
+<style id="wallet-timer-fully-visible-position-fix">
+/* Lift the running timer clear of the mobile browser's bottom controls. */
+#tinyClock {
+  position: fixed !important;
+  top: auto !important;
+  bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+  right: auto !important;
+  z-index: 2147483002 !important;
+  margin-bottom: 0 !important;
+  transform-origin: bottom left !important;
+}
+@media (max-width: 600px) {
+  #tinyClock {
+    bottom: calc(124px + env(safe-area-inset-bottom)) !important;
+    left: max(16px, env(safe-area-inset-left)) !important;
+  }
+}
+</style>
+
+
+<!-- Disable long-press copy/share/context actions while preserving normal form editing. -->
+<style id="disable-long-press-copy-share">
+  html, body, body * {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    /* Keep the native mobile editing menu available so users can paste. */
+    -webkit-touch-callout: default !important;
+    touch-action: auto !important;
+  }
+  img, a, svg {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+  }
+</style>
+<script id="disable-long-press-copy-share-events">
+(function () {
+  // Block browser long-press menus (including Copy, Share, and image/link actions).
+  document.addEventListener('contextmenu', function (event) {
+    const el = event.target;
+    // Allow native Paste/Select controls inside editable fields; block page-level menus elsewhere.
+    if (el && el.closest && el.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  // Prevent selecting page text and dragging page assets; keep form controls usable.
+  document.addEventListener('selectstart', function (event) {
+    const el = event.target;
+    if (el && el.closest && el.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')) return;
+    event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (event) {
+    event.preventDefault();
+  }, true);
+})();
+</script>
+
+
+<style id="wallet-editable-paste-compatibility-fix">
+/* Editable controls retain native selection and paste support. */
+input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+  touch-action: auto !important;
+}
+</style>

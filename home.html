@@ -1,8 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#000000; color-scheme:dark;">
 <head>
+<script id="cardro-session-gate">
+(function () {
+  var key = 'cardro_login_started_at';
+  var startedAt = 0;
+  try { startedAt = Number(sessionStorage.getItem(key) || 0); } catch (e) {}
+  if (!startedAt || !Number.isFinite(startedAt) || Date.now() - startedAt >= 3 * 60 * 1000) {
+    try { sessionStorage.removeItem(key); } catch (e) {}
+    window.location.replace('index.html');
+  }
+})();
+</script>
+
+<style id="critical-black-canvas">
+:root { color-scheme: dark; background: #000000; }
+html, body { background: #000000 !important; background-color: #000000 !important; }
+html { color-scheme: dark; }
+
+/* Briefly soften the page during a refresh, then reveal it smoothly. */
+html.page-refreshing body > * { filter: blur(11px); opacity: .58; }
+html body > * { transition: filter .55s ease, opacity .55s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html.page-refreshing body > * { filter: none; opacity: 1; }
+  html body > * { transition: none; }
+}
+</style>
+<script id="refresh-blur-start">
+  document.documentElement.classList.add('page-refreshing');
+  window.addEventListener('load', function () {
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('page-refreshing');
+    }, 260);
+  }, { once: true });
+</script>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
     <title>Cardro X Pro</title>
     <style>
         :root {
@@ -197,6 +231,908 @@
             100% { transform: translateX(-33.3333%); }
         }
     </style>
+
+<style id="integrated-messenger-widget-styles">
+
+  #form-card, #form-card *{ box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, sans-serif; }
+  
+  
+  /* Initial hidden state with animation setup */
+  #form-card{ 
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(1);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, border-color 0.3s, box-shadow 0.3s;
+    
+    background: rgba(13, 17, 26, 0.75); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    padding: 22px; 
+    border-radius: 10px; 
+    border: 1px solid rgba(255, 255, 255, 0.04); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    width: 100%; 
+    max-width: 340px; 
+    position: relative; 
+  }
+  
+  /* Class to trigger the fade-in and slide-up animation */
+  #form-card.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  #form-card .form-card:hover{ border-color: rgba(0, 114, 255, 0.25); box-shadow: 0 12px 35px rgba(0, 114, 255, 0.08); }
+  
+  #form-card h2{ color: #ffffff; font-size: 18px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 3px; }
+  #form-card .subtitle{ color: #64748b; font-size: 11px; margin-bottom: 18px; }
+  #form-card .form-group{ margin-bottom: 12px; }
+  #form-card label{ display: block; margin-bottom: 5px; color: #94a3b8; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  #form-card input[type="email"], #form-card textarea{ width: 100%; padding: 9px 12px; background-color: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #ffffff; font-size: 13px; transition: all 0.2s ease; }
+  #form-card input[type="email"]::placeholder, #form-card textarea::placeholder{ color: #475569; }
+  #form-card input[type="email"]:focus, #form-card textarea:focus{ border-color: #00f2fe; background-color: rgba(15, 23, 42, 0.8); outline: none; box-shadow: 0 0 10px rgba(0, 242, 254, 0.1); }
+  #form-card textarea{ resize: none; height: 85px; line-height: 1.4; }
+  #form-card button{ width: 100%; padding: 10px; background: linear-gradient(90deg, #0072ff, #00f2fe); color: #ffffff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
+  #form-card button:hover{ filter: brightness(1.08); }
+  #form-card button:active{ transform: scale(0.99); }
+  #form-card button:disabled{ background: #1e293b; color: #64748b; cursor: not-allowed; transform: none; filter: none; }
+  #form-card #status-message{ margin-top: 10px; padding: 8px; border-radius: 6px; font-size: 12px; text-align: center; display: none; }
+  #form-card #status-message.success{ background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); color: #34d399; display: block; }
+  #form-card #status-message.error{ background-color: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #f87171; display: block; }
+  #form-card .bot-chat-box{ margin-top: 15px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 6px; padding: 10px; font-size: 12px; display: none; }
+  #form-card .bot-header{ font-weight: 600; color: #00f2fe; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  #form-card .bot-message{ color: #cbd5e1; line-height: 1.4; }
+
+  /* Messenger conversation UI */
+  #form-card .bot-chat-box{ display:none; margin-top:14px; padding:12px; background:rgba(8,15,27,.88); border:1px solid rgba(148,163,184,.16); border-radius:14px; }
+  #form-card .bot-chat-box.is-visible{ display:block; }
+  #form-card .bot-chat-box > svg{ display:none; }
+  #form-card .bot-header{ padding:2px 2px 10px; border-bottom:1px solid rgba(148,163,184,.14); margin-bottom:10px; }
+  #form-card .chat-history{ display:flex; flex-direction:column; gap:10px; max-height: min(42vh, 340px); overflow-y:auto; padding:3px 2px 8px; overscroll-behavior:contain; scrollbar-width:thin; }
+  #form-card .chat-row{ display:flex; width:100%; }
+  #form-card .chat-row.sent{ justify-content:flex-end; }
+  #form-card .chat-row.received{ justify-content:flex-start; }
+  #form-card .chat-bubble{ max-width:86%; min-width:72px; padding:9px 11px 6px; border-radius:14px; color:#e5e7eb; font-size:12px; line-height:1.5; overflow-wrap:anywhere; white-space:pre-wrap; box-shadow:0 2px 8px rgba(0,0,0,.14); }
+  #form-card .chat-row.sent .chat-bubble{ background:linear-gradient(135deg,#075e54,#087f70); border-bottom-right-radius:4px; }
+  #form-card .chat-row.received .chat-bubble{ background:#202c3a; border:1px solid rgba(255,255,255,.045); border-bottom-left-radius:4px; }
+  #form-card .chat-meta{ display:flex; justify-content:flex-end; align-items:center; gap:5px; margin-top:4px; color:rgba(226,232,240,.68); font-size:9px; line-height:1.2; }
+  #form-card .chat-row.received .chat-meta{ justify-content:flex-start; }
+  #form-card .chat-sender{ font-weight:700; color:#67e8f9; margin-right:auto; }
+  #form-card .chat-typing{ color:#94a3b8; font-style:italic; }
+  #form-card #clear-chat-btn{ width:auto; min-width:30px; padding:5px 7px; background:transparent; color:#94a3b8; }
+  #form-card #clear-chat-btn:hover{ color:#f87171; }
+  @media(max-width:480px) { #form-card .chat-history{ max-height:38vh; } #form-card .chat-bubble{ max-width:92%; font-size:12px; } }
+
+  #form-card .clear-btn{ background: transparent; border: none; color: #64748b; font-size: 10px; cursor: pointer; text-decoration: underline; }
+  #form-card .clear-btn:hover{ color: #f87171; }
+  /* Fixed FAB Toggle Button (Removed active downscale states) */
+  #toggle-card-btn{ 
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    background: linear-gradient(90deg, #0072ff, #00f2fe); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    cursor: pointer; 
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4); 
+    z-index: 999; 
+    color: #fff; 
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent; /* Removes mobile tap highlight */
+  }
+
+
+  /* A dedicated chat transcript: fixed viewport, independently scrollable */
+  #form-card #bot-chat-box.bot-chat-box{
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid rgba(148,163,184,.18) !important;
+    border-radius: 18px !important;
+    background: #0b1420 !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.24);
+  }
+  #form-card #bot-chat-box.is-visible{ display: flex !important; flex-direction: column; }
+  #form-card .chat-topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:68px; padding:12px 16px; box-sizing:border-box;
+    background:linear-gradient(135deg,#142436,#101d2b);
+    border-bottom:1px solid rgba(148,163,184,.14);
+  }
+  #form-card .chat-contact{ display:flex; align-items:center; gap:11px; min-width:0; }
+  #form-card .chat-avatar{
+    width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center;
+    border-radius:50%; color:#06251f; font-size:16px; font-weight:800;
+    background:linear-gradient(145deg,#72f0d0,#26c6a4);
+    box-shadow:0 0 0 3px rgba(38,198,164,.12);
+  }
+  #form-card .chat-contact-copy{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  #form-card .chat-contact-copy strong{ color:#f1f5f9; font-size:13px; font-weight:700; letter-spacing:.1px; }
+  #form-card .chat-contact-copy span{ color:#9aabba; font-size:10px; }
+  #form-card .chat-online-dot{ display:inline-block; width:7px; height:7px; margin-right:5px; border-radius:50%; background:#35d49a; box-shadow:0 0 8px rgba(53,212,154,.5); vertical-align:middle; animation:chatPresencePulse 1.6s ease-in-out infinite; transition:background .2s ease, box-shadow .2s ease; }
+  #form-card .chat-online-dot.is-offline{ background:#87919d; box-shadow:0 0 7px rgba(135,145,157,.35); animation:chatPresencePulse 1.6s ease-in-out infinite; }
+  @keyframes chatPresencePulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.48; transform:scale(.78); } }
+  @media (prefers-reduced-motion: reduce){ #form-card .chat-online-dot, #form-card .chat-online-dot.is-offline{ animation:none; } }
+  #form-card #bot-chat-box .chat-clear{
+    width:34px !important; height:34px; flex:0 0 34px; display:grid; place-items:center;
+    padding:0 !important; border:1px solid rgba(148,163,184,.18) !important;
+    border-radius:10px !important; background:rgba(255,255,255,.04) !important;
+    color:#9aabba !important; cursor:pointer;
+  }
+  #form-card #bot-chat-box .chat-clear:hover{ color:#ff8585 !important; background:rgba(248,113,113,.1) !important; }
+  #form-card .chat-date-label{ display:flex; align-items:center; justify-content:center; padding:13px 12px 3px; }
+  #form-card .chat-date-label span{ padding:5px 11px; border:1px solid rgba(148,163,184,.12); border-radius:20px; background:rgba(148,163,184,.07); color:#9aabba; font-size:9px; letter-spacing:.45px; text-transform:uppercase; }
+  #form-card #bot-chat-box .chat-history{
+    display:flex !important; flex-direction:column; gap:15px;
+    width:100%; box-sizing:border-box;
+    height:clamp(245px, 38vh, 360px) !important;
+    min-height:245px !important; max-height:360px !important;
+    margin:0 !important; padding:17px 15px 20px !important;
+    overflow-y:auto !important; overflow-x:hidden !important;
+    background-color:#0b1420;
+    background-image:radial-gradient(rgba(148,163,184,.075) .7px,transparent .7px);
+    background-size:17px 17px;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin; scrollbar-color:#35485b transparent;
+    color:#e5edf5 !important; font-size:13px !important;
+  }
+  #form-card #bot-chat-box .chat-row{ display:flex; width:100%; flex:0 0 auto; align-items:flex-end; }
+  #form-card #bot-chat-box .chat-row.sent{ justify-content:flex-end; }
+  #form-card #bot-chat-box .chat-row.received{ justify-content:flex-start; }
+  #form-card #bot-chat-box .chat-bubble{
+    position:relative; box-sizing:border-box;
+    width:fit-content; max-width:min(82%,340px) !important; min-width:100px !important;
+    padding:11px 13px 8px !important; border-radius:16px !important;
+    color:#edf5f7 !important; font-size:13px !important; line-height:1.55 !important;
+    white-space:pre-wrap; overflow-wrap:anywhere;
+    box-shadow:0 3px 10px rgba(0,0,0,.16);
+  }
+  #form-card #bot-chat-box .chat-row.sent .chat-bubble{
+    background:linear-gradient(145deg,#075e54,#087c6d) !important;
+    border:1px solid rgba(91,226,190,.12); border-bottom-right-radius:5px !important;
+  }
+  #form-card #bot-chat-box .chat-row.received .chat-bubble{
+    background:#1b2a3a !important; border:1px solid rgba(148,163,184,.13);
+    border-bottom-left-radius:5px !important;
+  }
+  #form-card #bot-chat-box .chat-meta{ display:flex; align-items:center; justify-content:flex-end; gap:7px; margin-top:7px !important; color:rgba(220,232,240,.65) !important; font-size:9px !important; line-height:1.2; }
+  #form-card #bot-chat-box .chat-row.received .chat-meta{ justify-content:flex-start; }
+  #form-card #bot-chat-box .chat-sender{ margin-right:auto; color:#69d8c4 !important; font-size:9px; font-weight:700; letter-spacing:.35px; }
+  #form-card .chat-footnote{ padding:9px 13px 11px; border-top:1px solid rgba(148,163,184,.12); background:#101d2b; color:#718397; font-size:9px; text-align:center; }
+  #form-card .chat-empty-state{ margin:auto; padding:16px; color:#8294a7; font-size:12px; text-align:center; }
+  @media(min-width:700px) {
+    #form-card #bot-chat-box .chat-history{ height:330px !important; min-height:330px !important; max-height:330px !important; }
+    #form-card #bot-chat-box .chat-bubble{ max-width:min(78%,380px) !important; }
+  }
+  @media(max-width:480px) {
+    #form-card #bot-chat-box.bot-chat-box{ margin-top:16px !important; border-radius:15px !important; }
+    #form-card .chat-topbar{ min-height:62px; padding:10px 12px; }
+    #form-card .chat-avatar{ width:36px; height:36px; flex-basis:36px; }
+    #form-card #bot-chat-box .chat-history{ height:34vh !important; min-height:230px !important; max-height:290px !important; padding:14px 11px 17px !important; gap:13px; }
+    #form-card #bot-chat-box .chat-bubble{ max-width:88% !important; min-width:88px !important; padding:10px 11px 8px !important; font-size:12px !important; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    #form-card #bot-chat-box .chat-row{ animation:chatBubbleIn .18s ease-out both; }
+    @keyframes chatBubbleIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+  }
+
+
+  /* Roomier messenger layout with a fixed, independently scrollable transcript */
+  #form-card .bot-chat-box{
+    padding: 16px !important;
+    border-radius: 16px !important;
+    margin-top: 18px !important;
+    min-width: 0;
+  }
+  #form-card .bot-header{
+    padding: 4px 4px 12px !important;
+    margin-bottom: 12px !important;
+    font-size: 13px !important;
+  }
+  #form-card .chat-history{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    height: clamp(230px, 38vh, 340px) !important;
+    min-height: 230px !important;
+    max-height: clamp(230px, 38vh, 340px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 6px 12px !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+  }
+  #form-card .chat-row{ flex: 0 0 auto; }
+  #form-card .chat-bubble{
+    max-width: min(88%, 330px) !important;
+    min-width: 92px !important;
+    padding: 12px 14px 9px !important;
+    border-radius: 16px !important;
+    font-size: 13px !important;
+    line-height: 1.58 !important;
+  }
+  #form-card .chat-meta{
+    margin-top: 7px !important;
+    font-size: 10px !important;
+    gap: 7px !important;
+  }
+  @media (min-width: 700px) {
+    #form-card{ max-width: 410px; }
+    #form-card .chat-history{
+      height: 320px !important;
+      min-height: 320px !important;
+      max-height: 320px !important;
+    }
+    #form-card .chat-bubble{ max-width: 82% !important; }
+  }
+  @media (max-width: 480px) {
+    #form-card .bot-chat-box{ padding: 13px !important; }
+    #form-card .chat-history{
+      height: 34vh !important;
+      min-height: 220px !important;
+      max-height: 290px !important;
+      gap: 12px !important;
+    }
+    #form-card .chat-bubble{
+      max-width: 91% !important;
+      padding: 11px 12px 8px !important;
+      font-size: 12.5px !important;
+    }
+  }
+
+
+  /* Keep the messenger panel anchored to the viewport; only the transcript scrolls. */
+  
+  
+  #form-card.form-card{
+    position: fixed !important;
+    z-index: 1000 !important;
+    top: 50% !important;
+    left: auto !important;
+    right: var(--greeting-toast-right, 14px) !important;
+    bottom: auto !important;
+    width: min(720px, calc(100vw - 36px)) !important;
+    max-width: 720px !important;
+    max-height: calc(100dvh - 28px) !important;
+    margin: 0 !important;
+    padding: clamp(18px, 2.4vw, 28px) !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+    transform: translate(-50%, calc(-50% + 10px)) !important;
+  }
+  #form-card.form-card.show{
+    transform: translate(-50%, -50%) !important;
+  }
+  #form-card > svg{ flex: 0 0 auto; }
+  #form-card h2, #form-card .subtitle, #form-card #direct-message-form, #form-card #status-message{
+    flex: 0 0 auto;
+  }
+  #form-card #bot-chat-box{
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  #form-card #bot-chat-box .chat-history{
+    height: clamp(190px, 34dvh, 340px) !important;
+    min-height: 150px !important;
+    max-height: 340px !important;
+    flex: 0 1 auto;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y;
+  }
+  #form-card #message{
+    min-height: 72px;
+    max-height: 110px;
+  }
+  @media (min-width: 761px) {
+    #form-card.form-card{ width: min(760px, calc(100vw - 56px)) !important; }
+    #form-card #bot-chat-box .chat-history{
+      height: clamp(250px, 40dvh, 390px) !important;
+      max-height: 390px !important;
+    }
+  }
+  @media (max-width: 760px) {
+    #form-card.form-card{
+      width: calc(100vw - 20px) !important;
+      max-height: calc(100dvh - 20px) !important;
+      padding: 16px !important;
+      border-radius: 16px !important;
+    }
+    #form-card #bot-chat-box .chat-history{
+      height: clamp(170px, 29dvh, 260px) !important;
+      min-height: 145px !important;
+      max-height: 260px !important;
+    }
+  }
+  @media (max-width: 420px) {
+    #form-card.form-card{
+      width: calc(100vw - 14px) !important;
+      max-height: calc(100dvh - 14px) !important;
+      padding: 13px !important;
+    }
+    #form-card #bot-chat-box .chat-history{
+      height: clamp(150px, 25dvh, 220px) !important;
+      min-height: 130px !important;
+      max-height: 220px !important;
+    }
+    #form-card .chat-topbar{ min-height: 54px; padding: 8px 10px; }
+    #form-card .chat-date-label{ padding: 8px 8px 2px; }
+    #form-card .chat-footnote{ padding: 7px 10px; }
+  }
+  @media (max-height: 620px) {
+    #form-card.form-card{ padding-block: 10px !important; }
+    #form-card > svg{ width: 52px; height: 30px; }
+    #form-card .subtitle{ margin-bottom: 9px; }
+    #form-card .form-group{ margin-bottom: 8px; }
+    #form-card #message{ height: 58px; min-height: 58px; }
+    #form-card #bot-chat-box .chat-history{
+      height: 22dvh !important;
+      min-height: 105px !important;
+      max-height: 190px !important;
+    }
+  }
+
+
+  /* Composer sits directly below the transcript, like a conventional chat app. */
+  #form-card #direct-message-form{
+    order: 5;
+    display: flex !important;
+    align-items: flex-end;
+    gap: 10px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 12px 12px 10px !important;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(148,163,184,.13);
+    background: #101d2b;
+    border-radius: 0 0 16px 16px;
+  }
+  #form-card #direct-message-form .form-group{
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  #form-card #direct-message-form label{ display: none !important; }
+  #form-card #direct-message-form #message{
+    display: block;
+    width: 100% !important;
+    min-height: 48px !important;
+    max-height: 112px !important;
+    margin: 0 !important;
+    padding: 13px 15px !important;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid rgba(148,163,184,.2) !important;
+    border-radius: 22px !important;
+    background: #172638 !important;
+    color: #eef5fb !important;
+    font-size: 13px !important;
+    line-height: 1.45;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  #form-card #direct-message-form #message:focus{
+    border-color: rgba(45,212,191,.7) !important;
+    background: #1a2c40 !important;
+    box-shadow: 0 0 0 3px rgba(45,212,191,.09);
+  }
+  #form-card #direct-message-form #submit-btn{
+    flex: 0 0 48px;
+    width: 48px !important;
+    height: 48px !important;
+    display: grid !important;
+    place-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: #06251f !important;
+    background: linear-gradient(145deg,#72f0d0,#26c6a4) !important;
+    box-shadow: 0 5px 16px rgba(38,198,164,.2);
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  }
+  #form-card #direct-message-form #submit-btn:hover{ transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 7px 20px rgba(38,198,164,.28); }
+  #form-card #direct-message-form #submit-btn:active{ transform: scale(.94); }
+  #form-card #direct-message-form #submit-btn:disabled{ opacity: .65; cursor: wait; }
+  #form-card #direct-message-form #submit-btn svg{ width: 20px; height: 20px; }
+  /* Remove the stray vertical divider beside the Send control. */
+  #form-card #direct-message-form, #form-card #direct-message-form .form-group, #form-card #direct-message-form #submit-btn{
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  #form-card #direct-message-form #submit-btn{
+    outline: none !important;
+    box-shadow: 0 5px 16px rgba(38,198,164,.2) !important;
+  }
+  #form-card #direct-message-form #submit-btn::before, #form-card #direct-message-form #submit-btn::after{ content: none !important; display: none !important; }
+  #form-card #status-message{ order: 6; margin-top: 7px; }
+  #form-card #bot-chat-box{ order: 4; }
+  #form-card #bot-chat-box .chat-typing-row{ animation: typingRowIn .24s ease-out both; }
+  #form-card #bot-chat-box .chat-typing-bubble{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 148px !important;
+    padding: 12px 15px !important;
+    background: linear-gradient(145deg,#1b2a3a,#223449) !important;
+  }
+  #form-card .chat-typing-label{ color: #a8bacb; font-size: 11px; white-space: nowrap; }
+  #form-card .chat-typing-dots{ display: inline-flex; align-items: center; gap: 4px; height: 14px; }
+  #form-card .chat-typing-dots i{
+    display: block; width: 5px; height: 5px; border-radius: 50%;
+    background: #6ee7d0; opacity: .45;
+    animation: chatTypingPulse 1s ease-in-out infinite;
+  }
+  #form-card .chat-typing-dots i:nth-child(2){ animation-delay: .14s; }
+  #form-card .chat-typing-dots i:nth-child(3){ animation-delay: .28s; }
+  @keyframes chatTypingPulse {
+    0%,60%,100% { transform: translateY(0); opacity: .38; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+  @keyframes typingRowIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 480px) {
+    #form-card #direct-message-form{ gap: 8px; padding: 10px 9px 8px !important; }
+    #form-card #direct-message-form #message{ min-height: 46px !important; padding: 12px 13px !important; font-size: 12px !important; }
+    #form-card #direct-message-form #submit-btn{ flex-basis: 45px; width: 45px !important; height: 45px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #form-card .chat-typing-dots i, #form-card #bot-chat-box .chat-typing-row{ animation: none !important; }
+  }
+
+
+  /* Keep the composer at a fixed size and prevent mobile focus-zoom. */
+  #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus{
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    resize: none !important;
+    overflow-y: auto !important;
+    transform: none !important;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 480px) {
+    #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus{
+      font-size: 16px !important;
+      height: 48px !important;
+      min-height: 48px !important;
+      max-height: 48px !important;
+      padding: 12px 13px !important;
+    }
+  }
+
+
+  /* Floating messenger: move it by dragging its heading or chat title bar. */
+  #form-card.form-card{
+    box-sizing: border-box !important;
+    max-height: calc(var(--messenger-vh, 100dvh) - 16px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    will-change: left, top;
+  }
+  #form-card h2, #form-card .subtitle, #form-card .chat-topbar{
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #form-card.is-dragging h2, #form-card.is-dragging .subtitle, #form-card.is-dragging .chat-topbar{ cursor: grabbing; }
+  #form-card #bot-chat-box .chat-history{
+    max-height: min(34dvh, 340px) !important;
+  }
+  @media (max-width: 760px) {
+    #form-card.form-card{
+      width: min(520px, calc(100vw - 16px)) !important;
+      max-width: calc(100vw - 16px) !important;
+      padding: 13px !important;
+      border-radius: 17px !important;
+    }
+    #form-card #bot-chat-box .chat-history{
+      height: min(26dvh, 220px) !important;
+      min-height: 92px !important;
+      max-height: min(26dvh, 220px) !important;
+    }
+  }
+  @media (max-height: 520px) {
+    #form-card #bot-chat-box .chat-history{
+      height: min(18dvh, 130px) !important;
+      min-height: 72px !important;
+      max-height: min(18dvh, 130px) !important;
+    }
+    #form-card > svg{ display: none; }
+    #form-card .subtitle{ margin-bottom: 6px !important; }
+  }
+
+
+  
+  #form-card #direct-message-form, #form-card #direct-message-form *{ -webkit-text-size-adjust: 100% !important; }
+  #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus, #form-card #direct-message-form input, #form-card #direct-message-form input:focus{
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    zoom: 1 !important;
+    transform: none !important;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation !important;
+  }
+  #form-card #direct-message-form #message{
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    resize: none !important;
+  }
+
+
+  
+  #form-card.form-card{
+    position: fixed !important;
+    box-sizing: border-box !important;
+    width: min(520px, calc(var(--messenger-visible-width, 100vw) - 16px)) !important;
+    max-width: calc(var(--messenger-visible-width, 100vw) - 16px) !important;
+    min-width: 0 !important;
+    max-height: calc(var(--messenger-visible-height, 100dvh) - 16px) !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+  }
+  #form-card *, #form-card *::before, #form-card *::after{ box-sizing: border-box; }
+  #form-card #bot-chat-box, #form-card #bot-chat-box .chat-history, #form-card #direct-message-form, #form-card #direct-message-form .form-group{ min-width: 0 !important; max-width: 100% !important; }
+  #form-card input, #form-card textarea, #form-card select, #form-card input:focus, #form-card textarea:focus, #form-card select:focus{
+    font-size: 16px !important;
+    max-width: 100% !important;
+    transform: none !important;
+    zoom: 1 !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+  #form-card #message{
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    resize: none !important;
+  }
+  #form-card #bot-chat-box .chat-history{
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+  }
+  @media (max-width: 600px) {
+    #form-card.form-card{ padding: 12px !important; border-radius: 16px !important; }
+    #form-card .chat-bubble, #form-card .message-bubble{ max-width: 86% !important; overflow-wrap: anywhere !important; }
+  }
+
+
+  /* The visible gray stroke is the textarea's right edge beside the Send button. */
+  #form-card #direct-message-form .form-group, #form-card #direct-message-form .form-group::before, #form-card #direct-message-form .form-group::after, #form-card #direct-message-form #submit-btn, #form-card #direct-message-form #submit-btn::before, #form-card #direct-message-form #submit-btn::after{
+    border: 0 !important;
+    outline: 0 !important;
+  }
+  #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus{
+    border-right: 0 !important;
+    box-shadow: none !important;
+  }
+  #form-card #direct-message-form #submit-btn{
+    box-shadow: 0 5px 16px rgba(38,198,164,.2) !important;
+  }
+
+
+  /* Remove every seam between the message field and the send control. */
+  #form-card #direct-message-form{ gap: 0 !important; border-left: 0 !important; border-right: 0 !important; }
+  #form-card #direct-message-form .form-group{
+    border: 0 !important; outline: 0 !important; box-shadow: none !important;
+    background: transparent !important; margin-right: -1px !important;
+  }
+  #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus, #form-card #direct-message-form #message:active{
+    border: 1px solid rgba(148,163,184,.2) !important;
+    border-right: 0 !important; border-radius: 22px 0 0 22px !important;
+    outline: 0 !important; box-shadow: none !important;
+  }
+  #form-card #direct-message-form #submit-btn, #form-card #direct-message-form #submit-btn:hover, #form-card #direct-message-form #submit-btn:focus, #form-card #direct-message-form #submit-btn:active{
+    border: 0 !important; outline: 0 !important;
+    box-shadow: 0 5px 16px rgba(38,198,164,.2) !important;
+    position: relative !important; z-index: 2 !important;
+  }
+  #form-card #direct-message-form .form-group::before, #form-card #direct-message-form .form-group::after, #form-card #direct-message-form #message::before, #form-card #direct-message-form #message::after, #form-card #direct-message-form #submit-btn::before, #form-card #direct-message-form #submit-btn::after{
+    content: none !important; display: none !important; border: 0 !important;
+  }
+
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    #form-card .spinning-element{
+      animation: spin 3s linear infinite;
+      transform-origin: 95.58px 46.7px; /* Centers the rotation on the green badge */
+    }
+  
+
+  /* Hide the textarea scrollbar that appears as the gray vertical strip in the screenshot. */
+  #form-card #direct-message-form textarea#message, #form-card #direct-message-form textarea#message:focus{
+    overflow: hidden !important; overflow-y: hidden !important;
+    scrollbar-width: none !important; -ms-overflow-style: none !important;
+    border-right: 0 !important; background-image: none !important;
+  }
+  #form-card #direct-message-form textarea#message::-webkit-scrollbar{
+    display: none !important; width: 0 !important; height: 0 !important;
+    background: transparent !important;
+  }
+
+
+  /* Give the conversation and message composer distinct breathing room. */
+  #form-card #direct-message-form{
+    margin-top: 14px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+    gap: 10px !important;
+    background: transparent !important;
+  }
+  #form-card #direct-message-form .form-group{
+    margin-right: 0 !important;
+  }
+  /* Keep the input and Send button visually separate after restoring the gap. */
+  #form-card #direct-message-form #message, #form-card #direct-message-form #message:focus, #form-card #direct-message-form #message:active{
+    border: 1px solid rgba(148,163,184,.2) !important;
+    border-radius: 22px !important;
+  }
+  @media (max-width: 480px) {
+    #form-card #direct-message-form{ gap: 8px !important; margin-top: 12px !important; }
+  }
+
+</style>
+
+<style id="global-smooth-motion-refinement">
+  /* Consistent, lightweight motion across the main page */
+  html { scroll-behavior: smooth; }
+  body { -webkit-tap-highlight-color: transparent; }
+
+  button, [role="button"], .marquee-card, .profile-card,
+  .toast, .slider, .profile-avatar,
+  #form-card, #toggle-card-btn,
+  input, textarea, select, a {
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  button, [role="button"], .marquee-card, .profile-card,
+  #toggle-card-btn, #form-card button {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  button:not(:disabled), [role="button"], #toggle-card-btn {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled), [role="button"], a,
+  .marquee-card, .profile-card, #toggle-card-btn {
+    transition:
+      transform .22s cubic-bezier(.22, 1, .36, 1),
+      opacity .22s ease,
+      filter .22s ease,
+      box-shadow .28s ease,
+      border-color .25s ease,
+      background-color .25s ease,
+      color .2s ease;
+  }
+
+  button:not(:disabled):active, [role="button"]:active,
+  #toggle-card-btn:active {
+    transform: scale(.975);
+  }
+
+  button:focus-visible, a:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid rgba(59,130,246,.75);
+    outline-offset: 3px;
+  }
+
+  input, textarea, select {
+    transition:
+      border-color .22s ease,
+      background-color .22s ease,
+      box-shadow .25s ease,
+      color .2s ease;
+  }
+
+  .marquee-track { will-change: transform; }
+  .marquee-card { transition-duration: .32s; }
+  #form-card {
+    transition:
+      opacity .34s cubic-bezier(.22,1,.36,1),
+      transform .42s cubic-bezier(.22,1,.36,1),
+      visibility .34s,
+      border-color .25s ease,
+      box-shadow .3s ease;
+    will-change: opacity, transform;
+  }
+  #form-card .chat-history,
+  #form-card #bot-chat-box {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+
+
+<style id="messenger-final-responsive-layout">
+  /* Let the browser handle page zoom and gestures normally. */
+  html, body { touch-action: auto !important; }
+  #form-card, #form-card * { box-sizing: border-box !important; }
+
+  #form-card.form-card {
+    position: fixed !important;
+    left: auto !important;
+    right: var(--greeting-toast-right, 14px) !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: min(380px, calc(100vw - 24px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 24px) !important;
+    padding: 14px !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: translate(-50%, -50%) !important;
+    transform-origin: center center !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: auto !important;
+  }
+
+  #form-card.form-card.show {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #form-card > svg { width: 54px !important; height: 34px !important; }
+  #form-card h2 { font-size: 17px !important; line-height: 1.2 !important; }
+  #form-card .subtitle { font-size: 11px !important; line-height: 1.35 !important; }
+  #form-card #bot-chat-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  #form-card #bot-chat-box .chat-history {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: clamp(90px, 25dvh, 220px) !important;
+    min-height: 80px !important;
+    max-height: 220px !important;
+    overflow: auto !important;
+    overflow-wrap: anywhere !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+  }
+  #form-card #direct-message-form {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+  }
+  #form-card #direct-message-form .form-group {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #form-card #direct-message-form textarea,
+  #form-card #direct-message-form input,
+  #form-card #direct-message-form select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  #form-card #direct-message-form textarea#message {
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 90px !important;
+    resize: vertical !important;
+  }
+  #form-card #direct-message-form #submit-btn {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+
+  @supports (height: 100dvh) {
+    #form-card.form-card { max-height: calc(100dvh - 24px) !important; }
+  }
+
+  @media (max-width: 600px) {
+    #form-card.form-card {
+      width: calc(100vw - 24px) !important;
+      max-width: calc(100vw - 24px) !important;
+      padding: 12px !important;
+    }
+    #form-card #bot-chat-box .chat-history {
+      height: clamp(80px, 22dvh, 180px) !important;
+      min-height: 72px !important;
+      max-height: 180px !important;
+    }
+  }
+
+  @media (max-height: 500px) {
+    #form-card.form-card { padding: 9px !important; }
+    #form-card > svg, #form-card .subtitle { display: none !important; }
+    #form-card #bot-chat-box .chat-history {
+      height: 76px !important;
+      min-height: 60px !important;
+      max-height: 76px !important;
+    }
+  }
+</style>
+
+
+<style id="disable-page-copy-share">
+/* Prevent selecting, dragging, or invoking the mobile text callout on page content. */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+}
+::selection { background: transparent !important; color: inherit !important; }
+::-moz-selection { background: transparent !important; color: inherit !important; }
+</style>
+<style id="cardro-smooth-operations">
+  :root { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  button, a, input, textarea, select { touch-action: manipulation; }
+  button { -webkit-tap-highlight-color: transparent; }
+  img, video { max-width: 100%; }
+  #bot-message { overscroll-behavior: contain; scrollbar-gutter: stable; }
+  @media (prefers-reduced-motion: reduce) {
+    :root { scroll-behavior: auto; }
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -283,13 +1219,363 @@
             clockTimeEl.textContent = `${hours}:${minutes}:${seconds}`;
             clockMsEl.textContent = `.${milliseconds}`;
             
-            // Sync update execution dynamically with screen refreshing cycles
-            requestAnimationFrame(updateClock);
+            // A quarter-second refresh keeps the display lively without a permanent 60fps loop.
+            window.setTimeout(updateClock, 250);
         }
         
-        // Start high-precision animation loop
-        requestAnimationFrame(updateClock);
+        // Start the clock with a lightweight timer.
+        updateClock();
     </script>
+
+
+
+
+
+
+
+<script id="messenger-final-visual-viewport">
+(() => {
+  const panel = document.getElementById('form-card');
+  const launcher = document.getElementById('toggle-card-btn');
+  if (!panel) return;
+
+  let raf = 0;
+  const visibleViewport = () => {
+    const vv = window.visualViewport;
+    return {
+      left: vv ? vv.offsetLeft : 0,
+      top: vv ? vv.offsetTop : 0,
+      width: vv ? vv.width : document.documentElement.clientWidth,
+      height: vv ? vv.height : window.innerHeight
+    };
+  };
+
+  const update = (center = false) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      if (!panel.classList.contains('show')) return;
+      const v = visibleViewport();
+      const gap = 12;
+      const maxW = Math.max(200, v.width - gap * 2);
+      const maxH = Math.max(140, v.height - gap * 2);
+
+      panel.style.setProperty('position', 'fixed', 'important');
+      panel.style.setProperty('width', Math.min(380, maxW) + 'px', 'important');
+      panel.style.setProperty('max-width', maxW + 'px', 'important');
+      panel.style.setProperty('max-height', maxH + 'px', 'important');
+      panel.style.setProperty('overflow-y', 'auto', 'important');
+      panel.style.setProperty('left', (v.left + v.width / 2) + 'px', 'important');
+      panel.style.setProperty('right', 'auto', 'important');
+      panel.style.setProperty('bottom', 'auto', 'important');
+      panel.style.setProperty('transform', 'translate(-50%, 0)', 'important');
+
+      const rect = panel.getBoundingClientRect();
+      let top = center ? v.top + Math.max(gap, (v.height - rect.height) / 2) : rect.top;
+      top = Math.max(v.top + gap, Math.min(top, v.top + v.height - Math.min(rect.height, maxH) - gap));
+      panel.style.setProperty('top', top + 'px', 'important');
+    });
+  };
+
+  launcher?.addEventListener('click', () => {
+    setTimeout(() => update(true), 30);
+    setTimeout(() => update(true), 180);
+  });
+
+  const vv = window.visualViewport;
+  vv?.addEventListener('resize', () => update(false), { passive: true });
+  vv?.addEventListener('scroll', () => update(false), { passive: true });
+  window.addEventListener('resize', () => update(false), { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(() => update(true), 150), { passive: true });
+
+  panel.addEventListener('focusin', e => {
+    if (!e.target.matches('input, textarea, select')) return;
+    e.target.style.setProperty('font-size', '16px', 'important');
+    setTimeout(() => update(false), 100);
+    setTimeout(() => update(false), 300);
+  });
+})();
+</script>
+
+
+<style id="messenger-prevent-focus-auto-zoom">
+  /* Mobile browsers auto-enlarge focused controls when their text is too small.
+     Keep the actual message field comfortably above that threshold. */
+  html { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+
+  #form-card #direct-message-form textarea#message,
+  #form-card #direct-message-form textarea#message:focus,
+  #form-card #direct-message-form input,
+  #form-card #direct-message-form input:focus,
+  #form-card #direct-message-form select,
+  #form-card #direct-message-form select:focus {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    -webkit-text-size-adjust: none !important;
+    text-size-adjust: none !important;
+    zoom: 1 !important;
+    transform: none !important;
+    max-width: 100% !important;
+  }
+
+  #form-card #direct-message-form textarea#message {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+</style>
+<script id="messenger-focus-zoom-guard">
+(() => {
+  const panel = document.getElementById('form-card');
+  const message = document.getElementById('message');
+  if (!panel || !message) return;
+
+  const lockTextSize = () => {
+    message.style.setProperty('font-size', '18px', 'important');
+    message.style.setProperty('line-height', '1.4', 'important');
+    message.style.setProperty('zoom', '1', 'important');
+    message.style.setProperty('transform', 'none', 'important');
+    message.style.setProperty('-webkit-text-size-adjust', 'none', 'important');
+    message.style.setProperty('text-size-adjust', 'none', 'important');
+  };
+
+  /* Apply before the browser focuses the textarea, not only after focus. */
+  message.addEventListener('pointerdown', lockTextSize, {capture: true});
+  message.addEventListener('touchstart', lockTextSize, {capture: true, passive: true});
+  message.addEventListener('focus', lockTextSize, {capture: true});
+  message.addEventListener('focusin', lockTextSize, {capture: true});
+  lockTextSize();
+
+  /* Keep panel width tied to the layout viewport. Only its height/vertical
+     position responds to the keyboard's visual viewport. This avoids a
+     second apparent zoom when the keyboard changes the visible viewport. */
+  let raf = 0;
+  const fitForKeyboard = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      if (!panel.classList.contains('show')) return;
+
+      const layoutWidth = document.documentElement.clientWidth || window.innerWidth;
+      const vv = window.visualViewport;
+      const visibleTop = vv ? vv.offsetTop : 0;
+      const visibleHeight = vv ? vv.height : window.innerHeight;
+      const width = Math.max(200, Math.min(380, layoutWidth - 24));
+      const height = Math.max(120, visibleHeight - 20);
+
+      panel.style.setProperty('position', 'fixed', 'important');
+      panel.style.setProperty('width', width + 'px', 'important');
+      panel.style.setProperty('max-width', width + 'px', 'important');
+      panel.style.setProperty('max-height', height + 'px', 'important');
+      panel.style.setProperty('overflow-y', 'auto', 'important');
+      panel.style.setProperty('left', '50%', 'important');
+      panel.style.setProperty('right', 'auto', 'important');
+      panel.style.setProperty('bottom', 'auto', 'important');
+      panel.style.setProperty('transform', 'translateX(-50%)', 'important');
+
+      const rect = panel.getBoundingClientRect();
+      const top = Math.max(10, Math.min(
+        visibleTop + 10,
+        visibleTop + visibleHeight - Math.min(rect.height, height) - 10
+      ));
+      panel.style.setProperty('top', top + 'px', 'important');
+    });
+  };
+
+  const vv = window.visualViewport;
+  vv?.addEventListener('resize', fitForKeyboard, {passive: true});
+  vv?.addEventListener('scroll', fitForKeyboard, {passive: true});
+  window.addEventListener('resize', fitForKeyboard, {passive: true});
+  panel.addEventListener('focusin', fitForKeyboard);
+  document.getElementById('toggle-card-btn')?.addEventListener('click', () => {
+    setTimeout(fitForKeyboard, 50);
+    setTimeout(fitForKeyboard, 200);
+  });
+})();
+</script>
+
+
+<style id="messenger-isolated-from-main-page">
+  /* Messenger is a top-level fixed layer, never a scaled child of page content. */
+  #form-card {
+    position: fixed !important;
+    z-index: 2147483000 !important;
+    box-sizing: border-box !important;
+    transform-origin: center center !important;
+    scale: 1 !important;
+    zoom: 1 !important;
+    will-change: opacity, top !important;
+  }
+  #form-card,
+  #form-card * {
+    box-sizing: border-box !important;
+  }
+
+  /* All controls are at least 16px, preventing mobile browser focus auto-zoom. */
+  #form-card input,
+  #form-card textarea,
+  #form-card select,
+  #form-card button,
+  #form-card input:focus,
+  #form-card textarea:focus,
+  #form-card select:focus {
+    font-size: 18px !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    zoom: 1 !important;
+    transform: none;
+  }
+
+  #form-card textarea,
+  #form-card input {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+</style>
+<script id="messenger-main-page-isolation">
+(() => {
+  const panel = document.getElementById('form-card');
+  if (!panel) return;
+
+  /* Move the panel out of any transformed/zoomed page container. */
+  if (panel.parentElement !== document.body) {
+    document.body.appendChild(panel);
+  }
+
+  const setControlSize = () => {
+    panel.querySelectorAll('input, textarea, select').forEach(el => {
+      el.style.setProperty('font-size', '18px', 'important');
+      el.style.setProperty('line-height', '1.4', 'important');
+      el.style.setProperty('zoom', '1', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+      el.style.setProperty('-webkit-text-size-adjust', '100%', 'important');
+      el.style.setProperty('text-size-adjust', '100%', 'important');
+    });
+  };
+
+  setControlSize();
+  panel.addEventListener('focusin', setControlSize, true);
+  panel.addEventListener('pointerdown', event => {
+    if (event.target.matches('input, textarea, select')) setControlSize();
+  }, true);
+
+  /* Do not change page scale or panel width when the keyboard appears.
+     Only constrain the panel's height to the currently visible screen. */
+  const fitPanelHeight = () => {
+    if (!panel.classList.contains('show')) return;
+    const vv = window.visualViewport;
+    const visibleHeight = vv ? vv.height : window.innerHeight;
+    panel.style.setProperty('max-height', Math.max(140, visibleHeight - 20) + 'px', 'important');
+    panel.style.setProperty('overflow-y', 'auto', 'important');
+  };
+
+  window.visualViewport?.addEventListener('resize', fitPanelHeight, {passive: true});
+  window.addEventListener('resize', fitPanelHeight, {passive: true});
+  panel.addEventListener('focusin', () => {
+    setTimeout(fitPanelHeight, 80);
+    setTimeout(fitPanelHeight, 240);
+  });
+
+  const launcher = document.getElementById('toggle-card-btn');
+  launcher?.addEventListener('click', () => {
+    requestAnimationFrame(() => {
+      setControlSize();
+      fitPanelHeight();
+    });
+  });
+})();
+</script>
+
+
+
+
+
+<script id="disable-page-copy-share-script">
+(() => {
+  const stop = (e) => { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); return false; };
+  // Block page text selection, context menus, drag-copy, and clipboard shortcuts.
+  ['contextmenu','selectstart','copy','cut','dragstart'].forEach(type => {
+    document.addEventListener(type, stop, true);
+    window.addEventListener(type, stop, true);
+  });
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['c','x','a','insert'].includes(k)) stop(e);
+    if (e.shiftKey && (e.ctrlKey || e.metaKey) && k === 'insert') stop(e);
+  }, true);
+  document.addEventListener('selectionchange', () => {
+    const sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) sel.removeAllRanges();
+  }, true);
+  // Block scripts on this page from opening the native Web Share sheet or writing clipboard data.
+  try { Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: () => Promise.reject(new DOMException('Sharing is disabled on this page.', 'NotAllowedError')) }); } catch (_) {}
+  try { Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => ({
+    writeText: () => Promise.reject(new DOMException('Copying is disabled on this page.', 'NotAllowedError')),
+    write: () => Promise.reject(new DOMException('Copying is disabled on this page.', 'NotAllowedError')),
+    readText: () => Promise.reject(new DOMException('Clipboard access is disabled on this page.', 'NotAllowedError')),
+    read: () => Promise.reject(new DOMException('Clipboard access is disabled on this page.', 'NotAllowedError'))
+  }) }); } catch (_) {}
+  try { document.execCommand = () => false; } catch (_) {}
+})();
+</script>
+
+
+<style id="profile-country-flag-style">
+  #super-overlay-container .profile-detail-row .profile-country-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  #super-overlay-container .profile-country-flag {
+    display: inline-block;
+    width: 25px;
+    height: 17px;
+    flex: 0 0 auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.22);
+    vertical-align: middle;
+  }
+  #super-overlay-container .profile-country-name { display: inline-block; }
+</style>
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
 
@@ -297,7 +1583,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile | Dashboard ID</title>
     <style>
         :root {
@@ -486,7 +1771,7 @@
 <path id="Ellipse 12" d="M20.5227 23.8437C22.0117 23.8437 23.2625 22.6007 22.7489 21.203C22.7133 21.106 22.6756 21.0095 22.636 20.9138C22.2512 19.9849 21.6872 19.1409 20.9763 18.43C20.2653 17.719 19.4213 17.1551 18.4924 16.7703C17.5635 16.3855 16.5679 16.1875 15.5625 16.1875C14.5571 16.1875 13.5615 16.3855 12.6326 16.7703C11.7037 17.1551 10.8597 17.719 10.1487 18.43C9.43776 19.1409 8.87381 19.9849 8.48905 20.9138C8.4494 21.0095 8.41174 21.106 8.37607 21.203C7.86249 22.6007 9.11333 23.8438 10.6023 23.8438L20.5227 23.8437Z" fill="#755AE2"/>
 </g>
 </svg>
-        For Verification Only
+<span style="color: white;">For Verification Only</span>
     </div>
             <!DOCTYPE html>
 <html lang="en">
@@ -562,60 +1847,71 @@
       
       <img id="profile-avatar" class="profile-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 24 24' fill='%23aaa'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="profile">
       
-      <h3 id="profileName"><script>document.write(atob('RHJleG9u'));</script></h3>
+      <h3 id="profileName">DREXON<script>Kirins</script></h3>
       <p class="profile-bio">94070545AK</p>
 
-      <!-- User Information Details Section -->
-      <div class="profile-details" style="text-align: left; margin: 15px 0; font-size: 14px; line-height: 1.6;">
-        <div class="detail-item" style="display: flex; align-items: center; margin-bottom: 8px;">
-          </span>
+      <!-- Profile details are revealed inside this card with the button below -->
+      <div class="profile-details-launcher">
+        <button type="button" id="toggle-profile-details" class="profile-details-toggle" aria-expanded="false" aria-controls="profile-details-panel">
+          <span class="profile-details-toggle-icon" aria-hidden="true">☷</span>
+          <span>View profile details</span>
+          <span class="profile-details-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <section id="profile-details-panel" class="profile-details-panel" hidden aria-label="Profile details">
+          <div class="profile-details-heading">
+            <div><span class="profile-details-kicker">PERSONAL INFORMATION</span><h4>Profile details</h4></div>
+            <span class="profile-details-heading-mark" aria-hidden="true">✦</span>
+          </div>
+          <div class="profile-detail-row"><span>Name</span><strong id="detail-profile-name">KIRINS</strong></div>
+          <div class="profile-detail-row"><span>Username</span><strong id="detail-profile-username">Drexon</strong></div>
+          <div class="profile-detail-row"><span>Date of birth</span><strong id="detail-profile-dob">August 21, 1984</strong></div>
+          <div class="profile-detail-row"><span>Phone</span><strong id="detail-profile-phone">+86 130 ··· 90</strong></div>
+          <div class="profile-detail-row"><span>Email</span><strong id="detail-profile-email">kirin···@gmail.com</strong></div>
+          <div class="profile-detail-row"><span>Country</span><strong id="detail-profile-country" class="profile-country-value"><svg class="profile-country-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" role="img" aria-label="China flag"><rect width="30" height="20" rx="1.5" fill="#DE2910"/><path fill="#FFDE00" d="M6 2.2 7.1 5.5 10.5 5.5 7.8 7.5 8.8 10.8 6 8.8 3.2 10.8 4.2 7.5 1.5 5.5 4.9 5.5Z"/><path fill="#FFDE00" d="m12.2 2.1.45 1.15 1.2.05-.94.75.3 1.15-.98-.68-.98.68.3-1.15-.94-.75 1.2-.05Z M15.3 5.2l.45 1.15 1.2.05-.94.75.3 1.15-.98-.68-.98.68.3-1.15-.94-.75 1.2-.05Z M15.1 9.1l.45 1.15 1.2.05-.94.75.3 1.15-.98-.68-.98.68.3-1.15-.94-.75 1.2-.05Z M12 12.1l.45 1.15 1.2.05-.94.75.3 1.15-.98-.68-.98.68.3-1.15-.94-.75 1.2-.05Z"/></svg><span class="profile-country-name">China</span></strong></div>
+          <p class="profile-details-note">These are the profile details currently shown in your account card.</p>
+        </section>
+      </div>
+
+      <!-- Advanced account profile overview -->
+      <section id="advanced-account-profile" aria-label="Advanced account profile">
+        <div class="account-section-heading">
+          <div>
+            <span class="account-eyebrow">ACCOUNT PROFILE</span>
+            <h4>Account overview</h4>
+            <p>94070545AK</p>
+          </div>
+          <span class="account-mark" aria-hidden="true">✦</span>
         </div>
-  <!-- Dark Theme Grid Container -->
-  <div style="display: flex; flex-direction: column; width: 100%; border-top: 1px solid #334155; font-family: sans-serif; font-size: 14px;">
-    
-    <!-- Row 1 (Shaded Slate) -->
-    <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #1e293b; border-bottom: 1px solid #334155; align-items: center;">
-      <span style="font-weight: bold; color: #38bdf8;">Date of Birth:</span>
-      <span id="profile-dob" style="color: #f8fafc;">August 21-1984</span>
-    </div>
-    
-    <!-- Row 2 (Deep Charcoal) -->
-    <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #0f172a; border-bottom: 1px solid #334155; align-items: center;">
-      <span style="font-weight: bold; color: #38bdf8;">Phone:</span>
-      <span id="profile-phone" style="color: #f8fafc;">+86 130 ***** 90</span>
-    </div>
-    
-    <!-- Row 3 (Shaded Slate) -->
-    <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #1e293b; border-bottom: 1px solid #334155; align-items: center;">
-      <span style="font-weight: bold; color: #38bdf8;">Email:</span>
-      <span id="profile-email" style="color: #f8fafc;">kirin***.com</span>
-    </div>
-
-    <!-- Row 4 (Deep Charcoal) - Country Added -->
-    <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #0f172a; border-bottom: 1px solid #334155; align-items: center;">
-      <span style="font-weight: bold; color: #38bdf8;">Country:</span>
-      <span id="profile-country" style="color: #f8fafc; display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 18px; line-height: 1;"><svg xmlns="http://w3.org" viewBox="0 0 30 20" width="25" height="15">
-              <rect width="30" height="20" fill="#de2110"/>
-              <path d="M5 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" fill="#ffde00" opacity="0"/>
-              <polygon fill="#ffde00" points="5 2.5 5.59 4.31 7.38 4.31 5.93 5.44 6.49 7.25 5 6.13 3.51 7.25 4.07 5.44 2.62 4.31 4.41 4.31"/>
-              <polygon fill="#ffde00" points="10 2 10.15 2.76 10.91 2.59 10.33 3.12 10.63 3.84 10 3.37 9.37 3.84 9.67 3.12 9.09 2.59 9.85 2.76" transform="rotate(10.008 10 2)"/>
-              <polygon fill="#ffde00" points="12 4 12.39 4.67 13.12 4.38 12.63 5 13.04 5.67 12.28 5.33 11.63 5.75 11.81 5 11.26 4.49 11.99 4.63" transform="rotate(23.013 12 4)"/>
-              <polygon fill="#ffde00" points="12 7 12.44 7.64 13.15 7.28 12.72 7.94 13.19 8.57 12.42 8.3 11.83 8.79 11.93 8.01 11.34 7.57 12.08 7.63" transform="rotate(45.016 12 7)"/>
-              <polygon fill="#ffde00" points="10 9 10.19 9.75 10.94 9.53 10.4 10.09 10.74 10.8 10.09 10.37 9.49 10.84 9.74 10.11 9.15 9.61 9.91 9.74" transform="rotate(59.991 10 9)"/>
-            </svg></span> China
-      </span>
-    </div>
-    
-    <!-- Row 5 (Shaded Slate) -->
-    <div style="display: grid; grid-template-columns: 160px 1fr; padding: 12px 16px; background-color: #1e293b; border-bottom: 1px solid #334155; align-items: center;">
-      <span style="font-weight: bold; color: #38bdf8;">Account Created:</span>
-      <span id="profile-created" style="color: #f8fafc;">April 10, 2025</span>
-    </div>
-
-  </div>
-</div>
-
+        <div class="account-metrics">
+          <article class="account-metric">
+            <span class="metric-icon">◈</span>
+            <span class="metric-label">Profile completion</span>
+            <strong id="account-completion">—</strong>
+            <span class="metric-note">Based on available profile fields</span>
+            <div class="completion-track"><span id="account-completion-bar"></span></div>
+          </article>
+          <article class="account-metric">
+            <span class="metric-icon">◷</span>
+            <span class="metric-label">Account age</span>
+            <strong id="account-age">—</strong>
+            <span class="metric-note">Since account creation</span>
+          </article>
+        </div>
+        <div class="account-info-panel">
+          <div class="account-info-title"><span>◉</span> Account information</div>
+          <div class="account-info-row"><span>User ID</span><strong id="advanced-account-id">—</strong></div>
+          <div class="account-info-row"><span>VIP Level</span><strong>1</strong></div>
+          <div class="account-info-row"><span>Profile visibility</span><strong id="advanced-visibility">—</strong></div>
+          <div class="account-info-row"><span>Profile badge</span><strong id="advanced-badge">—</strong></div>
+          <div class="account-info-row"><span>Appearance</span><strong id="advanced-theme">—</strong></div>
+          <div class="account-info-row"><span>Newsletter preference</span><strong id="advanced-newsletter">—</strong></div>
+          <div class="account-info-row"><span>Profile photo</span><strong id="advanced-photo-status">Default photo</strong></div>
+          <div class="account-info-row"><span>Status</span><strong id="advanced-save-status">Verified</strong></div>
+          <div class="account-info-row"><span>Tag</span><strong>@Drexon940</strong></div>
+          <div class="account-info-row"><span>Profile data</span><strong>Encryption Active</strong></div>
+        </div>
+        <p class="account-footnote">These indicators are summarized from the profile information and preferences during registration. Do not share your information with anyone.</p>
+      </section>
 
       <!-- Settings Panel with Functional Toggle Switches -->
       <div class="settings-panel">
@@ -665,6 +1961,46 @@
 
   <div id="toast-notification" class="toast">Preferences saved!</div>
 
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
   <script>
     const STORAGE_KEY_IMG = 'saved_profile_picture';
@@ -687,11 +2023,83 @@
       const avatarImg = document.getElementById('profile-avatar');
       const toast = document.getElementById('toast-notification');
 
-      // 1. Initial State Loading Engine
-      const cachedAvatar = localStorage.getItem(STORAGE_KEY_IMG);
-      if (cachedAvatar) {
-        avatarImg.src = cachedAvatar;
+      // 1. Persistent avatar storage: IndexedDB is the durable primary store;
+      // localStorage remains a compatibility fallback for the header-photo sync.
+      const AVATAR_DB_NAME = 'cardro-profile-media';
+      const AVATAR_STORE = 'profile-assets';
+      const AVATAR_KEY = 'primary-avatar';
+
+      function openAvatarDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+          const request = indexedDB.open(AVATAR_DB_NAME, 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains(AVATAR_STORE)) db.createObjectStore(AVATAR_STORE);
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('Could not open image storage'));
+        });
       }
+
+      async function saveAvatarBlob(blob, dataUrl) {
+        let durableSaved = false;
+        try {
+          const db = await openAvatarDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(AVATAR_STORE, 'readwrite');
+            tx.objectStore(AVATAR_STORE).put(blob, AVATAR_KEY);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error || new Error('Image save failed'));
+            tx.onabort = () => reject(tx.error || new Error('Image save was interrupted'));
+          });
+          db.close();
+          durableSaved = true;
+        } catch (err) {
+          console.warn('IndexedDB avatar save unavailable; using browser storage fallback.', err);
+        }
+        try { localStorage.setItem(STORAGE_KEY_IMG, dataUrl); } catch (err) {
+          console.warn('Avatar is larger than the localStorage quota; IndexedDB remains the primary copy.', err);
+        }
+        try {
+          if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+        } catch (_) {}
+        return durableSaved;
+      }
+
+      async function restoreAvatar() {
+        try {
+          const db = await openAvatarDB();
+          const blob = await new Promise((resolve, reject) => {
+            const request = db.transaction(AVATAR_STORE, 'readonly').objectStore(AVATAR_STORE).get(AVATAR_KEY);
+            request.onsuccess = () => resolve(request.result || null);
+            request.onerror = () => reject(request.error);
+          });
+          db.close();
+          if (blob) {
+            const objectUrl = URL.createObjectURL(blob);
+            avatarImg.src = objectUrl;
+            avatarImg.dataset.objectUrl = objectUrl;
+            return true;
+          }
+        } catch (err) {
+          console.warn('Could not restore avatar from IndexedDB; checking localStorage.', err);
+        }
+        try {
+          const cachedAvatar = localStorage.getItem(STORAGE_KEY_IMG);
+          if (cachedAvatar) { avatarImg.src = cachedAvatar; return true; }
+        } catch (_) {}
+        return false;
+      }
+      restoreAvatar().then(hasPhoto => {
+        const status = document.getElementById('advanced-photo-status');
+        if (status) status.textContent = hasPhoto ? 'Custom photo saved' : 'Default photo';
+      });
+
+      try {
+        const persistRequest = navigator.storage && navigator.storage.persist;
+        if (persistRequest) persistRequest.call(navigator.storage).catch(() => {});
+      } catch (_) {}
 
       const activeSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || defaultSettings;
       
@@ -727,11 +2135,20 @@
       });
 
       let toastTimeout;
+      function positionProfileUpdateToast() {
+        const header = document.getElementById('web3Header');
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 88;
+        toast.style.setProperty('top', Math.max(12, headerBottom + 14) + 'px', 'important');
+      }
       function displayToast() {
+        positionProfileUpdateToast();
         clearTimeout(toastTimeout);
         toast.classList.add('show');
+        requestAnimationFrame(positionProfileUpdateToast);
         toastTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2500);
       }
+      window.addEventListener('resize', positionProfileUpdateToast, {passive:true});
+      window.addEventListener('scroll', positionProfileUpdateToast, {passive:true});
 
       function applyPulse() {
         avatarImg.classList.remove('animate-change');
@@ -741,23 +2158,61 @@
 
       uploadBtn.addEventListener('click', () => fileInput.click());
 
-      // FIXED: Correct indexing assigned to single object from files collection array
-      fileInput.addEventListener('change', (e) => {
-        const selectedFiles = e.target.files;
-        if (selectedFiles && selectedFiles.length > 0) {
-          const readerStream = new FileReader();
-          readerStream.onload = (event) => {
-            const dataString = event.target.result;
-            avatarImg.src = dataString;
-            applyPulse();
+      // Validate, normalize and save the chosen picture to persistent browser storage.
+      fileInput.addEventListener('change', async (e) => {
+        const selectedFile = e.target.files && e.target.files[0];
+        if (!selectedFile) return;
+        if (!selectedFile.type || !selectedFile.type.startsWith('image/')) {
+          alert('Please choose a valid image file.');
+          fileInput.value = '';
+          return;
+        }
+        try {
+          const sourceUrl = URL.createObjectURL(selectedFile);
+          const image = new Image();
+          image.onload = async () => {
             try {
-              localStorage.setItem(STORAGE_KEY_IMG, dataString);
+              const maxEdge = 1600;
+              const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+              canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+              canvas.getContext('2d', {alpha:false}).drawImage(image, 0, 0, canvas.width, canvas.height);
+              const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+              if (!blob) throw new Error('Image conversion failed');
+              const dataString = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+              });
+              const durableSaved = await saveAvatarBlob(blob, dataString);
+              if (avatarImg.dataset.objectUrl) URL.revokeObjectURL(avatarImg.dataset.objectUrl);
+              const previewUrl = URL.createObjectURL(blob);
+              avatarImg.src = previewUrl;
+              avatarImg.dataset.objectUrl = previewUrl;
+              const headerPhoto = document.getElementById('header-profile-photo-img');
+              if (headerPhoto) headerPhoto.src = dataString;
+              const photoStatus = document.getElementById('advanced-photo-status');
+              if (photoStatus) photoStatus.textContent = 'Custom photo saved';
+              const saveStatus = document.getElementById('advanced-save-status');
+              if (saveStatus) saveStatus.textContent = durableSaved ? 'Persistent storage active' : 'Browser fallback saved';
+              applyPulse();
               displayToast();
-            } catch(storageErr) {
-              alert('Image file footprint is too large for device storage properties.');
+            } catch (storageErr) {
+              console.error(storageErr);
+              alert('The photo could not be saved. Please try a smaller image or another browser.');
+            } finally {
+              URL.revokeObjectURL(sourceUrl);
             }
           };
-          readerStream.readAsDataURL(selectedFiles[0]);
+          image.onerror = () => {
+            URL.revokeObjectURL(sourceUrl);
+            alert('That image could not be opened. Please choose another file.');
+          };
+          image.src = sourceUrl;
+        } catch (err) {
+          alert('The selected photo could not be processed.');
         }
       });
 
@@ -777,6 +2232,46 @@
 
     });
   </script>
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
         </div>
@@ -887,15 +2382,15 @@
     <div class="info-display">
         <div id="date" class="info-group active">
             <label>DEVICE MODELLING</label>
-            <span id="profileEmail">G013A</span>
+            <span id="profilePhone"><span style="color: #16a34a !important;">Verified</span> G013A</span>
         </div>
         <div id="phone" class="info-group">
             <label>USER ID</label>
-            <span id="profilePhone">94070545AK</span>
+            <span id="profilePhone"><span style="color: #16a34a !important;">Verified</span> 94070545AK</span>
         </div>
         <div id="dob" class="info-group">
             <label>NET ID</label>
-            <span>4.fi/0100211./vs</span>
+            <span id="profilePhone"><span style="color: #16a34a !important;">Verified</span> cc7a25644171</span>
         </div>
     </div>
 </div>
@@ -1002,10 +2497,10 @@ function switchTab(button, targetId) {
                 
                 <div class="balance-box" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
     <div>
-        <label>FEE</label>
-        <div class="balance-amount" id="balanceDisplay">\2,000</div>
+        <label style="color: black;">ACCOUNT ID</label>
+        <div class="balance-amount" id="balanceDisplay" aria-live="polite">····</div>
     </div>
-    <button class="btn-secondary" onclick="toggleBalancePrivacy()" style="flex:0; padding:8px 12px; font-size:0.8rem;">Show</button>
+    <button class="btn-secondary" id="accountIdVisibilityToggle" onclick="toggleBalancePrivacy(this)" aria-controls="balanceDisplay" aria-pressed="false" style="flex:0; padding:8px 12px; font-size:0.8rem;">Show</button>
 </div>
 
             </div>
@@ -1015,19 +2510,22 @@ function switchTab(button, targetId) {
     </div>
 
     <script>
-        // State management
-        let currentBalance = 2000.00;
+        // Account ID privacy state
+        let currentBalance = 2000.00; // retained for the existing deposit demo
         let isBalanceHidden = true;
 
         function updateDisplay() {
-            const balanceElem = document.getElementById('balanceDisplay');
-            if (isBalanceHidden) {
-                balanceElem.textContent = '••••••••';
-            } else {
-                balanceElem.textContent = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD'
-                }).format(currentBalance);
+            const valueElem = document.getElementById('balanceDisplay');
+            const toggleButton = document.getElementById('accountIdVisibilityToggle');
+            if (!valueElem) return;
+            // This display uses its own fixed account ID, independent of the profile ID.
+            const accountId = 'CX/94070545AK/17bH8';
+            valueElem.textContent = accountId;
+            valueElem.style.filter = isBalanceHidden ? 'blur(5px)' : 'none';
+            valueElem.style.userSelect = isBalanceHidden ? 'none' : 'text';
+            if (toggleButton) {
+                toggleButton.textContent = isBalanceHidden ? 'Show' : 'Hide';
+                toggleButton.setAttribute('aria-pressed', String(!isBalanceHidden));
             }
         }
 
@@ -1037,9 +2535,8 @@ function switchTab(button, targetId) {
             alert('Successfully deposited \$500.00 into account ACC-849201');
         }
 
-        function toggleBalancePrivacy() {
+        function toggleBalancePrivacy(button) {
             isBalanceHidden = !isBalanceHidden;
-            event.target.textContent = isBalanceHidden ? 'Show' : 'Hide';
             updateDisplay();
         }
 
@@ -1047,12 +2544,53 @@ function switchTab(button, targetId) {
             // Randomize numbers slightly to demonstrate JS interactivity
             const randomSuffix = Math.floor(100000 + Math.random() * 900000);
             document.getElementById('profileId').textContent = `ACC-${randomSuffix}`;
+            updateDisplay();
             alert('Profile ID refreshed successfully.');
         }
 
         // Initialize view
         updateDisplay();
     </script>
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
 
@@ -1060,7 +2598,6 @@ function switchTab(button, targetId) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-Reciept</title>
     <style>
         :root {
@@ -1227,7 +2764,6 @@ function switchTab(button, targetId) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Verification Portal</title>
     <style>
         :root {
@@ -1394,7 +2930,6 @@ function switchTab(button, targetId) {
     </style>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2FA Verification</title>
     <style>
         /* Basic styling for functionality demonstration */
@@ -1411,7 +2946,6 @@ function switchTab(button, targetId) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web3 Header Component</title>
     <style>
         :root {
@@ -1692,22 +3226,74 @@ function switchTab(button, targetId) {
 </a>
     </header>
 
-    <script>
-        // Dynamic sticky transition on page scroll
-        const header = document.getElementById('web3Header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+<!-- Persistent profile photo beside the page content, just below the floating top header -->
+<div id="header-profile-photo" aria-label="Profile photo">
+  <img id="header-profile-photo-img" alt="Profile photo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'><path d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 4v2h16v-2c0-2.3-4.7-4-8-4z'/></svg>">
+</div>
 
-        // Interactive state switches for nav items
-        const navLinks = document.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
+    <script id="cardro-header-interactions">
+      // Keep the sticky header responsive without doing layout work on every scroll event.
+      (() => {
+        const header = document.getElementById('web3Header');
+        let scrollQueued = false;
+        if (header) {
+          window.addEventListener('scroll', () => {
+            if (scrollQueued) return;
+            scrollQueued = true;
+            requestAnimationFrame(() => {
+              header.classList.toggle('scrolled', window.scrollY > 20);
+              scrollQueued = false;
+            });
+          }, { passive: true });
+        }
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            document.querySelectorAll('.nav-link.active').forEach(active => active.classList.remove('active'));
+            link.classList.add('active');
+          });
+        });
+      })();
     </script>
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
 
@@ -1823,13 +3409,52 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
     window.onload = generateCaptcha;
 </script>
 
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time-Based Greeting Toast</title>
   <style>
     /* Basic page styling */
@@ -1849,7 +3474,7 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
     /* Toast container positioned at the top-right */
     .toast {
       position: fixed;
-      top: 100px;
+      top: 108px;
       right: 24px;
       background-color: #1e293b;
       color: #ffffff;
@@ -1919,13 +3544,13 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 </head>
 <body>
   <!-- Toast Notification Element -->
-  <div id="greetingToast" class="toast" role="status" aria-live="polite">
+  <div id="greetingToast" class="toast" role="status" aria-live="polite" style="top:108px">
     <div id="toastIcon" class="toast-icon"></div>
     <div class="toast-content">
       <p id="toastTitle" class="toast-title">Hello, Drexon!</p>
       <p id="toastSubtitle" class="toast-subtitle">Welcome to Cardro X Pro</p>
     </div>
-    <but class="6" onclick="hideToast()" aria-label="Close notification">&times;</button>
+    <button class="toast-close" onclick="hideToast()" aria-label="Close notification">&times;</button>
   </div>
 
   <script>
@@ -2012,97 +3637,38 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
     toast.classList.remove("show");
   }
 
+  // Align the greeting toast to the right edge, directly below the floating header.
+  function positionGreetingToast() {
+    const toast = document.getElementById("greetingToast");
+    const header = document.getElementById("web3Header");
+    if (!toast) return;
+    const headerRect = header ? header.getBoundingClientRect() : null;
+    const headerBottom = headerRect ? headerRect.bottom : 92;
+    const rightGap = headerRect
+      ? Math.max(12, window.innerWidth - headerRect.right)
+      : 24;
+    toast.style.top = `${Math.max(92, headerBottom + 14)}px`;
+    toast.style.setProperty("--greeting-toast-right", `${rightGap}px`);
+    toast.style.left = "auto";
+  }
+
   // Trigger the toast automatically when the page finishes loading
   window.addEventListener("DOMContentLoaded", () => {
+    positionGreetingToast();
+    window.addEventListener("resize", positionGreetingToast, { passive: true });
+    window.addEventListener("scroll", positionGreetingToast, { passive: true });
     // Small 300ms delay so the user sees the slide-in animation smoothly
-    setTimeout(showGreetingToast, 300);
+    setTimeout(() => {
+      positionGreetingToast();
+      showGreetingToast();
+    }, 300);
   });
 </script>
 
-</body>
-</html>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quick DM with Bot</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
-  body { background-color: #06070d; background-image: radial-gradient(circle at center, #0e111a 0%, #06070d 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; color: #e2e8f0; }
-  
-  /* Initial hidden state with animation setup */
-  .form-card { 
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px) scale(0.95);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, border-color 0.3s, box-shadow 0.3s;
-    
-    background: rgba(13, 17, 26, 0.75); 
-    backdrop-filter: blur(12px); 
-    -webkit-backdrop-filter: blur(12px); 
-    padding: 22px; 
-    border-radius: 10px; 
-    border: 1px solid rgba(255, 255, 255, 0.04); 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
-    width: 100%; 
-    max-width: 340px; 
-    position: relative; 
-  }
-  
-  /* Class to trigger the fade-in and slide-up animation */
-  .form-card.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-  }
+<!-- Integrated floating messenger widget -->
 
-  .form-card:hover { border-color: rgba(0, 114, 255, 0.25); box-shadow: 0 12px 35px rgba(0, 114, 255, 0.08); }
-  
-  h2 { color: #ffffff; font-size: 18px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 3px; }
-  .subtitle { color: #64748b; font-size: 11px; margin-bottom: 18px; }
-  .form-group { margin-bottom: 12px; }
-  label { display: block; margin-bottom: 5px; color: #94a3b8; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-  input[type="email"], textarea { width: 100%; padding: 9px 12px; background-color: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #ffffff; font-size: 13px; transition: all 0.2s ease; }
-  input[type="email"]::placeholder, textarea::placeholder { color: #475569; }
-  input[type="email"]:focus, textarea:focus { border-color: #00f2fe; background-color: rgba(15, 23, 42, 0.8); outline: none; box-shadow: 0 0 10px rgba(0, 242, 254, 0.1); }
-  textarea { resize: none; height: 85px; line-height: 1.4; }
-  button { width: 100%; padding: 10px; background: linear-gradient(90deg, #0072ff, #00f2fe); color: #ffffff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
-  button:hover { filter: brightness(1.08); }
-  button:active { transform: scale(0.99); }
-  button:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; transform: none; filter: none; }
-  #status-message { margin-top: 10px; padding: 8px; border-radius: 6px; font-size: 12px; text-align: center; display: none; }
-  #status-message.success { background-color: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); color: #34d399; display: block; }
-  #status-message.error { background-color: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #f87171; display: block; }
-  .bot-chat-box { margin-top: 15px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 6px; padding: 10px; font-size: 12px; display: none; }
-  .bot-header { font-weight: 600; color: #00f2fe; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .bot-message { color: #cbd5e1; line-height: 1.4; }
-  .clear-btn { background: transparent; border: none; color: #64748b; font-size: 10px; cursor: pointer; text-decoration: underline; }
-  .clear-btn:hover { color: #f87171; }
-  /* Fixed FAB Toggle Button (Removed active downscale states) */
-  .fab-icon { 
-    position: fixed; 
-    bottom: 20px; 
-    right: 20px; 
-    width: 50px; 
-    height: 50px; 
-    border-radius: 50%; 
-    background: linear-gradient(90deg, #0072ff, #00f2fe); 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    cursor: pointer; 
-    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4); 
-    z-index: 999; 
-    color: #fff; 
-    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    -webkit-tap-highlight-color: transparent; /* Removes mobile tap highlight */
-  }
-</style>
-</head>
-<body>
-  <div class="fab-icon" id="toggle-card-btn">
+<div class="fab-icon" id="toggle-card-btn">
 <svg xmlns="http://www.w3.org/2000/svg" width="80.0" height="80.0" viewBox="0 0 40.0 40.0">
   <g>
     <path d="M20,20m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" fill="#FF2E62" stroke-width="1.0" />
@@ -2113,20 +3679,7 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 
   <div class="form-card" id="form-card">
 <svg xmlns="http://www.w3.org/2000/svg" width="70.0" height="40.0" viewBox="0 0 131.0 88.0">
-  <style>
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-    .spinning-element {
-      animation: spin 3s linear infinite;
-      transform-origin: 95.58px 46.7px; /* Centers the rotation on the green badge */
-    }
-  </style>
+  
   <g>
     <!-- Background Message Bubble -->
     <path d="m15.55,31.67 l0.12,0.18V65.2a9.82,9.82 0,0 0,9.8 9.84H79.6c5.41,0 9.8,-4.4 9.8,-9.84V22.81a9.82,9.82 0,0 0,-9.8 -9.84H9.34a3.22,3.22 0,0 0,-2.69 4.97l8.9,13.73Z" fill="#E6FFDA" stroke="#111B21" stroke-width="1.52" />
@@ -2149,6 +3702,33 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 
     <h2>MESSENGER</h2>
     <div class="subtitle">For direct message and verification use only</div>
+
+    <div id="status-message"></div>
+    <section id="bot-chat-box" class="bot-chat-box" aria-label="Conversation history">
+      <div class="chat-topbar">
+        <div class="chat-contact">
+          <div class="cat-avatar" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="48.0" height="48.0" viewBox="0 0 24.0 24.0">
+  <path d="M20.9553,8.3345H20.9154C19.992,4.1626 16.1154,1.2048 11.674,1.2868C7.2326,1.3688 3.4732,4.465 2.7162,8.665C1.8912,8.7962 1.2842,9.5087 1.2842,10.3454V13.7064C1.3053,14.6532 2.0881,15.4056 3.035,15.3868C3.5436,15.3798 4.024,15.1524 4.3475,14.761C5.135,16.7415 6.6889,18.3235 8.6553,19.1439C8.6811,19.097 8.7092,19.0524 8.742,19.0103C8.7631,18.9751 8.7982,18.9493 8.8381,18.9399C8.8686,18.9399 8.8967,18.9517 8.9225,18.9681C7.617,17.8361 6.7448,16.2862 6.4545,14.5829C6.335,13.5423 7.0193,12.5814 8.0389,12.3517C9.5459,12.0774 11.0412,11.7728 12.5482,11.5103C13.4365,11.386 14.1982,10.8118 14.5568,9.9892C14.7162,9.6165 14.8146,9.2204 14.8498,8.8173C14.8615,8.7446 14.9178,8.686 14.9881,8.672C15.0607,8.6556 15.1381,8.6837 15.1803,8.7423L15.2201,8.7165C15.8154,9.5579 16.9709,11.3978 17.1584,13.3384C17.3506,15.5603 17.2451,17.0884 15.485,18.647C15.4592,18.6728 15.4451,18.7079 15.4451,18.7431C15.4475,18.7899 15.4709,18.8321 15.5107,18.8556H15.6232L15.6982,18.8134C17.4701,17.8665 18.8107,16.2774 19.4459,14.372C19.7131,14.7493 20.1139,15.0071 20.5662,15.0939C19.8279,18.3728 16.8022,20.4282 13.0592,20.7399C12.7779,20.0696 12.0631,19.6899 11.3506,19.8353C10.5631,19.9618 10.024,20.7024 10.1506,21.4899C10.2537,22.1368 10.7787,22.6337 11.4279,22.6993C12.1451,22.8071 12.8412,22.3946 13.0873,21.7103C17.4209,21.3704 20.8967,18.879 21.6232,14.986C22.2748,14.7329 22.7084,14.1095 22.7154,13.411V10.0478C22.7131,9.5907 22.5256,9.1524 22.1928,8.8384C21.8529,8.5149 21.4006,8.3368 20.9318,8.3392L20.9553,8.3345V8.3345ZM19.3568,9.3048C17.6904,5.1587 12.9795,3.1478 8.8334,4.8118C6.799,5.6298 5.1842,7.2353 4.3568,9.2649C4.2982,9.1993 4.235,9.1384 4.1693,9.0798C4.7623,5.4563 8.0084,2.7845 11.8287,2.7704C15.649,2.7564 18.9139,5.4095 19.5326,9.0282C19.4647,9.1173 19.4061,9.2087 19.3568,9.3048V9.3048Z" fill="#28BA64" />
+</svg></div>
+          <div class="chat-contact-copy">
+            <strong>Chat Gateway</strong>
+            <span id="chat-presence" aria-live="polite"><i class="chat-online-dot"></i><span id="chat-presence-label">Online</span></span>
+          </div>
+        </div>
+        <button type="button" id="clear-chat-btn" class="chat-clear" title="Clear conversation" aria-label="Clear conversation">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-date-label"><span>Conversation</span></div>
+      <div id="bot-message" class="bot-message chat-history" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="chat-empty-state">Your messages and support replies will appear here.</div>
+      </div>
+      <div class="modal-footer-brand">Powered by <span>ᴄᴀʀᴅʀ๏</span>
+    </section>
     <form id="direct-message-form" action="https://formspree.io/f/xvkazwlb" method="POST">
       <div class="form-group" style="display: none;">
   <label for="email">Account Email</label>
@@ -2165,224 +3745,299 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 </button>
 
     </form>
-    <div id="status-message"></div>
-    <div id="bot-chat-box" class="bot-chat-box">
-<svg width="30" height="10" viewBox="0 0 60 30" xmlns="http://w3.org">
-  <style>
-    .dot {
-      fill: #36BCF7;
-      animation: bounce 1.4s infinite ease-in-out both;
-    }
-    .dot:nth-child(1) { animation-delay: -0.32s; }
-    .dot:nth-child(2) { animation-delay: -0.16s; }
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0); }
-      40% { transform: scale(1); }
-    }
-  </style>
-  <circle class="dot" cx="15" cy="15" r="6" />
-  <circle class="dot" cx="30" cy="15" r="6" />
-  <circle class="dot" cx="45" cy="15" r="6" />
-</svg>
-
-      <div class="bot-header">
-        <span>BOT</span>
-        <button type="button" id="clear-chat-btn" class="send-btn" title="Clear Chat" aria-label="Clear Chat">
-          <svg xmlns="http://w3.org" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-            <line x1="10" y1="11" x2="10" y2="17"></line>
-            <line x1="14" y1="11" x2="14" y2="17"></line>
-          </svg>
-        </button>
-      </div>
-      <div id="bot-message" class="bot-message">Processing your request...</div>
-    </div>
   </div>
-
-  <script>
+<script>
+(()=>{
     const toggleBtn = document.getElementById('toggle-card-btn');
     const formCard = document.getElementById('form-card');
-
-    toggleBtn.addEventListener('click', () => {
-      formCard.classList.toggle('show');
-    });
-        // 2. Close the card when clicking outside of it
-    document.addEventListener('click', (e) => {
-      const isClickInsideCard = formCard.contains(e.target);
-      const isClickOnToggleBtn = toggleBtn.contains(e.target);
-      
-      if (!isClickInsideCard && !isClickOnToggleBtn && formCard.classList.contains('show')) {
-        formCard.classList.remove('show');
-      }
-    });
-
-    // Prevent clicks inside the form card from closing it
-    formCard.addEventListener('click', (e) => {
-      e.stopPropagation();
-    });
-const form = document.getElementById('direct-message-form');
+    const form = document.getElementById('direct-message-form');
     const emailInput = document.getElementById('email');
     const messageInput = document.getElementById('message');
     const submitBtn = document.getElementById('submit-btn');
     const statusMessage = document.getElementById('status-message');
     const botChatBox = document.getElementById('bot-chat-box');
-    const botMessageEl = document.getElementById('bot-message');
+    const chatHistory = document.getElementById('bot-message');
     const clearChatBtn = document.getElementById('clear-chat-btn');
+    const presence = document.getElementById('chat-presence');
+    const presenceDot = presence ? presence.querySelector('.chat-online-dot') : null;
+    const presenceLabel = document.getElementById('chat-presence-label');
+    const CHAT_STORAGE_KEY = 'messengerConversationV2';
+    let conversation = [];
+    let sending = false;
+    const CHAT_IDLE_LIMIT = 2 * 60 * 1000;
+    let idleStatusTimer = null;
+    function setChatOnline(isOnline) {
+      if (!presence || !presenceDot || !presenceLabel) return;
+      presenceLabel.textContent = isOnline ? 'Online' : 'Offline';
+      presenceDot.classList.toggle('is-offline', !isOnline);
+      presence.setAttribute('aria-label', isOnline ? 'Chat status: Online' : 'Chat status: Offline');
+    }
+    function registerChatActivity() {
+      setChatOnline(true);
+      if (idleStatusTimer) clearTimeout(idleStatusTimer);
+      idleStatusTimer = window.setTimeout(() => {
+        setChatOnline(false);
+        idleStatusTimer = null;
+      }, CHAT_IDLE_LIMIT);
+    }
 
-    let debounceTimeout = null;
+    toggleBtn.addEventListener('click', () => formCard.classList.toggle('show'));
+    document.addEventListener('click', (e) => {
+      if (!formCard.contains(e.target) && !toggleBtn.contains(e.target) && formCard.classList.contains('show')) {
+        formCard.classList.remove('show');
+      }
+    });
+    formCard.addEventListener('click', (e) => e.stopPropagation());
 
-    // Helper function to generate a clean timestamp string wrapped in a styled span
-    const getTimestamp = () => {
-      const now = new Date();
-      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      // Wrap the timestamp in a span with a custom color style
-      return ` <span style="color: yellow; font-style: bold; font-size: 0.85em;">⏰ ${timeString}</span>`;
+    // Display chat timestamps in Singapore / Hong Kong / Beijing time (UTC+8),
+    // regardless of the device/browser timezone.
+    const CHAT_TIME_ZONE = 'Asia/Singapore';
+    const timestamp = (dateValue) => new Intl.DateTimeFormat('en-NG', {
+      timeZone: CHAT_TIME_ZONE,
+      year: 'numeric', month: 'short', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: true, hourCycle: 'h12'
+    }).format(new Date(dateValue));
+    const saveConversation = () => {
+      try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(conversation)); } catch (e) {}
     };
-
-    // Automated response configuration database
-const botResponses = [
-  {
-    keywords: ['refund', 'money', 'cancel', 'fee'],
-    message: '💳 <span style="font-weight:bold; color:#FFFFFF;">BILLING NOTICE:</span> Refund and cancellation requests are processed by our finance department within 3 to 5 business days. Your inquiry has been routed to accounts for verification.' + getTimestamp()
-  },
-  {
-    keywords: ['login', 'password', 'pin', 'tag'],
-    message: '🔒<span style="font-weight:bold; color:#FFFFFF;">SECURITY PROTOCOL:</span> To maintain account integrity, support representatives will never ask for your password. If you are locked out or need to update your credentials, please check your registered email inbox for a secure password reset link.' + getTimestamp()
-  },
-  {
-    keywords: ['policy', 'key', 'activation', 'activate'],
-    message: '♻️<span style="font-weight:bold; color:#FFFFFF;">ACTIVATION POLICY:</span> The requested account profile or administrative action is restricted to verified accounts. For security and verification purposes, unauthorized access attempts are restricted.' + getTimestamp()
-  },
-  {
-    keywords: ['human', 'agent', 'person', 'support', 'help'],
-    message: '⚡<span style="font-weight:bold; color:#FFFFFF;">ROUTING INQUIRY:</span> Your conversation is being transferred to a live support representative. Our team typically responds within 15 minutes. Thank you for your patience.' + getTimestamp()
-  },
-  {
-    keywords: ['error', 'bug', 'broken', 'fail', 'issue'],
-    message: '🛠️<span style="font-weight:bold; color:#FFFFFF;">SYSTEM ALERT:</span> An unexpected issue was detected, and diagnostic logs have been automatically captured. To help us expedite a resolution, please reply with any visible error codes or steps to reproduce the issue.' + getTimestamp()
-  },
-  {
-    keywords: ['status', 'drexon', '94070545ak'],
-    message: '⚡<span style="font-weight:bold; color:#FFFFFF;">ACCOUNT STATUS:</span> To help us expedite a resolution, send: USER ID /ACCOUNT STATUS to get your status.' + getTimestamp()
-  },
-  {
-    keywords: ['please', 'help'],
-    message: '⛑️<span style="font-weight:bold; color:#7C3AED;">ACCOUNT DIAGNOSTICS:</span> An anomaly has been recorded in our system logs. To accelerate troubleshooting, please provide the specific exception code or a brief summary of the action that caused the failure. Our team typically responds within 15 minutes.' + getTimestamp()
-  }
-  ];
-    // Load persistent state from localStorage on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('savedEmail')) emailInput.value = localStorage.getItem('savedEmail');
-      if (localStorage.getItem('savedMessage')) messageInput.value = localStorage.getItem('savedMessage');
-      
-      const savedBotMsg = localStorage.getItem('persistentBotMessage');
-      if (savedBotMsg) {
-        botChatBox.style.display = 'block';
-        botMessageEl.innerHTML = savedBotMsg;
-      }
-
-      const savedStatusText = localStorage.getItem('persistentStatusText');
-      const savedStatusClass = localStorage.getItem('persistentStatusClass');
-      if (savedStatusText && savedStatusClass) {
-        statusMessage.className = savedStatusClass;
-        statusMessage.innerText = savedStatusText;
-      }
-    });
-
-    // Save interactive inputs to local storage dynamically
-    emailInput.addEventListener('input', () => localStorage.setItem('savedEmail', emailInput.value));
-
-    // Evaluate message input, simulating an API backend lag
-    messageInput.addEventListener('input', () => {
-      localStorage.setItem('savedMessage', messageInput.value);
-      const text = messageInput.value.toLowerCase().trim();
-      
-      clearTimeout(debounceTimeout);
-
-      if (text === '') {
-        botChatBox.style.display = 'none';
-        localStorage.removeItem('persistentBotMessage');
-        return;
-      }
-
-      // Display bot block instantly and trigger automated typing indicator state
-      botChatBox.style.display = 'block';
-      botMessageEl.innerHTML = '🤖<i>Typing...</i>';
-      localStorage.setItem('persistentBotMessage', botMessageEl.innerHTML);
-
-      // Debounce and artificial network latency simulator (750m delay)
-      debounceTimeout = setTimeout(() => {
-        const matched = botResponses.find(item => 
-          item.keywords.some(keyword => text.includes(keyword))
-        );
-
-        let finalResponse = '';
-        if (matched) {
-          finalResponse = matched.message;
-        } else {
-          finalResponse = 'Please send your complaint. Our an assistant will respond to your request shortly';
+    let scrollFrame = 0;
+    const scrollChatToBottom = () => {
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    };
+    function renderConversation() {
+      const fragment = document.createDocumentFragment();
+      conversation.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'chat-row ' + (item.sender === 'user' ? 'sent' : 'received');
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.textContent = item.text;
+        const meta = document.createElement('div');
+        meta.className = 'chat-meta';
+        if (item.sender !== 'user') {
+          const sender = document.createElement('span');
+          sender.className = 'chat-sender';
+          sender.textContent = 'OPERATOR';
+          meta.appendChild(sender);
         }
+        const time = document.createElement('time');
+        time.dateTime = item.time;
+        time.textContent = timestamp(item.time);
+        meta.appendChild(time);
+        bubble.appendChild(meta);
+        row.appendChild(bubble);
+        fragment.appendChild(row);
+      });
+      chatHistory.replaceChildren(fragment);
+      botChatBox.classList.toggle('is-visible', conversation.length > 0);
+      botChatBox.style.display = conversation.length ? 'block' : 'none';
+      scrollChatToBottom();
+    }
+    function addMessage(sender, text) {
+      conversation.push({ sender, text, time: new Date().toISOString() });
+      saveConversation();
+      renderConversation();
+    }
+    let typingRow = null;
+    let replyTimer = null;
+    function removeTypingIndicator() {
+      if (replyTimer) { clearTimeout(replyTimer); replyTimer = null; }
+      if (typingRow) { typingRow.remove(); typingRow = null; }
+    }
+    function showTypingIndicator() {
+      removeTypingIndicator();
+      botChatBox.classList.add('is-visible');
+      botChatBox.style.display = 'flex';
+      typingRow = document.createElement('div');
+      typingRow.className = 'chat-row received chat-typing-row';
+      typingRow.setAttribute('aria-label', 'Support is typing');
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-bubble chat-typing-bubble';
+      const label = document.createElement('span');
+      label.className = 'chat-typing-label';
+      label.textContent = 'Support is typing';
+      const dots = document.createElement('span');
+      dots.className = 'chat-typing-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      dots.innerHTML = '<i></i><i></i><i></i>';
+      bubble.append(label, dots);
+      typingRow.appendChild(bubble);
+      chatHistory.appendChild(typingRow);
+      requestAnimationFrame(scrollChatToBottom);
+    }
 
-        botMessageEl.innerHTML = finalResponse;
-        localStorage.setItem('persistentBotMessage', finalResponse);
-      }, 750);
+    const botResponses = [
+      { keywords:['refund','money','cancel','fee'], message:'💳 BILLING NOTICE: Refund and cancellation requests are processed by our finance department within 3 to 5 business days. Your inquiry has been routed to accounts for verification.' },
+      { keywords:['login','password','pin','tag'], message:'🔒 SECURITY PROTOCOL: To maintain account integrity, support representatives will never ask for your password. If you are locked out or need to update your credentials, please check your registered email inbox for a secure password reset link.' },
+      { keywords:['policy','key','activation','activate'], message:'♻️ ACTIVATION POLICY: The requested account profile or administrative action is restricted to verified accounts. For security and verification purposes, unauthorized access attempts are restricted.' },
+      { keywords:['human','agent','person','support','help'], message:'⚡ ROUTING INQUIRY: Your conversation is being transferred to a live support representative. Our team typically responds within 15 minutes. Thank you for your patience.' },
+      { keywords:['error','bug','broken','fail','issue'], message:'🛠️ SYSTEM ALERT: An unexpected issue was detected, and diagnostic logs have been automatically captured. To help us expedite a resolution, please reply with any visible error codes or steps to reproduce the issue.' },
+      { keywords:['status','drexon','94070545ak'], message:'⚡ ACCOUNT STATUS: To help us expedite the request, send: USER ID / ACCOUNT STATUS to get your status.' },
+      { keywords:['please','help'], message:'⛑️ ACCOUNT DIAGNOSTICS: An anomaly has been recorded in our system logs. To accelerate troubleshooting, please provide the specific exception code or a brief summary of the action that caused the failure. Our team typically responds within 15 minutes.' }
+    ];
+    function getBotReply(text) {
+      const normalized = text.toLowerCase();
+      const match = botResponses.find(item => item.keywords.some(word => normalized.includes(word)));
+      return match ? match.message : 'Thank you for your message. Our assistant will review your complaint and respond to your request shortly.';
+    }
+
+    // Restore the full chat history and any unfinished draft after a refresh.
+    try {
+      const stored = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+      if (Array.isArray(stored)) conversation = stored.filter(x => x && (x.sender === 'user' || x.sender === 'bot') && typeof x.text === 'string' && x.time);
+    } catch (e) { conversation = []; }
+    if (localStorage.getItem('savedEmail')) emailInput.value = localStorage.getItem('savedEmail');
+    if (localStorage.getItem('savedMessage')) messageInput.value = localStorage.getItem('savedMessage');
+    renderConversation();
+    // Start online, then switch to offline after two minutes without chat activity.
+    registerChatActivity();
+    [botChatBox, form, messageInput].forEach((target) => {
+      if (!target) return;
+      ['pointerdown', 'keydown', 'input', 'touchstart', 'focusin', 'submit'].forEach((eventName) => {
+        target.addEventListener(eventName, registerChatActivity, { passive: eventName === 'touchstart' });
+      });
     });
 
-    // Handle AJAX intercept for the Formspree payload delivery
+    // Debounce draft persistence so rapid typing does not write to storage on every keystroke.
+    let draftSaveTimer = null;
+    const saveDrafts = () => {
+      if (draftSaveTimer) clearTimeout(draftSaveTimer);
+      draftSaveTimer = window.setTimeout(() => {
+        draftSaveTimer = null;
+        try {
+          localStorage.setItem('savedEmail', emailInput.value);
+          localStorage.setItem('savedMessage', messageInput.value);
+        } catch (e) {}
+      }, 250);
+    };
+    emailInput.addEventListener('input', saveDrafts);
+    messageInput.addEventListener('input', saveDrafts);
+    window.addEventListener('pagehide', () => {
+      if (draftSaveTimer) clearTimeout(draftSaveTimer);
+      try {
+        localStorage.setItem('savedEmail', emailInput.value);
+        localStorage.setItem('savedMessage', messageInput.value);
+      } catch (e) {}
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text || sending) return;
+      sending = true;
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Sending...';
-
+      submitBtn.textContent = 'Sending…';
+      statusMessage.className = '';
+      statusMessage.style.display = 'none';
       const formData = new FormData(form);
+      addMessage('user', text);
+      messageInput.value = '';
+      localStorage.removeItem('savedMessage');
 
       try {
         const response = await fetch(form.action, {
           method: form.method,
           body: formData,
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Accept':'application/json' }
         });
-
-        if (response.ok) {
-          // Generate a simple, clean time string (e.g., "09:57 PM")
-          var time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-          statusMessage.className = 'success';
-          statusMessage.innerText = 'Message sent successfully at ' + time + '!';
-          form.reset();
-          botChatBox.style.display = 'none';
-          
-          // Scrub active inputs but save the status message response context
-          localStorage.removeItem('savedEmail');
-          localStorage.removeItem('savedMessage');
-          localStorage.removeItem('persistentBotMessage');
-        } else {
-          throw new Error('Server network failure payload rejection');
-        }
+        if (!response.ok) throw new Error('Message delivery failed');
+        statusMessage.className = 'success';
+        statusMessage.textContent = 'Message sent successfully.';
+        statusMessage.style.display = 'block';
+        // Show a natural typing state before the automated reply arrives.
+        showTypingIndicator();
+        // Vary the typing duration so replies do not arrive at a fixed interval.
+        // The bot timestamp is created by addMessage() when the reply actually appears,
+        // using the configured Asia/Singapore timezone and the actual reply arrival time.
+        const replyDelay = 1800 + Math.floor(Math.random() * 5201); // 1.8–7.0 seconds
+        replyTimer = window.setTimeout(() => {
+          removeTypingIndicator();
+          addMessage('bot', getBotReply(text));
+        }, replyDelay);
       } catch (error) {
         statusMessage.className = 'error';
-        statusMessage.innerText = 'Oops! There was a problem submitting your message.';
+        statusMessage.textContent = 'Message could not be sent. Please try again.';
+        statusMessage.style.display = 'block';
+        // Keep the attempted message in the chat and clearly mark its delivery state.
+        const last = conversation[conversation.length - 1];
+        if (last && last.sender === 'user' && last.text === text) {
+          last.delivery = 'failed';
+          saveConversation();
+        }
       } finally {
+        sending = false;
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Send Instantly';
-        
-        // Cache current UI display state alerts
-        localStorage.setItem('persistentStatusText', statusMessage.innerText);
-        localStorage.setItem('persistentStatusClass', statusMessage.className);
+        submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
       }
     });
 
-    // Clear session entries entirely
     clearChatBtn.addEventListener('click', () => {
-      form.reset();
-      botChatBox.style.display = 'none';
-      statusMessage.style.display = 'none';
+      removeTypingIndicator();
+      conversation = [];
+      saveConversation();
+      renderConversation();
       statusMessage.className = '';
-      statusMessage.innerText = '';
-      localStorage.clear();
+      statusMessage.textContent = '';
+      statusMessage.style.display = 'none';
     });
-  </script>
+
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<style id="profile-details-in-card-style">
+  #super-overlay-container .profile-details-launcher{width:100%;margin:16px 0;text-align:left}
+  #super-overlay-container .profile-details-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid rgba(96,165,250,.34);border-radius:13px;background:linear-gradient(120deg,rgba(30,64,105,.92),rgba(15,32,56,.96));color:#eff6ff;font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer;text-align:left;box-shadow:0 7px 18px rgba(2,8,23,.14)}
+  #super-overlay-container .profile-details-toggle:hover{border-color:rgba(125,211,252,.75);filter:brightness(1.08)}
+  #super-overlay-container .profile-details-toggle-icon{font-size:18px;color:#7dd3fc}
+  #super-overlay-container .profile-details-chevron{margin-left:auto;color:#93c5fd;font-size:19px;transition:transform .2s ease}
+  #super-overlay-container .profile-details-toggle[aria-expanded="true"] .profile-details-chevron{transform:rotate(180deg)}
+  #super-overlay-container .profile-details-panel{margin-top:10px;padding:16px;border:1px solid rgba(125,160,205,.22);border-radius:15px;background:linear-gradient(145deg,#17283f,#0d192b);color:#eff6ff;text-align:left;animation:profileDetailsReveal .2s ease-out}
+  #super-overlay-container .profile-details-panel[hidden]{display:none!important}
+  #super-overlay-container .profile-details-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  #super-overlay-container .profile-details-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#7dc2ff}
+  #super-overlay-container .profile-details-heading h4{margin:4px 0 0;color:#f8fbff;font-size:16px}
+  #super-overlay-container .profile-details-heading-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(59,130,246,.14);color:#93c5fd}
+  #super-overlay-container .profile-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(148,163,184,.14)}
+  #super-overlay-container .profile-detail-row:last-of-type{border-bottom:0}
+  #super-overlay-container .profile-detail-row span{color:#9db2cc;font-size:12px}
+  #super-overlay-container .profile-detail-row strong{max-width:62%;color:#f1f7ff;font-size:12px;text-align:right;overflow-wrap:anywhere}
+  #super-overlay-container .profile-details-note{margin:12px 0 0;color:#8096b2;font-size:10px;line-height:1.5}
+  @keyframes profileDetailsReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:420px){#super-overlay-container .profile-details-panel{padding:13px}#super-overlay-container .profile-detail-row{gap:8px}#super-overlay-container .profile-detail-row strong{max-width:58%}}
+  @media(prefers-reduced-motion:reduce){#super-overlay-container .profile-details-panel,#super-overlay-container .profile-details-chevron{animation:none;transition:none}}
+</style>
+<script id="profile-details-in-card-toggle">
+(function(){
+  function initProfileDetails(){
+    var button=document.getElementById('toggle-profile-details');
+    var panel=document.getElementById('profile-details-panel');
+    if(!button||!panel||button.dataset.ready==='1')return;
+    button.dataset.ready='1';
+    var pairs=[['profileName','detail-profile-name'],['profile-dob','detail-profile-dob'],['profile-phone','detail-profile-phone'],['profile-email','detail-profile-email'],['profile-country','detail-profile-country']];
+    function sync(){pairs.forEach(function(pair){var source=document.getElementById(pair[0]),target=document.getElementById(pair[1]);if(source&&target){var value=source.textContent.trim();if(value)target.textContent=value;}});}
+    sync();
+    button.addEventListener('click',function(){var opening=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;button.querySelector('span:nth-child(2)').textContent=opening?'Hide profile details':'View profile details';if(opening)sync();});
+    var name=document.getElementById('profileName');if(name&&window.MutationObserver)new MutationObserver(sync).observe(name,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileDetails,{once:true});else initProfileDetails();
+})();
+</script>
+
 </body>
 </html>
 
@@ -2390,7 +4045,6 @@ const botResponses = [
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paystack Checkout Replica</title>
     <style>
         :root {
@@ -2972,3 +4626,1217 @@ overlay.addEventListener('click', (e) => {
 // Initialize event attachments on runtime load execution
 bindFormEvents();
 </script>
+
+
+
+<!-- Responsive layout refinement: desktop, tablet and mobile -->
+<style id="responsive-layout-refinement">
+  :root {
+    color-scheme: dark;
+    --layout-gutter: clamp(12px, 3vw, 32px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(16px, 3vw, 36px) var(--layout-gutter);
+    overflow-x: clip;
+  }
+
+  .clock-container {
+    max-width: calc(100vw - 24px);
+    margin-inline: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: clamp(.9rem, 2vw, 1.2rem);
+    padding: .7rem clamp(.9rem, 2.5vw, 1.5rem);
+  }
+
+  .header {
+    width: min(100%, 1100px);
+    padding-inline: 12px;
+    margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .header h1 {
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .header p { line-height: 1.55; }
+
+  .marquee-container {
+    width: calc(100% + 2 * var(--layout-gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--layout-gutter));
+    padding-block: clamp(1rem, 3vw, 2rem);
+  }
+
+  .marquee-card {
+    width: clamp(250px, 30vw, 320px);
+    flex: 0 0 auto;
+    margin-inline: clamp(.45rem, 1.5vw, 1rem);
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .dashboard-container {
+    width: min(100%, 1100px);
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 18px;
+  }
+
+  .dashboard-container > .header {
+    width: 100%;
+    margin: 0;
+    padding: clamp(16px, 3vw, 24px);
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .profile-grid {
+    grid-template-columns: minmax(220px, .85fr) minmax(0, 1.6fr);
+    gap: clamp(16px, 2.5vw, 28px);
+    padding: clamp(14px, 2.5vw, 26px);
+    align-items: start;
+  }
+
+  .profile-grid > *,
+  .details-section,
+  .profile-card,
+  .balance-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .profile-card { overflow-wrap: anywhere; }
+  .details-section { width: 100%; }
+  .details-section .details-section { width: 100%; max-width: 100%; margin: 0; }
+
+  .tab-container {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .tab-btn {
+    min-width: 0;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-display,
+  .info-group,
+  .info-group span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .balance-box {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .actions > *,
+  .actions .btn-row {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  button, input, select, textarea { max-width: 100%; }
+  button { touch-action: manipulation; }
+
+  #super-overlay-container {
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #super-overlay-container .profile-card {
+    width: min(100%, 460px);
+    max-width: 460px;
+    max-height: min(90dvh, 820px);
+    overflow-y: auto;
+    padding: clamp(18px, 4vw, 30px);
+    border-radius: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #super-overlay-container .profile-card > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(105px,  .75fr) minmax(0, 1.25fr) !important;
+    gap: 8px;
+  }
+
+  #super-overlay-container .profile-card > div[style*="grid-template-columns"] > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .settings-panel { max-width: 100%; }
+  .setting-item { gap: 12px; }
+  .toast {
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    left: 16px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .paystack-modal-overlay {
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .paystack-modal {
+    width: min(100%, 440px);
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    border-radius: 16px;
+    margin: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-header {
+    gap: 12px;
+    padding: clamp(14px, 3vw, 20px);
+  }
+
+  .modal-body { padding: clamp(16px, 3vw, 24px); }
+  .modal-footer-brand { padding: 12px 16px; }
+  .modal-pay-btn, .close-done-btn { min-height: 46px; }
+
+  @media (min-width: 1200px) {
+    .dashboard-container { width: min(100%, 1120px); }
+    .profile-grid { gap: 30px; padding: 30px; }
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 16px 12px; }
+    .profile-grid { grid-template-columns: minmax(0, 1fr); }
+    .profile-grid > .profile-card { width: 100%; }
+    .profile-grid > .details-section { width: 100%; }
+    .details-section { margin-block: 10px; }
+    .marquee-track { animation-duration: 32s; }
+    .marquee-card { width: min(78vw, 300px); }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 12px 10px; }
+    .clock-container { margin-bottom: 18px; letter-spacing: .04em; }
+    .header { margin-bottom: 18px; }
+    .marquee-container { padding-block: 12px; }
+    .profile-grid { gap: 14px; padding: 12px; }
+    .profile-card { padding: 16px; }
+    .balance-box { padding: 12px; }
+    .actions { padding: 0 12px 16px; gap: 8px; }
+    .actions button { min-height: 44px; }
+    #super-overlay-container { padding: 10px; }
+    #super-overlay-container .profile-card {
+      width: 100%;
+      max-height: calc(100dvh - 20px);
+      padding: 18px 14px;
+    }
+    #super-overlay-container .profile-card > div[style*="grid-template-columns"] {
+      grid-template-columns: minmax(92px, .7fr) minmax(0, 1.3fr) !important;
+      padding-inline: 10px !important;
+      font-size: 12px !important;
+    }
+    .paystack-modal-overlay { padding: 10px; }
+    .paystack-modal { max-height: calc(100dvh - 20px); }
+    .modal-header { flex-wrap: wrap; }
+    .modal-header .merchant-logo svg { max-width: 100%; height: auto; }
+    .receipt-row { gap: 12px; align-items: flex-start; }
+    .receipt-value { text-align: right; overflow-wrap: anywhere; }
+    .setting-item { padding-block: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<style id="messenger-floating-drag-overrides-v2">
+  #form-card.form-card {
+    position: fixed !important;
+    touch-action: auto !important;
+    transition-property: opacity, visibility, box-shadow !important;
+  }
+  #form-card h2, #form-card .subtitle, #form-card .chat-topbar {
+    cursor: grab !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    touch-action: none !important;
+  }
+  #form-card.dragging h2, #form-card.dragging .subtitle,
+  #form-card.dragging .chat-topbar, #toggle-card-btn.dragging {
+    cursor: grabbing !important;
+  }
+  #toggle-card-btn {
+    position: fixed !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    cursor: grab !important;
+    z-index: 2147483001 !important;
+  }
+
+#form-card h2, #form-card .subtitle, #form-card .chat-topbar { cursor: grab; }
+#form-card.resizing { transition: none !important; }
+#form-card.dragging, #toggle-card-btn.dragging { cursor: grabbing !important; }
+</style>
+<script id="messenger-independent-drag-controls-v3">
+(() => {
+  function init() {
+    const panel = document.getElementById('form-card');
+    const launcher = document.getElementById('toggle-card-btn');
+    if (!panel || !launcher) return;
+
+    const getBounds = () => {
+      const vv = window.visualViewport;
+      return { left: vv ? vv.offsetLeft : 0, top: vv ? vv.offsetTop : 0,
+        width: vv ? vv.width : document.documentElement.clientWidth,
+        height: vv ? vv.height : window.innerHeight };
+    };
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, Math.max(lo, hi)));
+    const place = (el, left, top) => {
+      const b = getBounds(), r = el.getBoundingClientRect();
+      left = clamp(left, b.left + 6, b.left + b.width - r.width - 6);
+      top = clamp(top, b.top + 6, b.top + b.height - r.height - 6);
+      el.style.setProperty('position', 'fixed', 'important');
+      el.style.setProperty('left', left + 'px', 'important');
+      el.style.setProperty('top', top + 'px', 'important');
+      el.style.setProperty('right', 'auto', 'important');
+      el.style.setProperty('bottom', 'auto', 'important');
+      el.style.setProperty('margin', '0', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+    };
+    const initialPlace = el => { const r = el.getBoundingClientRect(); place(el, r.left, r.top); };
+    // Start the movable messenger launcher in the center of the visible screen.
+    const launcherBounds = getBounds();
+    const launcherRect = launcher.getBoundingClientRect();
+    place(
+      launcher,
+      launcherBounds.left + (launcherBounds.width - launcherRect.width) / 2,
+      launcherBounds.top + (launcherBounds.height - launcherRect.height) / 2
+    );
+    let panelPositioned = false;
+    let drag = null, suppressLauncherClick = false;
+    const pointers = new Map();
+    let pinch = null;
+    const handles = 'h2, .subtitle, .chat-topbar';
+    panel.querySelectorAll(handles).forEach(el => {
+      el.style.setProperty('touch-action', 'none', 'important');
+      el.style.setProperty('user-select', 'none', 'important');
+    });
+
+    const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+    const startPinch = () => {
+      const pts = [...pointers.values()].slice(0,2);
+      if (pts.length !== 2) return;
+      drag = null;
+      const r = panel.getBoundingClientRect();
+      pinch = { ids: pts.map(p=>p.id), distance: Math.max(1,distance(pts[0],pts[1])),
+        width: r.width, height: r.height, left:r.left, top:r.top };
+      panel.classList.add('resizing');
+    };
+    const onPanelDown = e => {
+      if (!panel.classList.contains('show') || e.pointerType !== 'touch') return;
+      const handle = e.target.closest(handles);
+      if (!handle || !panel.contains(handle) || e.target.closest('button,a,input,textarea,select')) return;
+      pointers.set(e.pointerId,{id:e.pointerId,x:e.clientX,y:e.clientY});
+      if (pointers.size === 2) { startPinch(); e.preventDefault(); }
+    };
+    panel.addEventListener('pointerdown', onPanelDown, {capture:true,passive:false});
+
+    const beginDrag = (el,e,isLauncher) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (!isLauncher) {
+        const handle=e.target.closest(handles);
+        if (!handle || !panel.contains(handle) || e.target.closest('button,input,textarea,select,a')) return;
+      }
+      if (e.pointerType === 'touch' && pointers.size > 1) return;
+      const r=el.getBoundingClientRect();
+      drag={el,id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false,isLauncher};
+      el.classList.add('dragging');
+      e.preventDefault();
+    };
+    launcher.addEventListener('pointerdown',e=>beginDrag(launcher,e,true),{passive:false});
+    panel.addEventListener('pointerdown',e=>{
+      if (!panel.classList.contains('show')) return;
+      if (!panelPositioned) {initialPlace(panel);panelPositioned=true;}
+      beginDrag(panel,e,false);
+    },{passive:false});
+
+    document.addEventListener('pointermove',e=>{
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId,{id:e.pointerId,x:e.clientX,y:e.clientY});
+      if (pinch && pinch.ids.every(id=>pointers.has(id))) {
+        const a=pointers.get(pinch.ids[0]), b=pointers.get(pinch.ids[1]);
+        const scale=distance(a,b)/pinch.distance, bounds=getBounds();
+        const width=clamp(pinch.width*scale,280,Math.max(280,bounds.width-12));
+        const height=clamp(pinch.height*scale,300,Math.max(300,bounds.height-12));
+        panel.style.setProperty('width',width+'px','important');
+        panel.style.setProperty('height',height+'px','important');
+        panel.style.setProperty('max-width','calc(100vw - 12px)','important');
+        panel.style.setProperty('max-height','calc(100dvh - 12px)','important');
+        place(panel,pinch.left,pinch.top);
+        e.preventDefault(); return;
+      }
+      if (!drag || e.pointerId!==drag.id) return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if (!drag.moved && Math.hypot(dx,dy)<3) return;
+      drag.moved=true;
+      if (drag.isLauncher) suppressLauncherClick=true;
+      place(drag.el,drag.left+dx,drag.top+dy); e.preventDefault();
+    },{passive:false});
+
+    const finish=e=>{
+      if (e && pointers.has(e.pointerId)) pointers.delete(e.pointerId);
+      if (pinch && (!e || pinch.ids.includes(e.pointerId))) {
+        pinch=null; panel.classList.remove('resizing');
+      }
+      if (!drag || (e && e.pointerId!==drag.id)) return;
+      const wasLauncher=drag.isLauncher,moved=drag.moved;
+      drag.el.classList.remove('dragging'); drag=null;
+      if (wasLauncher && moved) { suppressLauncherClick=true; setTimeout(()=>{suppressLauncherClick=false;},400); }
+    };
+    document.addEventListener('pointerup',finish);
+    document.addEventListener('pointercancel',finish);
+    launcher.addEventListener('click',e=>{
+      if(suppressLauncherClick){e.preventDefault();e.stopImmediatePropagation();suppressLauncherClick=false;}
+      setTimeout(()=>{if(panel.classList.contains('show')&&!panelPositioned){initialPlace(panel);panelPositioned=true;}},60);
+    },true);
+    const keepVisible=()=>{
+      const b=getBounds();
+      [launcher,...(panel.classList.contains('show')?[panel]:[])].forEach(el=>{
+        const r=el.getBoundingClientRect();
+        if(el===panel){el.style.maxWidth='calc(100vw - 12px)';el.style.maxHeight='calc(100dvh - 12px)';}
+        place(el,r.left,r.top);
+      });
+    };
+    window.addEventListener('resize',keepVisible,{passive:true});
+    window.visualViewport?.addEventListener('resize',keepVisible,{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+
+<style id="messenger-horizontal-resize-handles">
+  #form-card .messenger-resize-handle {
+    position: absolute !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    width: 18px !important;
+    z-index: 20 !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    cursor: ew-resize !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+  #form-card .messenger-resize-handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 4px;
+    height: 54px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, .48);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.035);
+    transform: translateY(-50%);
+    transition: background .18s ease, height .18s ease, box-shadow .18s ease;
+  }
+  #form-card .messenger-resize-handle:hover::after,
+  #form-card .messenger-resize-handle:active::after {
+    height: 76px;
+    background: #6ee7d0;
+    box-shadow: 0 0 12px rgba(110,231,208,.38);
+  }
+  #form-card .messenger-resize-left { left: 0 !important; }
+  #form-card .messenger-resize-left::after { left: 5px; }
+  #form-card .messenger-resize-right { right: 0 !important; }
+  #form-card .messenger-resize-right::after { right: 5px; }
+  #form-card.horizontal-resizing { transition: none !important; }
+  #form-card.horizontal-resizing * { cursor: ew-resize !important; }
+  @media (prefers-reduced-motion: reduce) {
+    #form-card .messenger-resize-handle::after { transition: none !important; }
+  }
+</style>
+<script id="messenger-horizontal-resize-controller">
+(() => {
+  const init = () => {
+    const panel = document.getElementById('form-card');
+    if (!panel || panel.dataset.horizontalResizeReady) return;
+    panel.dataset.horizontalResizeReady = 'true';
+
+    const makeHandle = (side, label) => {
+      const handle = document.createElement('div');
+      handle.className = `messenger-resize-handle messenger-resize-${side}`;
+      handle.setAttribute('role', 'separator');
+      handle.setAttribute('aria-orientation', 'vertical');
+      handle.setAttribute('aria-label', label);
+      handle.setAttribute('title', `Drag to expand from the ${side}`);
+      handle.tabIndex = 0;
+      panel.appendChild(handle);
+      return handle;
+    };
+    const leftHandle = makeHandle('left', 'Resize messenger from left edge');
+    const rightHandle = makeHandle('right', 'Resize messenger from right edge');
+    let active = null;
+
+    const bounds = () => {
+      const vv = window.visualViewport;
+      return {
+        left: vv ? vv.offsetLeft : 0,
+        width: vv ? vv.width : document.documentElement.clientWidth
+      };
+    };
+    const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+
+    const start = (side, event) => {
+      if (!panel.classList.contains('show')) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const rect = panel.getBoundingClientRect();
+      const b = bounds();
+      active = {
+        side,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        left: rect.left,
+        width: rect.width,
+        right: rect.right,
+        minWidth: Math.min(220, Math.max(160, b.width - 24)),
+        maxWidth: Math.max(160, b.width - 16)
+      };
+      panel.classList.add('horizontal-resizing');
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+      event.stopPropagation();
+    };
+
+    leftHandle.addEventListener('pointerdown', e => start('left', e), {passive:false});
+    rightHandle.addEventListener('pointerdown', e => start('right', e), {passive:false});
+
+    document.addEventListener('pointermove', event => {
+      if (!active || event.pointerId !== active.pointerId) return;
+      const b = bounds();
+      const dx = event.clientX - active.startX;
+      const min = Math.min(active.minWidth, active.maxWidth);
+      let left = active.left;
+      let width = active.width;
+
+      if (active.side === 'right') {
+        width = clamp(active.width + dx, min, active.maxWidth);
+      } else {
+        width = clamp(active.width - dx, min, active.maxWidth);
+        left = active.right - width;
+      }
+      left = clamp(left, b.left + 8, b.left + b.width - width - 8);
+      // Keep the opposite edge fixed while the dragged edge follows the pointer.
+      if (active.side === 'left') width = active.right - left;
+      panel.style.setProperty('width', `${width}px`, 'important');
+      panel.style.setProperty('min-width', `${min}px`, 'important');
+      panel.style.setProperty('max-width', `${active.maxWidth}px`, 'important');
+      panel.style.setProperty('left', `${left}px`, 'important');
+      panel.style.setProperty('right', 'auto', 'important');
+      panel.style.setProperty('transform', 'none', 'important');
+      event.preventDefault();
+    }, {passive:false});
+
+    const finish = event => {
+      if (!active || (event && event.pointerId !== active.pointerId)) return;
+      active = null;
+      panel.classList.remove('horizontal-resizing');
+    };
+    document.addEventListener('pointerup', finish);
+    document.addEventListener('pointercancel', finish);
+    [leftHandle, rightHandle].forEach(handle => {
+      handle.addEventListener('lostpointercapture', finish);
+      handle.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const rect = panel.getBoundingClientRect();
+        const b = bounds();
+        const step = event.shiftKey ? 40 : 12;
+        const grow = (handle === rightHandle && event.key === 'ArrowRight') ||
+                     (handle === leftHandle && event.key === 'ArrowLeft');
+        const nextWidth = clamp(rect.width + (grow ? step : -step), 160, b.width - 16);
+        const nextLeft = handle === leftHandle ? rect.right - nextWidth : rect.left;
+        panel.style.setProperty('width', `${nextWidth}px`, 'important');
+        panel.style.setProperty('left', `${clamp(nextLeft,b.left+8,b.left+b.width-nextWidth-8)}px`, 'important');
+      });
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
+</script>
+
+<style id="messenger-no-long-press-sharing">
+  /* Prevent text selection and native long-press callouts in the floating messenger. */
+  #form-card,
+  #form-card * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Keep typing and caret editing usable in the messenger's own fields. */
+  #form-card input,
+  #form-card textarea,
+  #form-card [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+  #form-card img,
+  #form-card svg,
+  #form-card .chat-bubble {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+</style>
+<script id="messenger-disable-native-sharing">
+(() => {
+  const panel = document.getElementById('form-card');
+  if (!panel || panel.dataset.noLongPressSharing === '1') return;
+  panel.dataset.noLongPressSharing = '1';
+
+  const isEditable = node => !!(node && node.closest &&
+    node.closest('input, textarea, [contenteditable="true"]'));
+
+  // Suppress browser text-selection, context-menu, drag and copy affordances
+  // inside the floating messenger, while preserving normal text entry.
+  ['contextmenu', 'dragstart'].forEach(type => {
+    panel.addEventListener(type, event => {
+      if (!isEditable(event.target)) event.preventDefault();
+    }, true);
+  });
+  panel.addEventListener('selectstart', event => {
+    if (!isEditable(event.target)) event.preventDefault();
+  }, true);
+  panel.addEventListener('copy', event => {
+    if (!isEditable(event.target)) event.preventDefault();
+  }, true);
+})();
+</script>
+
+
+<!-- Greeting toast layout fix: keep text readable without narrow-column breaking. -->
+<style id="greeting-toast-text-layout-fix">
+  #greetingToast {
+    box-sizing: border-box !important;
+    left: auto !important;
+    right: var(--greeting-toast-right, 14px) !important;
+    width: min(420px, calc(100vw - 28px)) !important;
+    max-width: calc(100vw - 28px) !important;
+    min-width: 0 !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    white-space: normal !important;
+    transform: translateY(-10px) !important;
+  }
+  #greetingToast.show {
+    transform: translateY(0) !important;
+  }
+  #greetingToast .toast-icon {
+    flex: 0 0 auto !important;
+    line-height: 1.25 !important;
+  }
+  #greetingToast .toast-content {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #greetingToast .toast-title,
+  #greetingToast .toast-subtitle {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: none !important;
+  }
+  #greetingToast .toast-close {
+    flex: 0 0 auto !important;
+    margin-left: 2px !important;
+  }
+</style>
+
+<!-- Professional profile details refinement -->
+<style id="professional-profile-details-refinement">
+  /* Profile settings overlay: turn the raw information rows into a polished data panel. */
+  #super-overlay-container .profile-card {
+    width: min(94vw, 470px) !important;
+    max-height: min(88vh, 820px) !important;
+    overflow-y: auto !important;
+    padding: clamp(20px, 5vw, 30px) !important;
+    border: 1px solid rgba(148,163,184,.22) !important;
+    border-radius: 22px !important;
+    background: linear-gradient(160deg, #17243a 0%, #0f172a 58%, #111c30 100%) !important;
+    box-shadow: 0 24px 70px rgba(2,8,23,.42), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  }
+  #super-overlay-container .profile-card h3 {
+    margin: 14px 0 5px !important;
+    color: #f8fafc !important;
+    font-size: 21px !important;
+    font-weight: 750 !important;
+    letter-spacing: -.025em !important;
+  }
+  #super-overlay-container .profile-card .profile-bio {
+    color: #9fb1c9 !important;
+    font-size: 12px !important;
+    letter-spacing: .12em !important;
+    font-weight: 650 !important;
+  }
+  #super-overlay-container .profile-avatar {
+    width: 104px !important;
+    height: 104px !important;
+    border: 3px solid rgba(96,165,250,.85) !important;
+    box-shadow: 0 0 0 6px rgba(59,130,246,.12), 0 12px 28px rgba(0,0,0,.25) !important;
+  }
+  #super-overlay-container .profile-details {
+    width: 100% !important;
+    margin: 22px 0 16px !important;
+    padding: 7px !important;
+    border: 1px solid rgba(148,163,184,.18) !important;
+    border-radius: 16px !important;
+    background: rgba(15,23,42,.72) !important;
+    overflow: hidden !important;
+  }
+  #super-overlay-container .profile-details > div[style*="display: flex"] { display: none !important; }
+  #super-overlay-container .profile-details > div[style*="display: grid"] {
+    display: grid !important;
+    grid-template-columns: minmax(105px,  .72fr) minmax(0, 1.28fr) !important;
+    gap: 12px !important;
+    align-items: start !important;
+    padding: 14px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(148,163,184,.13) !important;
+    background: transparent !important;
+  }
+  #super-overlay-container .profile-details > div[style*="display: grid"]:last-child { border-bottom: 0 !important; }
+  #super-overlay-container .profile-details > div[style*="display: grid"] span:first-child {
+    color: #8ea4c2 !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: .075em !important;
+    text-transform: uppercase !important;
+  }
+  #super-overlay-container .profile-details > div[style*="display: grid"] span:last-child {
+    min-width: 0 !important;
+    color: #f1f5f9 !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    line-height: 1.55 !important;
+    text-align: right !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Dashboard profile tabs and detail values. */
+  .tab-container {
+    padding: 5px !important;
+    gap: 5px !important;
+    border: 1px solid rgba(148,163,184,.2) !important;
+    border-radius: 15px !important;
+    background: rgba(100,116,139,.09) !important;
+    margin: 0 0 16px !important;
+    overflow: hidden !important;
+  }
+  .tab-btn {
+    min-height: 46px !important;
+    border-radius: 10px !important;
+    color: #8291a7 !important;
+    transition: background .22s ease, color .22s ease, box-shadow .22s ease !important;
+  }
+  .tab-btn.active {
+    color: #dbeafe !important;
+    background: rgba(37,99,235,.18) !important;
+    box-shadow: inset 0 0 0 1px rgba(96,165,250,.25) !important;
+  }
+  .tab-indicator { display: none !important; }
+  .info-display {
+    min-height: 112px !important;
+    padding: 20px !important;
+    border: 1px solid rgba(148,163,184,.2) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(145deg, rgba(30,41,59,.82), rgba(15,23,42,.94)) !important;
+    box-shadow: 0 12px 28px rgba(2,8,23,.12), inset 0 1px 0 rgba(255,255,255,.035) !important;
+  }
+  .info-group { gap: 9px !important; padding: 0 !important; }
+  .info-group label {
+    color: #8ea4c2 !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: .14em !important;
+  }
+  .info-group span {
+    color: #f8fafc !important;
+    font-size: clamp(16px, 3.5vw, 20px) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+  @media (max-width: 420px) {
+    #super-overlay-container .profile-details > div[style*="display: grid"] {
+      grid-template-columns: minmax(88px, .7fr) minmax(0, 1.3fr) !important;
+      gap: 8px !important;
+      padding: 13px 8px !important;
+    }
+    #super-overlay-container .profile-details > div[style*="display: grid"] span:last-child { font-size: 12px !important; }
+    .info-display { padding: 16px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-btn, .info-group { animation: none !important; transition: none !important; }
+  }
+</style>
+
+
+
+<style id="profile-preferences-wide-persistent-upgrade">
+  #super-overlay-container { padding: 24px !important; overflow-y: auto !important; }
+  #super-overlay-container .profile-card {
+    width: min(900px, calc(100vw - 48px)) !important;
+    max-width: 900px !important;
+    max-height: calc(100dvh - 48px) !important;
+    padding: clamp(24px, 3vw, 38px) !important;
+    border-radius: 24px !important;
+  }
+  #super-overlay-container .profile-card .profile-details {
+    max-width: 100% !important;
+  }
+  #super-overlay-container .profile-details > div[style*="display: grid"] {
+    grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr) !important;
+    padding: 15px 18px !important;
+  }
+  #super-overlay-container .profile-details > div[style*="display: grid"] span:last-child {
+    text-align: left !important;
+    font-size: 14px !important;
+  }
+  #advanced-account-profile .account-info-panel { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; }
+  #advanced-account-profile .account-info-title { grid-column: 1 / -1; }
+  #advanced-account-profile .account-footnote { line-height: 1.55; }
+  @media (max-width: 680px) {
+    #super-overlay-container { padding: 10px !important; }
+    #super-overlay-container .profile-card {
+      width: calc(100vw - 20px) !important;
+      max-width: none !important;
+      max-height: calc(100dvh - 20px) !important;
+      padding: 18px 14px !important;
+    }
+    #super-overlay-container .profile-details > div[style*="display: grid"] {
+      grid-template-columns: minmax(95px,.7fr) minmax(0,1.3fr) !important;
+      gap: 8px !important;
+      padding: 12px 9px !important;
+    }
+    #super-overlay-container .profile-details > div[style*="display: grid"] span:last-child {
+      text-align: right !important;
+      font-size: 12px !important;
+    }
+    #advanced-account-profile .account-info-panel { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Advanced account profile styling and live preference indicators -->
+<style id="advanced-account-profile-styles">
+  #advanced-account-profile{width:100%;margin:18px 0 20px;padding:18px;border:1px solid rgba(125,160,205,.2);border-radius:19px;background:linear-gradient(145deg,rgba(20,35,57,.96),rgba(10,19,34,.98));box-shadow:0 16px 36px rgba(2,8,23,.2),inset 0 1px 0 rgba(255,255,255,.035);text-align:left;color:#edf4ff}
+  #advanced-account-profile *{box-sizing:border-box}
+  #advanced-account-profile .account-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+  #advanced-account-profile .account-eyebrow{display:block;color:#73baff;font-size:9px;font-weight:800;letter-spacing:.17em;margin-bottom:6px}
+  #advanced-account-profile h4{margin:0;color:#f7fbff;font-size:17px;font-weight:780;letter-spacing:-.025em}
+  #advanced-account-profile .account-section-heading p{margin:5px 0 0;color:#91a5c0;font-size:11px;line-height:1.5}
+  #advanced-account-profile .account-mark{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;color:#9bd3ff;background:rgba(59,130,246,.13);border:1px solid rgba(96,165,250,.22);font-size:18px}
+  #advanced-account-profile .account-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  #advanced-account-profile .account-metric{position:relative;min-width:0;padding:13px;border:1px solid rgba(148,163,184,.15);border-radius:14px;background:rgba(30,48,73,.52)}
+  #advanced-account-profile .metric-icon{display:grid;place-items:center;width:27px;height:27px;margin-bottom:9px;border-radius:9px;background:rgba(59,130,246,.14);color:#8ccaff;font-size:16px}
+  #advanced-account-profile .metric-label{display:block;color:#9db0c9;font-size:10px;font-weight:650}
+  #advanced-account-profile .account-metric strong{display:block;margin:4px 0;color:#f8fbff;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  #advanced-account-profile .metric-note{display:block;color:#748ba8;font-size:9px;line-height:1.4}
+  #advanced-account-profile .completion-track{height:4px;margin-top:10px;overflow:hidden;border-radius:99px;background:rgba(148,163,184,.17)}
+  #advanced-account-profile .completion-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3b82f6,#67d3c2);transition:width .35s ease}
+  #advanced-account-profile .account-info-panel{padding:13px;border:1px solid rgba(148,163,184,.15);border-radius:14px;background:rgba(8,17,31,.42)}
+  #advanced-account-profile .account-info-title{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:#dbeafe;font-size:11px;font-weight:750}
+  #advanced-account-profile .account-info-title span{color:#7dc2ff}
+  #advanced-account-profile .account-info-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(148,163,184,.11)}
+  #advanced-account-profile .account-info-row:last-child{border-bottom:0;padding-bottom:2px}
+  #advanced-account-profile .account-info-row span{color:#8fa4bf;font-size:10px;line-height:1.45}
+  #advanced-account-profile .account-info-row strong{max-width:58%;color:#e8f1fc;font-size:10px;font-weight:700;text-align:right;overflow-wrap:anywhere;line-height:1.45}
+  #advanced-account-profile .account-footnote{margin:11px 1px 0;color:#7086a2;font-size:9px;line-height:1.5}
+  #toast-notification{position:fixed!important;top:100px;left:50%!important;right:auto!important;transform:translate(-50%,-8px)!important;width:max-content;max-width:calc(100vw - 28px)!important;z-index:2147482500!important;padding:12px 17px!important;border:1px solid rgba(125,211,252,.24)!important;border-radius:13px!important;background:rgba(15,31,52,.97)!important;color:#eaf5ff!important;box-shadow:0 14px 38px rgba(0,0,0,.32)!important;text-align:center!important;opacity:0;pointer-events:none;transition:opacity .24s ease,transform .24s ease!important}
+  #toast-notification.show{opacity:1!important;transform:translate(-50%,0)!important}
+  @media(max-width:380px){#advanced-account-profile{padding:14px}#advanced-account-profile .account-info-row{gap:8px}#advanced-account-profile .account-info-row strong{max-width:56%}}
+  @media(prefers-reduced-motion:reduce){#advanced-account-profile .completion-track span,#toast-notification{transition:none!important}}
+</style>
+<script id="advanced-account-profile-live-data">
+(() => {
+  const init = () => {
+    const root = document.getElementById('advanced-account-profile');
+    if (!root) return;
+    const get = id => document.getElementById(id);
+    const readSettings = () => {
+      try { return JSON.parse(localStorage.getItem('saved_profile_toggles') || '{}'); }
+      catch (_) { return {}; }
+    };
+    const refresh = () => {
+      const settings = readSettings();
+      const fields = ['profileName','profileId','profile-dob','profile-phone','profile-email','profile-country','profile-created'];
+      // Display the requested completed profile status.
+      const percent = 100;
+      if(get('account-completion')) get('account-completion').textContent = percent + '%';
+      if(get('account-completion-bar')) get('account-completion-bar').style.width = percent + '%';
+      const createdText = get('profile-created')?.textContent.trim();
+      const created = createdText ? new Date(createdText) : null;
+      if(created && !Number.isNaN(created.getTime())) {
+        const days = Math.max(0, Math.floor((Date.now() - created.getTime()) / 86400000));
+        const years = Math.floor(days / 365); const months = Math.floor((days % 365) / 30);
+        get('account-age').textContent = years ? `${years}y ${months}m` : `${Math.floor(days/30)} months`;
+      } else get('account-age').textContent = '—';
+      get('advanced-account-id').textContent = get('profileId')?.textContent.trim() || get('profile-bio')?.textContent.trim() || 'Not available';
+      get('advanced-visibility').textContent = 'Visible';
+      get('advanced-badge').textContent = settings.openToWork ? 'Enabled' : 'Not enabled';
+      get('advanced-theme').textContent = settings.darkMode ? 'Dark mode' : 'Light mode';
+      get('advanced-newsletter').textContent = settings.publicVisibility === false ? 'Disabled' : 'Enabled';
+    };
+    refresh();
+    document.querySelectorAll('#super-overlay-container [data-setting]').forEach(el => el.addEventListener('change', refresh));
+    window.addEventListener('storage', refresh);
+    const toast = document.getElementById('toast-notification');
+    const positionToast = () => {
+      if (!toast) return;
+      const header = document.getElementById('web3Header');
+      const bottom = header ? header.getBoundingClientRect().bottom : 88;
+      toast.style.setProperty('top', Math.max(12, bottom + 14) + 'px', 'important');
+    };
+    positionToast();
+    window.addEventListener('scroll', positionToast, {passive:true});
+    window.addEventListener('resize', positionToast, {passive:true});
+    if (toast) new MutationObserver(positionToast).observe(toast, {attributes:true, attributeFilter:['class']});
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
+})();
+</script>
+
+
+<style id="header-profile-photo-style">
+  #header-profile-photo{
+    position:fixed; left:50%; transform:translateX(-50%); top:calc(var(--web3-header-bottom, 76px) + 12px);
+    z-index:1200; width:54px; height:54px; padding:3px; border-radius:50%;
+    background:linear-gradient(135deg,#38bdf8,#6366f1 55%,#a78bfa);
+    box-shadow:0 6px 22px rgba(15,23,42,.28);
+    display:flex; align-items:center; justify-content:center; pointer-events:none;
+  }
+  #header-profile-photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;
+    border:2px solid rgba(255,255,255,.92);background:#0f172a;}
+  @media(max-width:600px){#header-profile-photo{left:50%;transform:translateX(-50%);width:68px;height:68px;top:calc(var(--web3-header-bottom, 64px) + 9px);}}
+</style>
+<script id="header-profile-photo-sync">
+(function(){
+  function syncHeaderProfilePhoto(){
+    var header=document.getElementById('web3Header');
+    var holder=document.getElementById('header-profile-photo');
+    var target=document.getElementById('header-profile-photo-img');
+    var source=document.getElementById('profile-avatar');
+    if(!holder||!target)return;
+    if(source && source.getAttribute('src')) target.src=source.getAttribute('src');
+    try{var saved=localStorage.getItem('saved_profile_picture');if(saved)target.src=saved;}catch(e){}
+    if(header){var rect=header.getBoundingClientRect();var bottom=Math.max(0,rect.bottom);holder.style.setProperty('--unused','0');holder.style.top=(bottom+10)+'px';}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncHeaderProfilePhoto);else syncHeaderProfilePhoto();
+  window.addEventListener('load',syncHeaderProfilePhoto);
+  window.addEventListener('resize',syncHeaderProfilePhoto,{passive:true});
+  window.addEventListener('scroll',syncHeaderProfilePhoto,{passive:true});
+  var tries=0;var timer=setInterval(function(){syncHeaderProfilePhoto();if(++tries>12)clearInterval(timer);},300);
+  var observer=new MutationObserver(syncHeaderProfilePhoto);
+  function observe(){var img=document.getElementById('profile-avatar');if(img)observer.observe(img,{attributes:true,attributeFilter:['src']});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
+  window.addEventListener('storage',syncHeaderProfilePhoto);
+})();
+</script>
+<style id="header-profile-photo-size-upgrade">
+  #header-profile-photo{width:82px;height:82px;padding:4px;}
+  #header-profile-photo img{border-width:3px;}
+  @media(max-width:600px){#header-profile-photo{width:68px;height:68px;left:50%;transform:translateX(-50%);}}
+</style>
+
+
+<style id="profile-preferences-theme-polish">
+  /* A unified, responsive theme for the profile preferences card. */
+  #super-overlay-container {
+    box-sizing: border-box !important;
+    background: rgba(8, 15, 29, .72) !important;
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    align-items: center !important;
+  }
+  #super-overlay-container *,
+  #super-overlay-container *::before,
+  #super-overlay-container *::after { box-sizing: border-box; }
+
+  #super-overlay-container .profile-card {
+    --pc-bg: #ffffff;
+    --pc-panel: #f5f8fd;
+    --pc-panel-strong: #edf3fb;
+    --pc-text: #17243a;
+    --pc-muted: #64748b;
+    --pc-line: #dce5f0;
+    --pc-accent: #2563eb;
+    --pc-accent-soft: #e8f0ff;
+    width: min(900px, calc(100vw - 40px)) !important;
+    max-width: 900px !important;
+    max-height: min(900px, calc(100dvh - 40px)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: clamp(20px, 3vw, 36px) !important;
+    border: 1px solid var(--pc-line) !important;
+    border-radius: 26px !important;
+    background: var(--pc-bg) !important;
+    color: var(--pc-text) !important;
+    text-align: left !important;
+    box-shadow: 0 28px 90px rgba(2, 8, 23, .32), 0 3px 12px rgba(2, 8, 23, .08) !important;
+    scrollbar-width: thin;
+    scrollbar-color: #9aaec8 transparent;
+  }
+  body.dark-mode #super-overlay-container .profile-card {
+    --pc-bg: #101c2e;
+    --pc-panel: #14243a;
+    --pc-panel-strong: #1b304b;
+    --pc-text: #f1f6ff;
+    --pc-muted: #9aacc5;
+    --pc-line: rgba(148, 172, 204, .2);
+    --pc-accent: #75baff;
+    --pc-accent-soft: rgba(59, 130, 246, .15);
+    background: linear-gradient(155deg, #14243a 0%, #0d1728 100%) !important;
+    border-color: rgba(148, 172, 204, .2) !important;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255,255,255,.035) !important;
+  }
+
+  #super-overlay-container .profile-card > #profile-avatar {
+    display: block;
+    width: clamp(86px, 10vw, 112px) !important;
+    height: clamp(86px, 10vw, 112px) !important;
+    margin: 2px auto 14px !important;
+    border: 4px solid var(--pc-accent-soft) !important;
+    box-shadow: 0 0 0 1px var(--pc-line), 0 8px 24px rgba(15, 35, 65, .13);
+  }
+  #super-overlay-container .profile-card > h3 {
+    margin: 0 0 5px !important;
+    color: var(--pc-text) !important;
+    font-size: clamp(20px, 2.4vw, 25px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.035em;
+    text-align: center !important;
+  }
+  #super-overlay-container .profile-card > p {
+    margin: 0 auto 14px !important;
+    color: var(--pc-muted) !important;
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+
+  #super-overlay-container .profile-details-toggle {
+    min-height: 48px;
+    border: 1px solid var(--pc-line) !important;
+    border-radius: 14px !important;
+    background: var(--pc-accent-soft) !important;
+    color: var(--pc-text) !important;
+    box-shadow: none !important;
+  }
+  #super-overlay-container .profile-details-toggle:hover {
+    border-color: var(--pc-accent) !important;
+    filter: none !important;
+    transform: translateY(-1px);
+  }
+  #super-overlay-container .profile-details-toggle-icon,
+  #super-overlay-container .profile-details-chevron { color: var(--pc-accent) !important; }
+
+  #super-overlay-container .profile-details-panel,
+  #advanced-account-profile {
+    border: 1px solid var(--pc-line) !important;
+    border-radius: 18px !important;
+    background: var(--pc-panel) !important;
+    color: var(--pc-text) !important;
+    box-shadow: none !important;
+  }
+  #super-overlay-container .profile-details-heading h4,
+  #advanced-account-profile h4 { color: var(--pc-text) !important; }
+  #super-overlay-container .profile-details-kicker,
+  #advanced-account-profile .account-eyebrow { color: var(--pc-accent) !important; }
+  #super-overlay-container .profile-details-heading-mark,
+  #advanced-account-profile .account-mark,
+  #advanced-account-profile .metric-icon {
+    color: var(--pc-accent) !important;
+    background: var(--pc-accent-soft) !important;
+    border: 1px solid var(--pc-line);
+  }
+  #super-overlay-container .profile-detail-row { border-color: var(--pc-line) !important; }
+  #super-overlay-container .profile-detail-row span,
+  #super-overlay-container .profile-details-note { color: var(--pc-muted) !important; }
+  #super-overlay-container .profile-detail-row strong { color: var(--pc-text) !important; }
+
+  #advanced-account-profile { padding: clamp(14px, 2vw, 20px) !important; }
+  #advanced-account-profile .account-section-heading p,
+  #advanced-account-profile .metric-label,
+  #advanced-account-profile .account-info-row span { color: var(--pc-muted) !important; }
+  #advanced-account-profile .account-metric,
+  #advanced-account-profile .account-info-panel {
+    border: 1px solid var(--pc-line) !important;
+    background: var(--pc-panel-strong) !important;
+  }
+  #advanced-account-profile .account-metric strong,
+  #advanced-account-profile .account-info-row strong,
+  #advanced-account-profile .account-info-title { color: var(--pc-text) !important; }
+  #advanced-account-profile .account-info-row { border-color: var(--pc-line) !important; }
+  #advanced-account-profile .metric-note,
+  #advanced-account-profile .account-footnote { color: var(--pc-muted) !important; }
+
+  #super-overlay-container .settings-panel {
+    max-width: none !important;
+    margin-top: 16px;
+    padding: 4px 16px;
+    border: 1px solid var(--pc-line);
+    border-radius: 17px;
+    background: var(--pc-panel);
+  }
+  #super-overlay-container .setting-item {
+    min-width: 0;
+    gap: 14px !important;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid var(--pc-line);
+  }
+  #super-overlay-container .setting-item:last-child { border-bottom: 0; }
+  #super-overlay-container .setting-label,
+  #super-overlay-container .setting-item > span:first-child {
+    color: var(--pc-text) !important;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  #super-overlay-container .profile-card button,
+  #super-overlay-container .profile-card input,
+  #super-overlay-container .profile-card select { font-family: inherit; }
+  #super-overlay-container .profile-card button:focus-visible,
+  #super-overlay-container .profile-card input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--pc-accent) 45%, transparent);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 681px) {
+    #super-overlay-container .profile-card { display: block; }
+    #super-overlay-container .profile-card #advanced-account-profile { margin-top: 18px; }
+  }
+  @media (max-width: 680px) {
+    #super-overlay-container {
+      padding: 10px !important;
+      align-items: flex-start !important;
+    }
+    #super-overlay-container .profile-card {
+      width: min(100%, 560px) !important;
+      max-height: calc(100dvh - 20px) !important;
+      margin: auto !important;
+      padding: 18px 14px !important;
+      border-radius: 20px !important;
+    }
+    #advanced-account-profile .account-metrics { gap: 8px !important; }
+    #advanced-account-profile .account-metric { padding: 11px !important; }
+    #super-overlay-container .profile-details-panel { padding: 13px !important; }
+  }
+  @media (max-width: 360px) {
+    #super-overlay-container .profile-detail-row { gap: 7px !important; }
+    #super-overlay-container .profile-detail-row span,
+    #super-overlay-container .profile-detail-row strong { font-size: 11px !important; }
+    #advanced-account-profile .account-metric strong { font-size: 18px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #super-overlay-container .profile-card *,
+    #super-overlay-container .profile-card *::before,
+    #super-overlay-container .profile-card *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<style id="cardro-home-blue-wallpaper-only">
+html {
+    min-height: 100%;
+    background: #061329 !important;
+}
+body {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: relative;
+    isolation: isolate;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-color: #061329;
+    background-image:
+        radial-gradient(rgba(91, 165, 255, .14) 1px, transparent 1px),
+        radial-gradient(ellipse at 14% 18%, rgba(38, 112, 238, .34), transparent 34%),
+        radial-gradient(ellipse at 84% 78%, rgba(0, 190, 255, .22), transparent 32%),
+        radial-gradient(ellipse at 52% 48%, rgba(35, 75, 160, .18), transparent 48%),
+        conic-gradient(from 215deg at 78% 20%, transparent 0deg, rgba(57, 139, 255, .10) 42deg, transparent 105deg, rgba(0, 194, 255, .08) 170deg, transparent 230deg),
+        repeating-linear-gradient(135deg, rgba(126, 190, 255, .035) 0 1px, transparent 1px 54px),
+        repeating-linear-gradient(45deg, rgba(80, 153, 255, .025) 0 1px, transparent 1px 82px),
+        linear-gradient(145deg, #030a19 0%, #081b3a 48%, #061329 100%);
+    background-size: 30px 30px, cover, cover, cover, cover, cover, cover, cover;
+}
+</style>
+
+<style id="messenger-input-corner-artifact-fix">
+  /* Remove the browser's native textarea resize grip, which can appear as a
+     stray/broken dot at the lower corner of the messenger message field. */
+  #form-card #direct-message-form textarea#message,
+  #form-card #direct-message-form textarea#message:focus,
+  #form-card #direct-message-form textarea#message:active {
+    resize: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+    outline: none !important;
+  }
+  #form-card #direct-message-form textarea#message::-webkit-resizer {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+  #form-card #direct-message-form textarea#message::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+</style>
