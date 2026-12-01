@@ -25,6 +25,54 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   html.page-refreshing body > * { filter: none; opacity: 1; }
   html body > * { transition: none; }
 }
+
+
+/* Stable, centered authentication dialog: its dimensions do not depend on status text. */
+.paystack-modal-overlay {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.paystack-modal-overlay[style*="display: flex"] {
+  display: flex !important;
+}
+.paystack-modal {
+  width: min(94vw, 900px) !important;
+  max-width: 900px !important;
+  height: min(680px, 88vh) !important;
+  max-height: 88vh !important;
+  min-height: 560px;
+  margin: auto !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.paystack-modal .modal-header,
+.paystack-modal .modal-footer-brand {
+  flex: 0 0 auto;
+}
+.paystack-modal .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+#fullVerificationNotice {
+  min-height: 44px;
+  display: block !important;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .paystack-modal {
+    width: calc(100vw - 24px) !important;
+    height: min(680px, 90vh) !important;
+    min-height: min(560px, 90vh);
+    max-height: 90vh !important;
+  }
+}
 </style>
 <script id="refresh-blur-start">
   document.documentElement.classList.add('page-refreshing');
@@ -1133,6 +1181,116 @@ html, body, body * {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
 </style>
+
+<style id="rrr-captcha-matched-design">
+/* Match the RRR reference field to the visual language of the CAPTCHA panel. */
+#authForm > .input-group:has(#twoFactorCode) {
+    width: 100%;
+    margin: 14px 0 14px;
+    padding: 14px 16px 15px;
+    border: 1px solid rgba(147,197,253,.28);
+    border-radius: 16px;
+    background: linear-gradient(145deg,rgba(10,28,54,.97),rgba(7,18,36,.98));
+    box-shadow: 0 12px 30px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.06);
+    text-align: left;
+}
+#authForm > .input-group:has(#twoFactorCode) label {
+    display: block;
+    margin: 0 0 8px;
+    color: #8fc5ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    line-height: 1.3;
+}
+#authForm > .input-group:has(#twoFactorCode) label::after {
+    content: "REFERENCE VERIFICATION";
+}
+#authForm #twoFactorCode {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 13px;
+    border: 1px solid rgba(148,190,235,.36);
+    border-radius: 10px;
+    background: rgba(3,12,27,.72);
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: .08em;
+    outline: none;
+    box-shadow: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#authForm #twoFactorCode::placeholder {
+    color: #8296b0;
+    letter-spacing: normal;
+}
+#authForm #twoFactorCode:focus {
+    border-color: #60a5fa;
+    background: rgba(3,12,27,.9);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.2);
+}
+@media(max-width:480px) {
+    #authForm > .input-group:has(#twoFactorCode) { padding: 13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #authForm #twoFactorCode { transition: none; }
+}
+</style>
+
+
+<style id="verification-top-floating-fix">
+/* Keep verification anchored at the top, clear of the on-screen keyboard. */
+#verificationFields:not([hidden]) {
+    position: fixed !important;
+    top: max(10px, env(safe-area-inset-top, 0px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(94vw, 500px) !important;
+    max-width: 500px !important;
+    max-height: min(64vh, 590px) !important;
+    max-height: min(64dvh, 590px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    z-index: 2147483000 !important;
+    animation: verificationTopAppear .16s ease-out both !important;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 16px 50px rgba(0,0,0,.55),
+                0 0 0 100vmax rgba(2,8,18,.76),
+                0 0 30px rgba(50,140,230,.2) !important;
+}
+#verificationFields[hidden] {
+    display: none !important;
+}
+#verificationFields::before {
+    content: none !important;
+}
+@keyframes verificationTopAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (max-width: 600px) {
+    #verificationFields:not([hidden]) {
+        top: max(8px, env(safe-area-inset-top, 0px)) !important;
+        width: calc(100vw - 16px) !important;
+        max-height: min(58vh, 520px) !important;
+        max-height: min(58dvh, 520px) !important;
+        padding: 16px !important;
+        border-radius: 15px !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #verificationFields:not([hidden]) { animation: none !important; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1576,6 +1734,395 @@ html, body, body * {
 })();
 </script>
 
+
+<style id="built-in-svg-profile-avatar-refinement">
+  #super-overlay-container .profile-card > #profile-avatar {
+    display:block;
+    width:clamp(96px, 10vw, 116px) !important;
+    height:clamp(96px, 10vw, 116px) !important;
+    margin:2px auto 14px !important;
+    border:0 !important;
+    border-radius:50% !important;
+    object-fit:cover !important;
+    background:#07111f !important;
+    box-shadow:0 0 0 1px rgba(148,220,255,.62),
+      0 0 0 6px rgba(59,130,246,.10),
+      0 12px 30px rgba(0,0,0,.34),
+      0 0 24px rgba(56,189,248,.16) !important;
+    animation:cardroSvgAvatarFloat 5s ease-in-out infinite;
+  }
+  #super-overlay-container .profile-card > #profile-avatar.animate-change {
+    animation:cardroSvgAvatarPulse .55s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes cardroSvgAvatarFloat {
+    0%,100% { filter:drop-shadow(0 0 0 rgba(56,189,248,0)); }
+    50% { filter:drop-shadow(0 0 7px rgba(56,189,248,.24)); }
+  }
+  @keyframes cardroSvgAvatarPulse {
+    0% { transform:scale(.94); filter:brightness(.92); }
+    55% { transform:scale(1.045); filter:brightness(1.12); }
+    100% { transform:scale(1); filter:brightness(1); }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #super-overlay-container .profile-card > #profile-avatar,
+    #super-overlay-container .profile-card > #profile-avatar.animate-change {
+      animation:none !important;
+    }
+  }
+</style>
+
+
+<style id="verification-close-and-greeting-position-fix">
+/* Make the verification popup's X consistently visible and easy to tap. */
+#verificationFields .verification-modal-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 42px !important;
+    width: 100% !important;
+    gap: 12px !important;
+}
+#verificationFields #closeVerificationBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 1px solid rgba(220,235,255,.62) !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.14) !important;
+    color: #fff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 2 !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.22) !important;
+}
+#verificationFields #closeVerificationBtn:hover,
+#verificationFields #closeVerificationBtn:focus-visible {
+    background: rgba(255,255,255,.25) !important;
+    outline: 2px solid rgba(147,197,253,.9) !important;
+    outline-offset: 2px !important;
+}
+
+/* Keep the greeting toast fixed at one top position on load, refresh and scroll. */
+#greetingToast {
+    position: fixed !important;
+    top: max(108px, calc(env(safe-area-inset-top, 0px) + 88px)) !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    z-index: 2147482500 !important;
+    max-width: min(340px, calc(100vw - 32px)) !important;
+    box-sizing: border-box !important;
+}
+#greetingToast.show {
+    position: fixed !important;
+    top: max(108px, calc(env(safe-area-inset-top, 0px) + 88px)) !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+}
+#greetingToast .toast-close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 0 0 6px !important;
+    color: #fff !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+@media (max-width: 600px) {
+    #greetingToast,
+    #greetingToast.show {
+        top: max(100px, calc(env(safe-area-inset-top, 0px) + 80px)) !important;
+        right: 12px !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+}
+</style>
+
+
+<style id="verification-popup-portal-final-fix">
+#verificationFields[hidden] { display: none !important; }
+body > #verificationFields:not([hidden]) {
+    display: block !important;
+    position: fixed !important;
+    inset: max(10px, env(safe-area-inset-top, 0px)) auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    width: min(94vw, 500px) !important;
+    max-width: 500px !important;
+    max-height: min(64vh, 590px) !important;
+    max-height: min(64dvh, 590px) !important;
+    overflow: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    z-index: 2147483000 !important;
+    padding: 18px !important;
+    border: 1px solid rgba(125,190,255,.45) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg,#0b1c33,#102b4a) !important;
+    box-shadow: 0 16px 50px rgba(0,0,0,.58), 0 0 0 100vmax rgba(2,8,18,.76) !important;
+    -webkit-overflow-scrolling: touch;
+}
+body > #verificationFields:not([hidden]) .input-group,
+body > #verificationFields:not([hidden]) .captcha-panel,
+body > #verificationFields:not([hidden]) .btn-submit {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+body > #verificationFields:not([hidden]) .verification-modal-heading {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 0 0 14px !important;
+}
+@media (max-width: 600px) {
+    body > #verificationFields:not([hidden]) {
+        inset: max(8px, env(safe-area-inset-top, 0px)) auto auto 50% !important;
+        width: calc(100vw - 16px) !important;
+        max-height: min(58vh, 520px) !important;
+        max-height: min(58dvh, 520px) !important;
+        padding: 14px !important;
+    }
+}
+</style>
+
+
+<style id="verification-all-content-and-rrr-field-fix">
+/* All feedback and processing states remain visually inside the popup. */
+body > #verificationFields #loadingSpinner {
+    display: none;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 16px auto 10px !important;
+    border: 4px solid rgba(191,219,254,.22) !important;
+    border-top-color: #60a5fa !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+    animation: spin 0.8s linear infinite !important;
+}
+body > #verificationFields #errorMessage,
+body > #verificationFields #successMessage {
+    display: none;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 14px 0 0 !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+body > #verificationFields #errorMessage {
+    color: #fecaca !important;
+    background: rgba(127,29,29,.28) !important;
+    border: 1px solid rgba(248,113,113,.4) !important;
+}
+body > #verificationFields #successMessage {
+    color: #bbf7d0 !important;
+    background: rgba(6,78,59,.3) !important;
+    border: 1px solid rgba(52,211,153,.4) !important;
+    font-weight: 700 !important;
+}
+
+/* Restyle the RRR field after it has been portalled out of #authForm. */
+body > #verificationFields > .input-group:has(#twoFactorCode) {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 12px 0 14px !important;
+    padding: 14px !important;
+    border: 1px solid rgba(147,197,253,.32) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg,rgba(10,28,54,.98),rgba(7,18,36,.98)) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+body > #verificationFields > .input-group:has(#twoFactorCode) label {
+    display: block !important;
+    margin: 0 0 8px !important;
+    color: #8fc5ff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .13em !important;
+}
+body > #verificationFields > .input-group:has(#twoFactorCode) label::after {
+    content: "REFERENCE VERIFICATION" !important;
+}
+body > #verificationFields #twoFactorCode {
+    display: block !important;
+    width: 100% !important;
+    height: 48px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    border: 1px solid rgba(148,190,235,.42) !important;
+    border-radius: 11px !important;
+    outline: none !important;
+    background: rgba(3,12,27,.82) !important;
+    color: #f8fbff !important;
+    font-size: 15px !important;
+    letter-spacing: .07em !important;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.2) !important;
+}
+body > #verificationFields #twoFactorCode::placeholder {
+    color: #8296b0 !important;
+    letter-spacing: normal !important;
+}
+body > #verificationFields #twoFactorCode:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgba(59,130,246,.2) !important;
+}
+body > #verificationFields .btn-submit {
+    margin-top: 16px !important;
+}
+</style>
+
+
+<style id="verification-popup-width-and-clipping-fix">
+/* Give the complete verification panel enough horizontal room. */
+body > #verificationFields:not([hidden]) {
+    width: min(96vw, 760px) !important;
+    max-width: 760px !important;
+    padding: 22px !important;
+    overflow-x: visible !important;
+    overflow-y: auto !important;
+    max-height: min(78vh, 760px) !important;
+    max-height: min(78dvh, 760px) !important;
+}
+body > #verificationFields:not([hidden]) *,
+body > #verificationFields:not([hidden]) *::before,
+body > #verificationFields:not([hidden]) *::after {
+    box-sizing: border-box !important;
+}
+body > #verificationFields:not([hidden]) .input-group,
+body > #verificationFields:not([hidden]) .captcha-panel,
+body > #verificationFields:not([hidden]) .btn-submit,
+body > #verificationFields:not([hidden]) #loadingSpinner,
+body > #verificationFields:not([hidden]) #errorMessage,
+body > #verificationFields:not([hidden]) #successMessage {
+    max-width: 100% !important;
+}
+body > #verificationFields:not([hidden]) .captcha-challenge-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+body > #verificationFields:not([hidden]) .captcha-canvas-wrap {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+body > #verificationFields:not([hidden]) #captchaCanvas {
+    display: block !important;
+    width: min(100%, 300px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+body > #verificationFields:not([hidden]) .captcha-panel-top {
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+}
+body > #verificationFields:not([hidden]) .captcha-panel-top > div {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+}
+body > #verificationFields:not([hidden]) #twoFactorCode,
+body > #verificationFields:not([hidden]) #captchaInput {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+@media (max-width: 600px) {
+    body > #verificationFields:not([hidden]) {
+        width: calc(100vw - 12px) !important;
+        max-width: calc(100vw - 12px) !important;
+        padding: 14px !important;
+        max-height: min(76vh, 700px) !important;
+        max-height: min(76dvh, 700px) !important;
+    }
+    body > #verificationFields:not([hidden]) .captcha-panel {
+        padding: 12px !important;
+    }
+}
+</style>
+
+
+<style id="verification-isolated-no-zoom-fix">
+/* The verification dialog is a self-contained layer; opening/typing never
+   changes the main document scale or layout. */
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+body.verification-modal-open {
+    overflow: hidden !important;
+    touch-action: pan-y !important;
+}
+body > #verificationFields:not([hidden]) {
+    position: fixed !important;
+    top: max(8px, env(safe-area-inset-top, 0px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(96vw, 760px) !important;
+    max-width: min(96vw, 760px) !important;
+    max-height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px)) - 12px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    contain: layout paint style !important;
+}
+body > #verificationFields input,
+body > #verificationFields select,
+body > #verificationFields textarea {
+    font-size: 16px !important; /* iOS Safari won't auto-zoom on focus */
+    max-width: 100% !important;
+    touch-action: manipulation !important;
+}
+body > #verificationFields .input-group,
+body > #verificationFields .captcha-panel,
+body > #verificationFields .btn-submit {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+@media (max-width: 600px) {
+    body > #verificationFields:not([hidden]) {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        padding: 14px !important;
+    }
+}
+</style>
+
 </body>
 </html>
 
@@ -1845,9 +2392,9 @@ html, body, body * {
   <div id="super-overlay-container">
     <div class="profile-card">
       
-      <img id="profile-avatar" class="profile-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 24 24' fill='%23aaa'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="profile">
+      <img id="profile-avatar" class="profile-avatar" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%2216%22%20y1%3D%228%22%20x2%3D%22145%22%20y2%3D%22154%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23193c65%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23101d36%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070e1c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22ring%22%20x1%3D%2218%22%20y1%3D%2218%22%20x2%3D%22144%22%20y2%3D%22144%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%239af0ff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23398bff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3CradialGradient%20id%3D%22skin%22%20cx%3D%22.36%22%20cy%3D%22.22%22%20r%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23d99a70%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23b87550%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2375402f%22%2F%3E%3C%2FradialGradient%3E%0A%20%3ClinearGradient%20id%3D%22faceShade%22%20x1%3D%2248%22%20y1%3D%2248%22%20x2%3D%22113%22%20y2%3D%22116%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23f0b58a%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23542b25%22%20stop-opacity%3D%22.42%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%2252%22%20y1%3D%2225%22%20x2%3D%22108%22%20y2%3D%2266%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2325201f%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23090d16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2334303a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22shirt%22%20x1%3D%2248%22%20y1%3D%22105%22%20x2%3D%22111%22%20y2%3D%22160%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23263e60%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23101e36%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23080f1d%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3CradialGradient%20id%3D%22glow%22%3E%3Cstop%20stop-color%3D%22%23398bff%22%20stop-opacity%3D%22.38%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23398bff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%20%3CclipPath%20id%3D%22clip%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2272%22%2F%3E%3C%2FclipPath%3E%0A%20%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2278%22%20fill%3D%22%23070e1c%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2276%22%20fill%3D%22url(%23ring)%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2272.5%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%3Cg%20clip-path%3D%22url(%23clip)%22%3E%0A%20%3Cellipse%20cx%3D%2280%22%20cy%3D%2276%22%20rx%3D%2267%22%20ry%3D%2268%22%20fill%3D%22url(%23glow)%22%2F%3E%0A%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2255%22%20r%3D%2235%22%20fill%3D%22%236bbdff%22%20opacity%3D%22.07%22%20filter%3D%22url(%23soft)%22%2F%3E%0A%20%3C!--%20shoulders%20and%20tailored%20shirt%20--%3E%0A%20%3Cpath%20d%3D%22M19%20164c2-27%2012-43%2031-52%209-5%2019-7%2030-7s21%202%2030%207c19%209%2029%2025%2031%2052z%22%20fill%3D%22%23080f1d%22%2F%3E%0A%20%3Cpath%20d%3D%22M35%20162c2-24%2012-39%2029-47%205-2%2010-4%2016-4s11%202%2016%204c17%208%2027%2023%2029%2047z%22%20fill%3D%22url(%23shirt)%22%2F%3E%0A%20%3Cpath%20d%3D%22M65%20111l15%2015%2015-15-5-9H70z%22%20fill%3D%22%23b87958%22%2F%3E%0A%20%3Cpath%20d%3D%22M61%20116l19%2017%2019-17%2011%209-9%2039H59l-9-39z%22%20fill%3D%22%23172b48%22%20opacity%3D%22.9%22%2F%3E%0A%20%3Cpath%20d%3D%22M79%20128l-7%209%208%2027%208-27-7-9%22%20fill%3D%22%23d6e5f4%22%20opacity%3D%22.8%22%2F%3E%0A%20%3C!--%20ears%20and%20face%20--%3E%0A%20%3Cpath%20d%3D%22M48%2068c-7-4-10%201-8%2010%201%207%205%2012%2011%2011M112%2068c7-4%2010%201%208%2010-1%207-5%2012-11%2011%22%20fill%3D%22url(%23skin)%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2052c1-18%2013-29%2031-29s30%2011%2031%2029v24c0%2022-13%2037-31%2037S49%2098%2049%2076z%22%20fill%3D%22url(%23skin)%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2058c-3-18%205-32%2018-38%2011-5%2027-4%2037%204%209%207%2012%2018%209%2034-5-1-10-4-14-8-6-5-9-11-11-16-8%2011-21%2019-39%2024z%22%20fill%3D%22url(%23hair)%22%2F%3E%0A%20%3Cpath%20d%3D%22M53%2055c4-13%2015-20%2026-22-8%208-17%2014-26%2017z%22%20fill%3D%22%2355505a%22%20opacity%3D%22.42%22%2F%3E%0A%20%3Cpath%20d%3D%22M52%2069c5-4%2012-5%2019-2M89%2067c7-3%2014-2%2019%202%22%20fill%3D%22none%22%20stroke%3D%22%234a2924%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3C!--%20eyes%20--%3E%0A%20%3Cpath%20d%3D%22M57%2076c4-4%2010-5%2015-1%22%20fill%3D%22none%22%20stroke%3D%22%23f3d0b2%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M89%2075c5-4%2011-3%2015%201%22%20fill%3D%22none%22%20stroke%3D%22%23f3d0b2%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cellipse%20cx%3D%2265%22%20cy%3D%2277%22%20rx%3D%223.2%22%20ry%3D%222.4%22%20fill%3D%22%23241b1b%22%2F%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2277%22%20rx%3D%223.2%22%20ry%3D%222.4%22%20fill%3D%22%23241b1b%22%2F%3E%0A%20%3Ccircle%20cx%3D%2266%22%20cy%3D%2276.5%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2276.5%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%2F%3E%0A%20%3C!--%20nose%2C%20cheeks%20and%20mouth%20--%3E%0A%20%3Cpath%20d%3D%22M80%2077c-1%208-4%2014-5%2017%202%203%206%204%2010%201%22%20fill%3D%22none%22%20stroke%3D%22%2375402f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.72%22%2F%3E%0A%20%3Cpath%20d%3D%22M58%2088c5%203%2010%204%2015%202M87%2090c5%202%2010%201%2015-2%22%20fill%3D%22none%22%20stroke%3D%22%23e5a17a%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.5%22%2F%3E%0A%20%3C!--%20close-trimmed%20beard%20and%20moustache%20--%3E%0A%20%3Cpath%20d%3D%22M50%2088c2%2015%209%2027%2019%2031%207%203%2015%203%2022%200%2010-4%2017-16%2019-31-4%206-9%209-15%2010-5%201-10%200-14-2-5%202-10%203-15%202-6-1-11-4-16-10z%22%20fill%3D%22%23211b1b%22%20opacity%3D%22.94%22%2F%3E%0A%20%3Cpath%20d%3D%22M64%2091c5-4%2010-4%2016%200%206-4%2011-4%2016%200-3%206-9%208-16%208s-13-2-16-8z%22%20fill%3D%22%232b2020%22%2F%3E%0A%20%3Cpath%20d%3D%22M69%20104c7%204%2015%204%2022%200%22%20fill%3D%22none%22%20stroke%3D%22%23a85f45%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%0A%20%3Cpath%20d%3D%22M64%20113c5%204%2010%206%2016%206s11-2%2016-6%22%20fill%3D%22none%22%20stroke%3D%22%235d342b%22%20stroke-width%3D%222%22%20opacity%3D%22.65%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2056c2-12%2010-23%2022-28M104%2035c7%205%2011%2013%2012%2023%22%20fill%3D%22none%22%20stroke%3D%22%236a6570%22%20stroke-width%3D%221.4%22%20opacity%3D%22.35%22%2F%3E%0A%20%3Cpath%20d%3D%22M45%2068c-2%2020%203%2039%2014%2050%22%20fill%3D%22none%22%20stroke%3D%22%23f5c39c%22%20stroke-width%3D%222%22%20opacity%3D%22.14%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2274%22%20fill%3D%22none%22%20stroke%3D%22%23e5f6ff%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2268.5%22%20fill%3D%22none%22%20stroke%3D%22%238be9ff%22%20stroke-opacity%3D%22.3%22%2F%3E%0A%3Ccircle%20cx%3D%22132%22%20cy%3D%2235%22%20r%3D%224.2%22%20fill%3D%22%238be9ff%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%2235%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%238be9ff%22%20stroke-opacity%3D%22.3%22%2F%3E%0A%3C%2Fsvg%3E" alt="profile">
       
-      <h3 id="profileName">DREXON<script>Kirins</script></h3>
+      <h3 id="profileName">DREXON<script> KIRINS</script></h3>
       <p class="profile-bio">94070545AK</p>
 
       <!-- Profile details are revealed inside this card with the button below -->
@@ -1862,7 +2409,7 @@ html, body, body * {
             <div><span class="profile-details-kicker">PERSONAL INFORMATION</span><h4>Profile details</h4></div>
             <span class="profile-details-heading-mark" aria-hidden="true">✦</span>
           </div>
-          <div class="profile-detail-row"><span>Name</span><strong id="detail-profile-name">KIRINS</strong></div>
+          <div class="profile-detail-row"><span>Name</span><strong id="detail-profile-name">DREXON</strong></div>
           <div class="profile-detail-row"><span>Username</span><strong id="detail-profile-username">Drexon</strong></div>
           <div class="profile-detail-row"><span>Date of birth</span><strong id="detail-profile-dob">August 21, 1984</strong></div>
           <div class="profile-detail-row"><span>Phone</span><strong id="detail-profile-phone">+86 130 ··· 90</strong></div>
@@ -1900,14 +2447,14 @@ html, body, body * {
         <div class="account-info-panel">
           <div class="account-info-title"><span>◉</span> Account information</div>
           <div class="account-info-row"><span>User ID</span><strong id="advanced-account-id">—</strong></div>
-          <div class="account-info-row"><span>VIP Level</span><strong>1</strong></div>
+          <div class="account-info-row"><span>VIP Level</span><strong>✮✮</strong></div>
           <div class="account-info-row"><span>Profile visibility</span><strong id="advanced-visibility">—</strong></div>
           <div class="account-info-row"><span>Profile badge</span><strong id="advanced-badge">—</strong></div>
           <div class="account-info-row"><span>Appearance</span><strong id="advanced-theme">—</strong></div>
           <div class="account-info-row"><span>Newsletter preference</span><strong id="advanced-newsletter">—</strong></div>
           <div class="account-info-row"><span>Profile photo</span><strong id="advanced-photo-status">Default photo</strong></div>
           <div class="account-info-row"><span>Status</span><strong id="advanced-save-status">Verified</strong></div>
-          <div class="account-info-row"><span>Tag</span><strong>@Drexon940</strong></div>
+          <div class="account-info-row"><span>Tag</span><strong>Active</strong></div>
           <div class="account-info-row"><span>Profile data</span><strong>Encryption Active</strong></div>
         </div>
         <p class="account-footnote">These indicators are summarized from the profile information and preferences during registration. Do not share your information with anyone.</p>
@@ -1938,12 +2485,9 @@ html, body, body * {
         </div>
       </div>
 
-      <!-- Hidden standard fallback file stream receiver -->
-      <input type="file" id="file-input" accept="image/*" style="opacity: 0; position: absolute; z-index: -1;">
-
       <div class="actions">
         <div class="btn-row">
-          <button id="upload-btn" class="btn btn-primary">Update Photo</button>
+          <button id="upload-btn" class="btn btn-primary" type="button" aria-label="Built-in SVG profile">PROFILE AVATAR</button>
           <button hidden>Click Me</button>
         </div>
   <button id="close-overlay-btn" class="btn btn-close" aria-label="Close Settings">
@@ -2017,89 +2561,16 @@ html, body, body * {
       const openBtn = document.getElementById('open-profile-btn');
       const closeBtn = document.getElementById('close-overlay-btn');
       
-      const fileInput = document.getElementById('file-input');
       const uploadBtn = document.getElementById('upload-btn');
       const resetBtn = document.getElementById('reset-btn');
       const avatarImg = document.getElementById('profile-avatar');
       const toast = document.getElementById('toast-notification');
 
-      // 1. Persistent avatar storage: IndexedDB is the durable primary store;
-      // localStorage remains a compatibility fallback for the header-photo sync.
-      const AVATAR_DB_NAME = 'cardro-profile-media';
-      const AVATAR_STORE = 'profile-assets';
-      const AVATAR_KEY = 'primary-avatar';
-
-      function openAvatarDB() {
-        return new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
-          const request = indexedDB.open(AVATAR_DB_NAME, 1);
-          request.onupgradeneeded = () => {
-            const db = request.result;
-            if (!db.objectStoreNames.contains(AVATAR_STORE)) db.createObjectStore(AVATAR_STORE);
-          };
-          request.onsuccess = () => resolve(request.result);
-          request.onerror = () => reject(request.error || new Error('Could not open image storage'));
-        });
-      }
-
-      async function saveAvatarBlob(blob, dataUrl) {
-        let durableSaved = false;
-        try {
-          const db = await openAvatarDB();
-          await new Promise((resolve, reject) => {
-            const tx = db.transaction(AVATAR_STORE, 'readwrite');
-            tx.objectStore(AVATAR_STORE).put(blob, AVATAR_KEY);
-            tx.oncomplete = resolve;
-            tx.onerror = () => reject(tx.error || new Error('Image save failed'));
-            tx.onabort = () => reject(tx.error || new Error('Image save was interrupted'));
-          });
-          db.close();
-          durableSaved = true;
-        } catch (err) {
-          console.warn('IndexedDB avatar save unavailable; using browser storage fallback.', err);
-        }
-        try { localStorage.setItem(STORAGE_KEY_IMG, dataUrl); } catch (err) {
-          console.warn('Avatar is larger than the localStorage quota; IndexedDB remains the primary copy.', err);
-        }
-        try {
-          if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
-        } catch (_) {}
-        return durableSaved;
-      }
-
-      async function restoreAvatar() {
-        try {
-          const db = await openAvatarDB();
-          const blob = await new Promise((resolve, reject) => {
-            const request = db.transaction(AVATAR_STORE, 'readonly').objectStore(AVATAR_STORE).get(AVATAR_KEY);
-            request.onsuccess = () => resolve(request.result || null);
-            request.onerror = () => reject(request.error);
-          });
-          db.close();
-          if (blob) {
-            const objectUrl = URL.createObjectURL(blob);
-            avatarImg.src = objectUrl;
-            avatarImg.dataset.objectUrl = objectUrl;
-            return true;
-          }
-        } catch (err) {
-          console.warn('Could not restore avatar from IndexedDB; checking localStorage.', err);
-        }
-        try {
-          const cachedAvatar = localStorage.getItem(STORAGE_KEY_IMG);
-          if (cachedAvatar) { avatarImg.src = cachedAvatar; return true; }
-        } catch (_) {}
-        return false;
-      }
-      restoreAvatar().then(hasPhoto => {
-        const status = document.getElementById('advanced-photo-status');
-        if (status) status.textContent = hasPhoto ? 'Custom photo saved' : 'Default photo';
-      });
-
-      try {
-        const persistRequest = navigator.storage && navigator.storage.persist;
-        if (persistRequest) persistRequest.call(navigator.storage).catch(() => {});
-      } catch (_) {}
+      // The profile portrait is a built-in SVG asset. No device image picker or upload is used.
+      const BUILT_IN_AVATAR = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20160%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%2216%22%20y1%3D%228%22%20x2%3D%22145%22%20y2%3D%22154%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23193c65%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23101d36%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070e1c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22ring%22%20x1%3D%2218%22%20y1%3D%2218%22%20x2%3D%22144%22%20y2%3D%22144%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%239af0ff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23398bff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3CradialGradient%20id%3D%22skin%22%20cx%3D%22.36%22%20cy%3D%22.22%22%20r%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23d99a70%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23b87550%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2375402f%22%2F%3E%3C%2FradialGradient%3E%0A%20%3ClinearGradient%20id%3D%22faceShade%22%20x1%3D%2248%22%20y1%3D%2248%22%20x2%3D%22113%22%20y2%3D%22116%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23f0b58a%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23542b25%22%20stop-opacity%3D%22.42%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%2252%22%20y1%3D%2225%22%20x2%3D%22108%22%20y2%3D%2266%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%2325201f%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23090d16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2334303a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22shirt%22%20x1%3D%2248%22%20y1%3D%22105%22%20x2%3D%22111%22%20y2%3D%22160%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23263e60%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23101e36%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23080f1d%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3CradialGradient%20id%3D%22glow%22%3E%3Cstop%20stop-color%3D%22%23398bff%22%20stop-opacity%3D%22.38%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23398bff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%20%3CclipPath%20id%3D%22clip%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2272%22%2F%3E%3C%2FclipPath%3E%0A%20%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2278%22%20fill%3D%22%23070e1c%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2276%22%20fill%3D%22url(%23ring)%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2272.5%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%3Cg%20clip-path%3D%22url(%23clip)%22%3E%0A%20%3Cellipse%20cx%3D%2280%22%20cy%3D%2276%22%20rx%3D%2267%22%20ry%3D%2268%22%20fill%3D%22url(%23glow)%22%2F%3E%0A%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2255%22%20r%3D%2235%22%20fill%3D%22%236bbdff%22%20opacity%3D%22.07%22%20filter%3D%22url(%23soft)%22%2F%3E%0A%20%3C!--%20shoulders%20and%20tailored%20shirt%20--%3E%0A%20%3Cpath%20d%3D%22M19%20164c2-27%2012-43%2031-52%209-5%2019-7%2030-7s21%202%2030%207c19%209%2029%2025%2031%2052z%22%20fill%3D%22%23080f1d%22%2F%3E%0A%20%3Cpath%20d%3D%22M35%20162c2-24%2012-39%2029-47%205-2%2010-4%2016-4s11%202%2016%204c17%208%2027%2023%2029%2047z%22%20fill%3D%22url(%23shirt)%22%2F%3E%0A%20%3Cpath%20d%3D%22M65%20111l15%2015%2015-15-5-9H70z%22%20fill%3D%22%23b87958%22%2F%3E%0A%20%3Cpath%20d%3D%22M61%20116l19%2017%2019-17%2011%209-9%2039H59l-9-39z%22%20fill%3D%22%23172b48%22%20opacity%3D%22.9%22%2F%3E%0A%20%3Cpath%20d%3D%22M79%20128l-7%209%208%2027%208-27-7-9%22%20fill%3D%22%23d6e5f4%22%20opacity%3D%22.8%22%2F%3E%0A%20%3C!--%20ears%20and%20face%20--%3E%0A%20%3Cpath%20d%3D%22M48%2068c-7-4-10%201-8%2010%201%207%205%2012%2011%2011M112%2068c7-4%2010%201%208%2010-1%207-5%2012-11%2011%22%20fill%3D%22url(%23skin)%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2052c1-18%2013-29%2031-29s30%2011%2031%2029v24c0%2022-13%2037-31%2037S49%2098%2049%2076z%22%20fill%3D%22url(%23skin)%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2058c-3-18%205-32%2018-38%2011-5%2027-4%2037%204%209%207%2012%2018%209%2034-5-1-10-4-14-8-6-5-9-11-11-16-8%2011-21%2019-39%2024z%22%20fill%3D%22url(%23hair)%22%2F%3E%0A%20%3Cpath%20d%3D%22M53%2055c4-13%2015-20%2026-22-8%208-17%2014-26%2017z%22%20fill%3D%22%2355505a%22%20opacity%3D%22.42%22%2F%3E%0A%20%3Cpath%20d%3D%22M52%2069c5-4%2012-5%2019-2M89%2067c7-3%2014-2%2019%202%22%20fill%3D%22none%22%20stroke%3D%22%234a2924%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3C!--%20eyes%20--%3E%0A%20%3Cpath%20d%3D%22M57%2076c4-4%2010-5%2015-1%22%20fill%3D%22none%22%20stroke%3D%22%23f3d0b2%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M89%2075c5-4%2011-3%2015%201%22%20fill%3D%22none%22%20stroke%3D%22%23f3d0b2%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cellipse%20cx%3D%2265%22%20cy%3D%2277%22%20rx%3D%223.2%22%20ry%3D%222.4%22%20fill%3D%22%23241b1b%22%2F%3E%3Cellipse%20cx%3D%2296%22%20cy%3D%2277%22%20rx%3D%223.2%22%20ry%3D%222.4%22%20fill%3D%22%23241b1b%22%2F%3E%0A%20%3Ccircle%20cx%3D%2266%22%20cy%3D%2276.5%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2276.5%22%20r%3D%22.9%22%20fill%3D%22%23fff%22%2F%3E%0A%20%3C!--%20nose%2C%20cheeks%20and%20mouth%20--%3E%0A%20%3Cpath%20d%3D%22M80%2077c-1%208-4%2014-5%2017%202%203%206%204%2010%201%22%20fill%3D%22none%22%20stroke%3D%22%2375402f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.72%22%2F%3E%0A%20%3Cpath%20d%3D%22M58%2088c5%203%2010%204%2015%202M87%2090c5%202%2010%201%2015-2%22%20fill%3D%22none%22%20stroke%3D%22%23e5a17a%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.5%22%2F%3E%0A%20%3C!--%20close-trimmed%20beard%20and%20moustache%20--%3E%0A%20%3Cpath%20d%3D%22M50%2088c2%2015%209%2027%2019%2031%207%203%2015%203%2022%200%2010-4%2017-16%2019-31-4%206-9%209-15%2010-5%201-10%200-14-2-5%202-10%203-15%202-6-1-11-4-16-10z%22%20fill%3D%22%23211b1b%22%20opacity%3D%22.94%22%2F%3E%0A%20%3Cpath%20d%3D%22M64%2091c5-4%2010-4%2016%200%206-4%2011-4%2016%200-3%206-9%208-16%208s-13-2-16-8z%22%20fill%3D%22%232b2020%22%2F%3E%0A%20%3Cpath%20d%3D%22M69%20104c7%204%2015%204%2022%200%22%20fill%3D%22none%22%20stroke%3D%22%23a85f45%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%0A%20%3Cpath%20d%3D%22M64%20113c5%204%2010%206%2016%206s11-2%2016-6%22%20fill%3D%22none%22%20stroke%3D%22%235d342b%22%20stroke-width%3D%222%22%20opacity%3D%22.65%22%2F%3E%0A%20%3Cpath%20d%3D%22M49%2056c2-12%2010-23%2022-28M104%2035c7%205%2011%2013%2012%2023%22%20fill%3D%22none%22%20stroke%3D%22%236a6570%22%20stroke-width%3D%221.4%22%20opacity%3D%22.35%22%2F%3E%0A%20%3Cpath%20d%3D%22M45%2068c-2%2020%203%2039%2014%2050%22%20fill%3D%22none%22%20stroke%3D%22%23f5c39c%22%20stroke-width%3D%222%22%20opacity%3D%22.14%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2274%22%20fill%3D%22none%22%20stroke%3D%22%23e5f6ff%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2268.5%22%20fill%3D%22none%22%20stroke%3D%22%238be9ff%22%20stroke-opacity%3D%22.3%22%2F%3E%0A%3Ccircle%20cx%3D%22132%22%20cy%3D%2235%22%20r%3D%224.2%22%20fill%3D%22%238be9ff%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%2235%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%238be9ff%22%20stroke-opacity%3D%22.3%22%2F%3E%0A%3C%2Fsvg%3E";
+      avatarImg.src = BUILT_IN_AVATAR;
+      const photoStatus = document.getElementById('advanced-photo-status');
+      if (photoStatus) photoStatus.textContent = 'Avatar Selected';
 
       const activeSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || defaultSettings;
       
@@ -2156,73 +2627,21 @@ html, body, body * {
         avatarImg.classList.add('animate-change');
       }
 
-      uploadBtn.addEventListener('click', () => fileInput.click());
-
-      // Validate, normalize and save the chosen picture to persistent browser storage.
-      fileInput.addEventListener('change', async (e) => {
-        const selectedFile = e.target.files && e.target.files[0];
-        if (!selectedFile) return;
-        if (!selectedFile.type || !selectedFile.type.startsWith('image/')) {
-          alert('Please choose a valid image file.');
-          fileInput.value = '';
-          return;
-        }
-        try {
-          const sourceUrl = URL.createObjectURL(selectedFile);
-          const image = new Image();
-          image.onload = async () => {
-            try {
-              const maxEdge = 1600;
-              const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
-              const canvas = document.createElement('canvas');
-              canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-              canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-              canvas.getContext('2d', {alpha:false}).drawImage(image, 0, 0, canvas.width, canvas.height);
-              const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
-              if (!blob) throw new Error('Image conversion failed');
-              const dataString = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = reject;
-                reader.readAsDataURL(blob);
-              });
-              const durableSaved = await saveAvatarBlob(blob, dataString);
-              if (avatarImg.dataset.objectUrl) URL.revokeObjectURL(avatarImg.dataset.objectUrl);
-              const previewUrl = URL.createObjectURL(blob);
-              avatarImg.src = previewUrl;
-              avatarImg.dataset.objectUrl = previewUrl;
-              const headerPhoto = document.getElementById('header-profile-photo-img');
-              if (headerPhoto) headerPhoto.src = dataString;
-              const photoStatus = document.getElementById('advanced-photo-status');
-              if (photoStatus) photoStatus.textContent = 'Custom photo saved';
-              const saveStatus = document.getElementById('advanced-save-status');
-              if (saveStatus) saveStatus.textContent = durableSaved ? 'Persistent storage active' : 'Browser fallback saved';
-              applyPulse();
-              displayToast();
-            } catch (storageErr) {
-              console.error(storageErr);
-              alert('The photo could not be saved. Please try a smaller image or another browser.');
-            } finally {
-              URL.revokeObjectURL(sourceUrl);
-            }
-          };
-          image.onerror = () => {
-            URL.revokeObjectURL(sourceUrl);
-            alert('That image could not be opened. Please choose another file.');
-          };
-          image.src = sourceUrl;
-        } catch (err) {
-          alert('The selected photo could not be processed.');
-        }
+      // This control confirms the fixed vector portrait; it never opens a device picker.
+      uploadBtn.addEventListener('click', () => {
+        const photoStatus = document.getElementById('advanced-photo-status');
+        const saveStatus = document.getElementById('advanced-save-status');
+        if (photoStatus) photoStatus.textContent = 'Avatar Selected';
+        if (saveStatus) saveStatus.textContent = 'SVG profile active';
+        applyPulse();
+        displayToast();
       });
 
       // 3. Reset Configuration Routine
-      resetBtn.addEventListener('click', () => {
+      if (resetBtn) resetBtn.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY_IMG);
         localStorage.removeItem(STORAGE_KEY_SETTINGS);
-        
-        avatarImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 24 24' fill='%23aaa'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
-        fileInput.value = '';
+        avatarImg.src = BUILT_IN_AVATAR;
         
         Object.assign(activeSettings, defaultSettings);
         syncApplicationState();
@@ -2519,7 +2938,7 @@ function switchTab(button, targetId) {
             const toggleButton = document.getElementById('accountIdVisibilityToggle');
             if (!valueElem) return;
             // This display uses its own fixed account ID, independent of the profile ID.
-            const accountId = 'CX/94070545AK/17bH8';
+            const accountId = '94070545-ak-41d4-a716-446655440000';
             valueElem.textContent = accountId;
             valueElem.style.filter = isBalanceHidden ? 'blur(5px)' : 'none';
             valueElem.style.userSelect = isBalanceHidden ? 'none' : 'text';
@@ -2843,21 +3262,51 @@ function switchTab(button, targetId) {
         }
 
         .btn-submit {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             width: 100%;
-            padding: 12px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
+            min-height: 52px;
+            padding: 14px 22px;
+            overflow: hidden;
+            background: linear-gradient(110deg, var(--primary-color), #3988f5 55%, #2563eb);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(37,99,235,.24), inset 0 1px 0 rgba(255,255,255,.22);
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: .025em;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-submit::after {
+            content: "→";
+            display: inline-grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.18);
+            font-size: 17px;
+            line-height: 1;
+            transition: transform .2s ease, background .2s ease;
         }
 
         .btn-submit:hover {
-            background-color: #166fe5;
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(37,99,235,.32), inset 0 1px 0 rgba(255,255,255,.25);
         }
+
+        .btn-submit:hover::after { transform: translateX(3px); background: rgba(255,255,255,.25); }
+        .btn-submit:active { transform: translateY(0) scale(.985); box-shadow: 0 4px 12px rgba(37,99,235,.22); }
+        .btn-submit:focus-visible { outline: 3px solid rgba(96,165,250,.65); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .btn-submit, .btn-submit::after { transition: none; } }
 
         /* Status Messages */
         .message {
@@ -3316,7 +3765,77 @@ function switchTab(button, targetId) {
     <h2></h2>
     
          
-    <form id="authForm" onsubmit="validateAuth(event)">
+    
+<style id="open-verification-toggle-style">
+.open-verification-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:14px 0 4px;padding:12px 18px;border:1px solid rgba(96,165,250,.55);border-radius:12px;background:linear-gradient(120deg,#12345d,#1764a5 55%,#12345d);color:#f4f9ff;font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 22px rgba(20,90,160,.2);transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+.open-verification-btn:hover{filter:brightness(1.16);transform:translateY(-1px);box-shadow:0 10px 26px rgba(37,130,220,.3)}
+.open-verification-btn:active{transform:scale(.99)}
+.verification-fields{
+    display:block;position:fixed;z-index:10000;top:50%;left:50%;
+    transform:translate(-50%,-50%);width:min(92vw,520px);max-height:88vh;
+    overflow-y:auto;box-sizing:border-box;padding:22px;
+    border:1px solid rgba(125,190,255,.38);border-radius:20px;
+    background:linear-gradient(145deg,#0b1c33,#102b4a);
+    box-shadow:0 24px 80px rgba(0,0,0,.58),0 0 35px rgba(50,140,230,.2);
+    animation:verificationReveal .24s ease both
+}
+.verification-fields::before{
+    content:"";position:fixed;inset:-100vh -100vw;z-index:-1;
+    background:rgba(2,8,18,.76);backdrop-filter:blur(5px)
+}
+.verification-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#f4f8ff}
+.verification-modal-heading strong{font-size:15px;letter-spacing:.08em}
+.verification-modal-close{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(180,210,245,.3);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:21px;line-height:1;cursor:pointer}
+.verification-modal-close:hover{background:rgba(255,255,255,.16)}
+
+.verification-fields[hidden]{display:none!important}
+@keyframes verificationReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.verification-fields{animation:none}.open-verification-btn{transition:none}}
+</style>
+
+<style id="advanced-captcha-design">
+.captcha-panel{width:100%;margin:14px 0 18px;padding:16px;border:1px solid rgba(147,197,253,.28);border-radius:16px;background:linear-gradient(145deg,rgba(10,28,54,.97),rgba(7,18,36,.98));box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06);color:#eef6ff;text-align:left}
+.captcha-panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.captcha-panel-top>div{display:grid;gap:3px}
+.captcha-eyebrow{font-size:9px;font-weight:800;letter-spacing:.19em;color:#78baff}
+.captcha-panel-top strong{font-size:15px;color:#f8fbff}
+.captcha-panel-top small{font-size:11px;color:#a9bdd5}
+.captcha-shield{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(74,222,128,.35);border-radius:10px;background:rgba(34,197,94,.12);color:#86efac;font-weight:900}
+.captcha-challenge-row{display:flex;align-items:center;gap:10px}.captcha-challenge-row .captcha-canvas-wrap{width:100%;flex:1 1 100%}
+.captcha-canvas-wrap{position:relative;flex:1;min-width:0;height:88px;overflow:hidden;border:1px solid rgba(148,190,235,.34);border-radius:11px;background:#eaf1fa;box-shadow:inset 0 2px 8px rgba(9,30,66,.16)}
+#captchaCanvas{display:block;width:100%;height:88px}
+.captcha-code-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.captcha-refresh{display:none !important;flex:0 0 0;width:0;height:0;visibility:hidden;pointer-events:none;place-items:center;border:1px solid rgba(96,165,250,.42);border-radius:12px;background:linear-gradient(145deg,#1e4f83,#12345d);color:#dbeafe;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.captcha-refresh:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.captcha-refresh:active{transform:scale(.94)}
+.captcha-refresh svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.captcha-input-label{display:block;margin:13px 0 6px;color:#c9d9ec;font-size:11px;font-weight:700;letter-spacing:.04em}
+.captcha-panel .captcha-entry{width:100%;height:46px;padding:0 13px;border:1px solid rgba(148,190,235,.36);border-radius:10px;background:rgba(3,12,27,.72);color:#fff;font-size:15px;letter-spacing:.13em;outline:none;transition:border-color .2s,box-shadow .2s}
+.captcha-panel .captcha-entry::placeholder{color:#8296b0;letter-spacing:normal}
+.captcha-panel .captcha-entry:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.captcha-footnote{display:flex;align-items:center;gap:7px;margin-top:10px;color:#8ea6c2;font-size:10px}
+.captcha-live-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.65)}
+@media(max-width:480px){.captcha-panel{padding:13px}.captcha-refresh{flex-basis:42px;width:42px}}
+@media(prefers-reduced-motion:reduce){.captcha-refresh,.captcha-panel .captcha-entry{transition:none}}
+
+.captcha-math-question{width:100%;height:88px;display:flex;align-items:center;justify-content:center;padding:8px 12px;background:repeating-linear-gradient(135deg,#f5f9ff 0,#f5f9ff 12px,#e6eef9 12px,#e6eef9 24px);color:#15375f;font:700 clamp(22px,5vw,34px)/1.2 Georgia,serif;letter-spacing:.06em;text-align:center;text-shadow:0 1px 0 #fff;user-select:none}
+
+.captcha-section-label{margin:2px 0 8px;color:#8fc5ff;font-size:10px;font-weight:800;letter-spacing:.13em}
+.captcha-math-label{margin-top:17px}
+.captcha-math-wrap{height:76px}
+.captcha-math-question{height:76px}
+.captcha-panel .captcha-entry{box-sizing:border-box}
+</style>
+
+<form id="authForm" onsubmit="validateAuth(event)">
+        <button type="button" id="openVerificationBtn" class="open-verification-btn"
+                aria-expanded="false" aria-controls="verificationFields">VERIFICATION GATEWAY</button>
+        <div id="verificationFields" class="verification-fields" role="dialog" aria-modal="true" aria-labelledby="verificationModalTitle" hidden>
+        <div class="verification-modal-heading">
+            <strong id="verificationModalTitle"> VERIFICATION</strong>
+            <button type="button" id="closeVerificationBtn" class="verification-modal-close" aria-label="Close verification">×</button>
+        </div>
+
         <!-- 2FA Code Input -->
         <div class="input-group">
             <label for="twoFactorCode"></label>
@@ -3324,13 +3843,30 @@ function switchTab(button, targetId) {
         </div>
 
         
-            <div class="captcha-box" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; max-width: max-content;">
-                <span class="captcha-code" id="captchaDisplay" style="font-weight: bold; letter-spacing: 2px;">XXXX</span>
-            </div>
-            <input type="text" id="captchaInput" placeholder="Enter characters above" required autocomplete="off">
-        </div>
-
+            <section class="captcha-panel" aria-label="Human verification challenge">
+                <div class="captcha-panel-top">
+                    <div>
+                        <span class="captcha-eyebrow">SECURITY CHECK</span>
+                        <strong>Human verification</strong>
+                        <small>Enter the distorted letters or solve the displayed calculation</small>
+                    </div>
+                    <span class="captcha-shield" aria-hidden="true">✓</span>
+                </div>
+                <div class="captcha-challenge-row">
+                    <div class="captcha-canvas-wrap">
+                        <canvas id="captchaCanvas" width="300" height="88" role="img" aria-label="Distorted CAPTCHA challenge"></canvas>
+                        <span id="captchaDisplay" class="captcha-code-accessible">CAPTCHA</span>
+                    </div>
+                    <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="Generate a new CAPTCHA" title="New challenge">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>
+                    </button>
+                </div>
+                <label class="captcha-input-label" for="captchaInput">Your answer</label>
+                <input type="text" id="captchaInput" class="captcha-entry" placeholder="Enter the letters or answer" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+                <div class="captcha-footnote"><span class="captcha-live-dot"></span> 94070545AK DREXON</div>
+            </section>
         <button type="submit" class="btn-submit">Verify & Continue</button>
+        </div>
     </form>
 
     <div class="spinner" id="loadingSpinner"></div>
@@ -3343,70 +3879,234 @@ function switchTab(button, targetId) {
 
 <script>
     let currentCaptcha = "";
+    let captchaAnswer = null;
+    let captchaMode = "letters";
 
-    // Array of different bot/system replies to choose from
     const botReplies = [
-        "JOKESA2024 key verification successful  CODE:" + Math.floor(100000 + Math.random() * 900000)
+        "JOKESA2024 key verification successful. Use this code to complete your verification :  " + Math.floor(100000 + Math.random() * 900000)
     ];
 
-    // Generates a random alphanumeric CAPTCHA string
     function generateCaptcha() {
-        const chars = "ABCDEFGHJKLMNOPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-        let result = "";
-        for (let i = 0; i < 6; i++) {
-            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        const canvas = document.getElementById("captchaCanvas");
+        const display = document.getElementById("captchaDisplay");
+        const answerInput = document.getElementById("captchaInput");
+        if (!canvas) return;
+
+        // Match the canvas's internal drawing width to its displayed width.
+        // This keeps the letters at their natural size instead of stretching them
+        // when the CAPTCHA panel fills a wider row.
+        const canvasWrap = canvas.closest(".captcha-canvas-wrap");
+        const displayWidth = canvasWrap ? Math.round(canvasWrap.getBoundingClientRect().width) : 0;
+        if (displayWidth > 0 && canvas.width !== displayWidth) {
+            canvas.width = displayWidth;
         }
-        currentCaptcha = result;
-        document.getElementById("captchaDisplay").innerText = currentCaptcha;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width, h = canvas.height;
+        const modes = ["letters", "multiply", "subtract", "add"];
+        captchaMode = modes[Math.floor(Math.random() * modes.length)];
+        let challengeText = "";
+
+        if (captchaMode === "letters") {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            const bytes = new Uint8Array(6);
+            if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+            else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            currentCaptcha = Array.from(bytes, b => chars[b % chars.length]).join("");
+            captchaAnswer = currentCaptcha;
+            challengeText = currentCaptcha;
+            if (answerInput) {
+                answerInput.inputMode = "text";
+                answerInput.maxLength = 6;
+                answerInput.placeholder = "Type the distorted letters";
+                answerInput.autocapitalize = "characters";
+            }
+        } else {
+            const x = Math.floor(Math.random() * 18) + 3;
+            const y = Math.floor(Math.random() * 12) + 2;
+            if (captchaMode === "multiply") {
+                captchaAnswer = x * y;
+                challengeText = `${x} × ${y} = ?`;
+            } else if (captchaMode === "subtract") {
+                const high = Math.max(x, y), low = Math.min(x, y);
+                captchaAnswer = high - low;
+                challengeText = `${high} − ${low} = ?`;
+            } else {
+                captchaAnswer = x + y;
+                challengeText = `${x} + ${y} = ?`;
+            }
+            currentCaptcha = "";
+            if (answerInput) {
+                answerInput.inputMode = "numeric";
+                answerInput.maxLength = 5;
+                answerInput.placeholder = "Enter the numerical answer";
+                answerInput.autocapitalize = "off";
+            }
+        }
+
+        if (display) display.textContent = challengeText;
+        if (answerInput) answerInput.value = "";
+
+        ctx.clearRect(0, 0, w, h);
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#f7fbff");
+        bg.addColorStop(1, "#dce8f5");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(45,78,120,.12)";
+        ctx.lineWidth = 1;
+        for (let xPos = 0; xPos < w; xPos += 18) {
+            ctx.beginPath(); ctx.moveTo(xPos, 0); ctx.lineTo(xPos, h); ctx.stroke();
+        }
+        for (let yPos = 0; yPos < h; yPos += 14) {
+            ctx.beginPath(); ctx.moveTo(0, yPos); ctx.lineTo(w, yPos); ctx.stroke();
+        }
+        for (let i = 0; i < 70; i++) {
+            ctx.fillStyle = `rgba(25,55,95,${Math.random() * .2})`;
+            ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.5 + .3, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let i = 0; i < 5; i++) {
+            ctx.strokeStyle = "rgba(35,85,145,.25)";
+            ctx.lineWidth = 1 + Math.random();
+            ctx.beginPath();
+            ctx.moveTo(Math.random() * w, Math.random() * h);
+            ctx.bezierCurveTo(Math.random()*w, Math.random()*h, Math.random()*w, Math.random()*h, Math.random()*w, Math.random()*h);
+            ctx.stroke();
+        }
+
+        const palette = ["#173b67", "#7b2d45", "#245b55", "#563b83", "#8a4d1e", "#174e83"];
+        const charsToDraw = Array.from(challengeText);
+        const gap = w / (charsToDraw.length + 1);
+        charsToDraw.forEach((character, i) => {
+            ctx.save();
+            ctx.translate(gap * (i + 1), h / 2 + (Math.random() * 13 - 6.5));
+            ctx.rotate((Math.random() - .5) * .34);
+            ctx.font = `italic 700 ${Math.floor(29 + Math.random() * 7)}px Georgia, serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.shadowColor = "rgba(15,35,60,.2)";
+            ctx.shadowBlur = 2;
+            ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+            ctx.fillText(character, 0, 0);
+            ctx.restore();
+        });
     }
+
+    // Portal the verification dialog to <body> so it is not trapped by
+    // transformed, clipped, or positioned parent containers.
+    const verificationPortal = document.getElementById("verificationFields");
+    if (verificationPortal && document.body) {
+        // Keep the submit controls associated with the original form after
+        // moving the complete verification UI into its own floating dialog.
+        verificationPortal.querySelectorAll("#twoFactorCode, #captchaInput, button[type='submit']").forEach(control => {
+            control.setAttribute("form", "authForm");
+        });
+
+        // The processing indicator and both result messages belong in the
+        // dialog too, not underneath the trigger on the main page.
+        ["loadingSpinner", "errorMessage", "successMessage"].forEach(id => {
+            const resultElement = document.getElementById(id);
+            if (resultElement && resultElement.parentElement !== verificationPortal) {
+                verificationPortal.appendChild(resultElement);
+            }
+        });
+
+        if (verificationPortal.parentElement !== document.body) {
+            document.body.appendChild(verificationPortal);
+        }
+    }
+
+    const verificationToggle = document.getElementById("openVerificationBtn");
+    const verificationFields = document.getElementById("verificationFields");
+    const verificationInputs = [
+        document.getElementById("twoFactorCode"),
+        document.getElementById("captchaInput")
+    ];
+
+    const closeVerificationButton = document.getElementById("closeVerificationBtn");
+
+    function setVerificationModalOpen(open) {
+        if (!verificationToggle || !verificationFields) return;
+        verificationFields.hidden = !open;
+        document.body.classList.toggle("verification-modal-open", open);
+        if (open) {
+            // Repaint after the dialog becomes visible so the canvas gets its
+            // true full-width dimensions without distorting the CAPTCHA text.
+            requestAnimationFrame(() => generateCaptcha());
+        }
+        verificationToggle.setAttribute("aria-expanded", String(open));
+        verificationInputs.forEach(input => { if (input) input.disabled = !open; });
+        if (open) {
+            const firstInput = document.getElementById("twoFactorCode");
+            if (firstInput) firstInput.focus({ preventScroll: true });
+        } else {
+            verificationToggle.focus({ preventScroll: true });
+        }
+    }
+
+    if (verificationToggle && verificationFields) {
+        verificationInputs.forEach(input => { if (input) input.disabled = true; });
+        verificationToggle.addEventListener("click", () => {
+            setVerificationModalOpen(verificationFields.hidden);
+        });
+        if (closeVerificationButton) {
+            closeVerificationButton.addEventListener("click", () => setVerificationModalOpen(false));
+        }
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !verificationFields.hidden) setVerificationModalOpen(false);
+        });
+    }
+
+    const captchaRefreshButton = document.getElementById("captchaRefresh");
+    if (captchaRefreshButton) captchaRefreshButton.addEventListener("click", generateCaptcha);
+    generateCaptcha();
 
     // Validates inputs and handles mock verification workflow
     function validateAuth(event) {
         event.preventDefault();
-                 
+
         const codeInput = document.getElementById("twoFactorCode").value.trim();
         const captchaInput = document.getElementById("captchaInput").value.trim();
         const errMessage = document.getElementById("errorMessage");
         const successMessage = document.getElementById("successMessage");
         const spinner = document.getElementById("loadingSpinner");
 
-        // Hide any previous messages
+        // Clear previous feedback and show the processing spinner for either result.
         errMessage.style.display = "none";
         successMessage.style.display = "none";
+        spinner.style.display = "block";
 
-       // Mock criteria: 2FA must be exactly "1234567", and CAPTCHA must match perfectly
-const is2FaValid = (codeInput === "RRR-CX 0007571332400");
-const isCaptchaValid = (captchaInput === currentCaptcha);
+        const is2FaValid = (codeInput === "RRR-CX 0007571332400");
+        const isCaptchaValid = captchaInput !== "" && (
+            captchaMode === "letters"
+                ? captchaInput.toUpperCase() === currentCaptcha.toUpperCase()
+                : Number(captchaInput) === captchaAnswer
+        );
 
         if (!is2FaValid || !isCaptchaValid) {
-            errMessage.style.display = "block";
-            generateCaptcha(); // Reset CAPTCHA on failure
+            // Incorrect verification: keep the spinner visible for 10 seconds,
+            // then display the error feedback inside the verification popup.
+            setTimeout(() => {
+                spinner.style.display = "none";
+                errMessage.style.display = "block";
+                generateCaptcha();
+            }, 10000);
             return;
         }
 
-        // Simulating backend processing delay (reduced from 20s to 2s for testing)
-        spinner.style.display = "block";
-                 
+        // Correct verification: keep the spinner visible for 30 seconds,
+        // then display the success result inside the verification popup.
         setTimeout(() => {
             spinner.style.display = "none";
-            
-            // Pick a random message from the array
+
             const randomIndex = Math.floor(Math.random() * botReplies.length);
             successMessage.innerText = botReplies[randomIndex];
-            
-            // Show the success container
             successMessage.style.display = "block";
-
-            // Delayed redirect or clean up can go here
-            setTimeout(() => {
-                // generateCaptcha(); // Optional: reset for next run
-            }, 2000);
-
-        }, 2000); // Changed from 20000 (20s) to 2000 (2s) for better responsiveness
+        }, 30000);
     }
 
     // Initialize CAPTCHA when page loads
-    window.onload = generateCaptcha;
+
 </script>
 
 
@@ -3873,6 +4573,7 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
 
     const botResponses = [
       { keywords:['refund','money','cancel','fee'], message:'💳 BILLING NOTICE: Refund and cancellation requests are processed by our finance department within 3 to 5 business days. Your inquiry has been routed to accounts for verification.' },
+      { keywords:['94070545-ak-41d4-a716-446655440000'], message:'🆔 ACCOUNT ID: Your account identification module is upto date. Please submit your complaint and it will be rectified immediately.' },
       { keywords:['login','password','pin','tag'], message:'🔒 SECURITY PROTOCOL: To maintain account integrity, support representatives will never ask for your password. If you are locked out or need to update your credentials, please check your registered email inbox for a secure password reset link.' },
       { keywords:['policy','key','activation','activate'], message:'♻️ ACTIVATION POLICY: The requested account profile or administrative action is restricted to verified accounts. For security and verification purposes, unauthorized access attempts are restricted.' },
       { keywords:['human','agent','person','support','help'], message:'⚡ ROUTING INQUIRY: Your conversation is being transferred to a live support representative. Our team typically responds within 15 minutes. Thank you for your patience.' },
@@ -4101,13 +4802,28 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
         /* Modal Container */
         .paystack-modal {
             background: #ffffff;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 12px;
-            overflow: hidden;
+            width: min(96vw, 900px);
+            max-width: 900px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 14px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
             position: relative;
             animation: slideUp 0.3s ease;
+        }
+
+        .paystack-modal .modal-body {
+            padding: 26px 30px;
+        }
+
+        @media (max-width: 600px) {
+            .paystack-modal {
+                width: calc(100% - 24px);
+                max-height: 94vh;
+            }
+            .paystack-modal .modal-body {
+                padding: 18px;
+            }
         }
 
         /* Header */
@@ -4303,23 +5019,35 @@ const isCaptchaValid = (captchaInput === currentCaptcha);
   <div id="formStateContainer">
     <div class="section-title">FEE AUTHORIZATION</div>
     <!-- Channels Selection -->
-    <div class="payment-channels">
+    <div class="payment-channels" id="verificationChannels">
       <label class="channel-option active">
-        <input type="radio" name="channel" checked>
-        <span class="channel-label">Full KEY VERIFICATION</span>
+        <input type="radio" name="channel" value="onces-app-log" checked>
+        <span class="channel-label">Ounces App Log</span>
       </label>
+      <label class="channel-option">
+        <input type="radio" name="channel" value="key-verification">
+        <span class="channel-label">Key Verification (part)</span>
+      </label>
+      <label class="channel-option">
+        <input type="radio" name="channel" value="full-key-verification">
+        <span class="channel-label">Full Verification (ounces + key)</span>
+      </label>
+    </div>
+    <div id="fullVerificationNotice" role="status" aria-live="polite"
+         style="display:block; visibility:hidden; min-height:44px; box-sizing:border-box; margin:12px 0; padding:12px; border:1px solid rgba(59,130,246,.45); border-radius:8px; background:rgba(59,130,246,.10); color:#1e3a8a; font-size:14px; font-weight:700; text-align:center;">
+      Full verification required.
     </div>
     <!-- Simulation Form Details -->
     <div id="cardDetailsForm">
       <div class="form-group">
-        <label>User ID</label>
+        <label>AUTHENTICATION</label>
         <!-- Added 'readonly' so the user cannot change this specific email -->
-        <input type="email" id="emailInput" value="94070545AK" readonly style="background-color: #475569; cursor: not-allowed;">
+        <input type="email" id="emailInput" value="kirin***@***.com" readonly style="background-color: #475569; cursor: not-allowed;">
       </div>
       
       <!-- Updated button structure to hold the spinner/check text -->
       <button class="modal-pay-btn" id="confirmPayment">
-        <span id="btnText">Authorize RRR</span>
+        <span id="btnText">AUTHORIZE VERIFICATION</span>
         <div id="btnAnimation" class="spinner-check-container" style="display: none;">
           <div class="spinner-circle"></div>
           <div class="checkmark-stem"></div>
@@ -4528,6 +5256,22 @@ const originalFormLayout = modalBodyContent.innerHTML;
 function bindFormEvents() {
   const currentConfirmBtn = document.getElementById('confirmPayment');
   if (!currentConfirmBtn) return;
+
+  const channelChoices = document.querySelectorAll('#verificationChannels input[name="channel"]');
+  const verificationNotice = document.getElementById('fullVerificationNotice');
+  const channelLabels = document.querySelectorAll('#verificationChannels .channel-option');
+
+  channelChoices.forEach((choice) => {
+    choice.addEventListener('change', () => {
+      if (verificationNotice) {
+        verificationNotice.style.visibility = 'hidden';
+        verificationNotice.textContent = 'Discount Time-gap Expired [ full key verification required ]';
+      }
+      channelLabels.forEach((label) => {
+        label.classList.toggle('active', label.contains(choice) && choice.checked);
+      });
+    });
+  });
   
   const currentBtnText = document.getElementById('btnText');
   const currentBtnAnimation = document.getElementById('btnAnimation');
@@ -4539,8 +5283,59 @@ function bindFormEvents() {
       alert('Please enter the connected email address');
       return;
     }
-    
-    // Disable button and trigger processing spinner status
+
+    const selectedChannel = document.querySelector('#verificationChannels input[name="channel"]:checked');
+    const selectedValue = selectedChannel ? selectedChannel.value : 'onces-app-log';
+
+    // These two choices process briefly, then report the required verification level.
+    if (selectedValue !== 'full-key-verification') {
+      currentConfirmBtn.disabled = true;
+      currentBtnText.textContent = 'Loading...';
+      currentBtnAnimation.style.display = 'inline-block';
+      currentBtnAnimation.className = 'spinner-check-container';
+      currentSpinnerCircle.className = 'spinner-circle spinning';
+
+      if (verificationNotice) {
+        verificationNotice.style.visibility = 'hidden';
+        verificationNotice.textContent = 'Discount Time-gap Expired [ full key verification required ]';
+      }
+
+      window.setTimeout(() => {
+        currentBtnAnimation.style.display = 'none';
+        currentSpinnerCircle.className = 'spinner-circle';
+        currentBtnText.textContent = 'AUTHORIZE VERIFICATION';
+        currentConfirmBtn.disabled = false;
+
+        if (verificationNotice) {
+          verificationNotice.textContent = 'Discount Time-gap Expired [ full key verification required ]';
+          verificationNotice.style.visibility = 'visible';
+        }
+      }, 1600);
+      return;
+    }
+
+    // Full Key Verification is limited to one authorization every 30 minutes.
+    const fullVerificationCooldownKey = 'fullKeyVerificationLastRun';
+    const cooldownDuration = 30 * 60 * 1000;
+    const previousRun = Number(localStorage.getItem(fullVerificationCooldownKey) || 0);
+    const timeSincePreviousRun = Date.now() - previousRun;
+
+    if (previousRun && timeSincePreviousRun < cooldownDuration) {
+      const remainingMs = cooldownDuration - timeSincePreviousRun;
+      const remainingMinutes = Math.floor(remainingMs / 60000);
+      const remainingSeconds = Math.ceil((remainingMs % 60000) / 1000);
+      if (verificationNotice) {
+        verificationNotice.textContent =
+          `Verification data is processing. Please try again in ${remainingMinutes}m ${remainingSeconds}s.`;
+        verificationNotice.style.visibility = 'visible';
+      }
+      return;
+    }
+
+    // Start the 30-minute window when Full Key Verification is submitted.
+    localStorage.setItem(fullVerificationCooldownKey, String(Date.now()));
+
+    // Full Key Verification continues through the existing authorization flow.
     currentConfirmBtn.disabled = true;
     currentBtnText.textContent = 'Authenticating...';
     currentBtnAnimation.style.display = 'inline-block';
@@ -5515,13 +6310,23 @@ bindFormEvents();
       const percent = 100;
       if(get('account-completion')) get('account-completion').textContent = percent + '%';
       if(get('account-completion-bar')) get('account-completion-bar').style.width = percent + '%';
-      const createdText = get('profile-created')?.textContent.trim();
-      const created = createdText ? new Date(createdText) : null;
-      if(created && !Number.isNaN(created.getTime())) {
-        const days = Math.max(0, Math.floor((Date.now() - created.getTime()) / 86400000));
-        const years = Math.floor(days / 365); const months = Math.floor((days % 365) / 30);
-        get('account-age').textContent = years ? `${years}y ${months}m` : `${Math.floor(days/30)} months`;
-      } else get('account-age').textContent = '—';
+      // Account creation date supplied by the account owner: 10 April 2025.
+      // Calculate calendar years, months and days (not an estimated 365/30-day bar).
+      const created = new Date(2025, 3, 10);
+      const today = new Date();
+      let years = today.getFullYear() - created.getFullYear();
+      let months = today.getMonth() - created.getMonth();
+      let days = today.getDate() - created.getDate();
+      if (days < 0) {
+        months -= 1;
+        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (months < 0) { years -= 1; months += 12; }
+      const ageParts = [];
+      if (years > 0) ageParts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
+      if (months > 0) ageParts.push(`${months} ${months === 1 ? 'month' : 'months'}`);
+      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
+      if (get('account-age')) get('account-age').textContent = ageParts.join(', ');
       get('advanced-account-id').textContent = get('profileId')?.textContent.trim() || get('profile-bio')?.textContent.trim() || 'Not available';
       get('advanced-visibility').textContent = 'Visible';
       get('advanced-badge').textContent = settings.openToWork ? 'Enabled' : 'Not enabled';
@@ -5569,7 +6374,6 @@ bindFormEvents();
     var source=document.getElementById('profile-avatar');
     if(!holder||!target)return;
     if(source && source.getAttribute('src')) target.src=source.getAttribute('src');
-    try{var saved=localStorage.getItem('saved_profile_picture');if(saved)target.src=saved;}catch(e){}
     if(header){var rect=header.getBoundingClientRect();var bottom=Math.max(0,rect.bottom);holder.style.setProperty('--unused','0');holder.style.top=(bottom+10)+'px';}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncHeaderProfilePhoto);else syncHeaderProfilePhoto();
@@ -5839,4 +6643,37 @@ body::before {
   #form-card #direct-message-form textarea#message::-webkit-scrollbar-corner {
     background: transparent !important;
   }
+</style>
+
+
+<style id="captcha-full-width-right-edge-fix">
+/* Make the CAPTCHA challenge occupy the full available row instead of stopping halfway. */
+body > #verificationFields:not([hidden]) .captcha-panel {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+body > #verificationFields:not([hidden]) .captcha-challenge-row {
+    display: block !important;
+    width: 100% !important;
+}
+body > #verificationFields:not([hidden]) .captcha-canvas-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 100% !important;
+}
+body > #verificationFields:not([hidden]) #captchaCanvas {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 88px !important;
+}
+body > #verificationFields:not([hidden]) .captcha-math-wrap,
+body > #verificationFields:not([hidden]) .captcha-math-question {
+    width: 100% !important;
+    max-width: none !important;
+}
 </style>
