@@ -1291,6 +1291,121 @@ html, body, body * {
 }
 </style>
 
+
+<style id="iphone-only-full-width-authorization-panel">
+@media screen and (max-width: 600px) {
+  .ios-iphone #modalOverlay.paystack-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .ios-iphone #modalOverlay .paystack-modal {
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    max-height: calc(100vh - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+    border-radius: 12px !important;
+  }
+  .ios-iphone #modalOverlay .paystack-modal .modal-body,
+  .ios-iphone #modalOverlay #modalBodyContent,
+  .ios-iphone #modalOverlay #formStateContainer {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .ios-iphone #modalOverlay .paystack-modal .modal-body {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .ios-iphone #modalOverlay .receipt-card,
+  .ios-iphone #modalOverlay .receipt-details,
+  .ios-iphone #modalOverlay .transaction-details,
+  .ios-iphone #modalOverlay .verification-details {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  .ios-iphone #modalOverlay .modal-header,
+  .ios-iphone #modalOverlay .modal-footer-brand {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@supports (padding: max(0px)) {
+  @media screen and (max-width: 600px) {
+    .ios-iphone #modalOverlay.paystack-modal-overlay {
+      padding-left: max(6px, env(safe-area-inset-left)) !important;
+      padding-right: max(6px, env(safe-area-inset-right)) !important;
+      padding-top: max(6px, env(safe-area-inset-top)) !important;
+      padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+    }
+  }
+}
+</style>
+
+<script id="iphone-layout-detection">
+(function () {
+  var ua = navigator.userAgent || "";
+  var isIPhone = /iPhone|iPod/.test(ua) ||
+    (/iPad/.test(ua)) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIPhone) document.documentElement.classList.add("ios-iphone");
+})();
+</script>
+
+
+
+<style id="android-receipt-match-done-width">
+  /* Android only: make the dark receipt card span exactly the Done button width. */
+  @media screen and (max-width: 900px) {
+    html.android-device #modalOverlay .advanced-success-view {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      text-align: center !important;
+    }
+    html.android-device #modalOverlay .receipt-card {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+    html.android-device #modalOverlay .close-done-btn {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      box-sizing: border-box !important;
+    }
+  }
+</style>
+<script id="android-device-class">
+(function () {
+  if (/Android/i.test(navigator.userAgent || "")) {
+    document.documentElement.classList.add("android-device");
+  }
+})();
+</script>
+
 </head>
 <body>
 
@@ -2487,7 +2602,7 @@ body > #verificationFields .btn-submit {
 
       <div class="actions">
         <div class="btn-row">
-          <button id="upload-btn" class="btn btn-primary" type="button" aria-label="Built-in SVG profile">PROFILE AVATAR</button>
+          <button id="upload-btn" class="btn btn-primary" type="button" aria-label="Built-in SVG profile">Save</button>
           <button hidden>Click Me</button>
         </div>
   <button id="close-overlay-btn" class="btn btn-close" aria-label="Close Settings">
