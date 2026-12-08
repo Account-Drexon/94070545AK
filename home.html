@@ -550,7 +550,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
     bottom: auto !important;
     width: min(720px, calc(100vw - 36px)) !important;
     max-width: 720px !important;
-    max-height: calc(100dvh - 28px) !important;
+    max-height: calc(100vh - 28px) !important;
     margin: 0 !important;
     padding: clamp(18px, 2.4vw, 28px) !important;
     overflow: hidden !important;
@@ -572,7 +572,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
     max-width: none !important;
   }
   #form-card #bot-chat-box .chat-history{
-    height: clamp(190px, 34dvh, 340px) !important;
+    height: clamp(190px, 34vh, 340px) !important;
     min-height: 150px !important;
     max-height: 340px !important;
     flex: 0 1 auto;
@@ -586,19 +586,19 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   @media (min-width: 761px) {
     #form-card.form-card{ width: min(760px, calc(100vw - 56px)) !important; }
     #form-card #bot-chat-box .chat-history{
-      height: clamp(250px, 40dvh, 390px) !important;
+      height: clamp(250px, 40vh, 390px) !important;
       max-height: 390px !important;
     }
   }
   @media (max-width: 760px) {
     #form-card.form-card{
       width: calc(100vw - 20px) !important;
-      max-height: calc(100dvh - 20px) !important;
+      max-height: calc(100vh - 20px) !important;
       padding: 16px !important;
       border-radius: 16px !important;
     }
     #form-card #bot-chat-box .chat-history{
-      height: clamp(170px, 29dvh, 260px) !important;
+      height: clamp(170px, 29vh, 260px) !important;
       min-height: 145px !important;
       max-height: 260px !important;
     }
@@ -606,11 +606,11 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   @media (max-width: 420px) {
     #form-card.form-card{
       width: calc(100vw - 14px) !important;
-      max-height: calc(100dvh - 14px) !important;
+      max-height: calc(100vh - 14px) !important;
       padding: 13px !important;
     }
     #form-card #bot-chat-box .chat-history{
-      height: clamp(150px, 25dvh, 220px) !important;
+      height: clamp(150px, 25vh, 220px) !important;
       min-height: 130px !important;
       max-height: 220px !important;
     }
@@ -625,7 +625,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
     #form-card .form-group{ margin-bottom: 8px; }
     #form-card #message{ height: 58px; min-height: 58px; }
     #form-card #bot-chat-box .chat-history{
-      height: 22dvh !important;
+      height: 22vh !important;
       min-height: 105px !important;
       max-height: 190px !important;
     }
@@ -766,7 +766,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   /* Floating messenger: move it by dragging its heading or chat title bar. */
   #form-card.form-card{
     box-sizing: border-box !important;
-    max-height: calc(var(--messenger-vh, 100dvh) - 16px) !important;
+    max-height: calc(var(--messenger-vh, 100vh) - 16px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
@@ -781,7 +781,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   }
   #form-card.is-dragging h2, #form-card.is-dragging .subtitle, #form-card.is-dragging .chat-topbar{ cursor: grabbing; }
   #form-card #bot-chat-box .chat-history{
-    max-height: min(34dvh, 340px) !important;
+    max-height: min(34vh, 340px) !important;
   }
   @media (max-width: 760px) {
     #form-card.form-card{
@@ -791,16 +791,16 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
       border-radius: 17px !important;
     }
     #form-card #bot-chat-box .chat-history{
-      height: min(26dvh, 220px) !important;
+      height: min(26vh, 220px) !important;
       min-height: 92px !important;
-      max-height: min(26dvh, 220px) !important;
+      max-height: min(26vh, 220px) !important;
     }
   }
   @media (max-height: 520px) {
     #form-card #bot-chat-box .chat-history{
-      height: min(18dvh, 130px) !important;
+      height: min(18vh, 130px) !important;
       min-height: 72px !important;
-      max-height: min(18dvh, 130px) !important;
+      max-height: min(18vh, 130px) !important;
     }
     #form-card > svg{ display: none; }
     #form-card .subtitle{ margin-bottom: 6px !important; }
@@ -836,7 +836,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
     width: min(520px, calc(var(--messenger-visible-width, 100vw) - 16px)) !important;
     max-width: calc(var(--messenger-visible-width, 100vw) - 16px) !important;
     min-width: 0 !important;
-    max-height: calc(var(--messenger-visible-height, 100dvh) - 16px) !important;
+    max-height: calc(var(--messenger-visible-height, 100vh) - 16px) !important;
     overflow-x: hidden !important;
     overscroll-behavior: contain !important;
   }
@@ -1083,7 +1083,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
   #form-card #bot-chat-box .chat-history {
     width: 100% !important;
     min-width: 0 !important;
-    height: clamp(90px, 25dvh, 220px) !important;
+    height: clamp(90px, 25vh, 220px) !important;
     min-height: 80px !important;
     max-height: 220px !important;
     overflow: auto !important;
@@ -1129,8 +1129,8 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
     height: 44px !important;
   }
 
-  @supports (height: 100dvh) {
-    #form-card.form-card { max-height: calc(100dvh - 24px) !important; }
+  @supports (height: 100vh) {
+    #form-card.form-card { max-height: calc(100vh - 24px) !important; }
   }
 
   @media (max-width: 600px) {
@@ -1140,7 +1140,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
       padding: 12px !important;
     }
     #form-card #bot-chat-box .chat-history {
-      height: clamp(80px, 22dvh, 180px) !important;
+      height: clamp(80px, 22vh, 180px) !important;
       min-height: 72px !important;
       max-height: 180px !important;
     }
@@ -1253,7 +1253,7 @@ html, body, body * {
     width: min(94vw, 500px) !important;
     max-width: 500px !important;
     max-height: min(64vh, 590px) !important;
-    max-height: min(64dvh, 590px) !important;
+    max-height: min(64vh, 590px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
@@ -1281,7 +1281,7 @@ html, body, body * {
         top: max(8px, env(safe-area-inset-top, 0px)) !important;
         width: calc(100vw - 16px) !important;
         max-height: min(58vh, 520px) !important;
-        max-height: min(58dvh, 520px) !important;
+        max-height: min(58vh, 520px) !important;
         padding: 16px !important;
         border-radius: 15px !important;
     }
@@ -1289,6 +1289,25 @@ html, body, body * {
 @media (prefers-reduced-motion: reduce) {
     #verificationFields:not([hidden]) { animation: none !important; }
 }
+</style>
+
+
+<style id="iphone-safari-compatibility">
+  /* iPhone Safari: respect the safe areas and avoid horizontal clipping. */
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+  }
+  @supports (padding: max(0px)) {
+    body {
+      padding-left: max(var(--layout-gutter, 12px), env(safe-area-inset-left));
+      padding-right: max(var(--layout-gutter, 12px), env(safe-area-inset-right));
+    }
+  }
+  /* Older Safari versions may not support overflow: clip. */
+  html, body { overflow-x: hidden; }
 </style>
 
 </head>
@@ -1872,7 +1891,7 @@ body > #verificationFields:not([hidden]) {
     width: min(94vw, 500px) !important;
     max-width: 500px !important;
     max-height: min(64vh, 590px) !important;
-    max-height: min(64dvh, 590px) !important;
+    max-height: min(64vh, 590px) !important;
     overflow: auto !important;
     box-sizing: border-box !important;
     margin: 0 !important;
@@ -1905,7 +1924,7 @@ body > #verificationFields:not([hidden]) .verification-modal-heading {
         inset: max(8px, env(safe-area-inset-top, 0px)) auto auto 50% !important;
         width: calc(100vw - 16px) !important;
         max-height: min(58vh, 520px) !important;
-        max-height: min(58dvh, 520px) !important;
+        max-height: min(58vh, 520px) !important;
         padding: 14px !important;
     }
 }
@@ -2011,7 +2030,7 @@ body > #verificationFields:not([hidden]) {
     overflow-x: visible !important;
     overflow-y: auto !important;
     max-height: min(78vh, 760px) !important;
-    max-height: min(78dvh, 760px) !important;
+    max-height: min(78vh, 760px) !important;
 }
 body > #verificationFields:not([hidden]) *,
 body > #verificationFields:not([hidden]) *::before,
@@ -2063,7 +2082,7 @@ body > #verificationFields:not([hidden]) #captchaInput {
         max-width: calc(100vw - 12px) !important;
         padding: 14px !important;
         max-height: min(76vh, 700px) !important;
-        max-height: min(76dvh, 700px) !important;
+        max-height: min(76vh, 700px) !important;
     }
     body > #verificationFields:not([hidden]) .captcha-panel {
         padding: 12px !important;
@@ -2093,7 +2112,7 @@ body > #verificationFields:not([hidden]) {
     transform: translateX(-50%) !important;
     width: min(96vw, 760px) !important;
     max-width: min(96vw, 760px) !important;
-    max-height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px)) - 12px) !important;
+    max-height: calc(100vh - max(16px, env(safe-area-inset-top, 0px)) - 12px) !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
@@ -5568,7 +5587,7 @@ bindFormEvents();
   #super-overlay-container .profile-card {
     width: min(100%, 460px);
     max-width: 460px;
-    max-height: min(90dvh, 820px);
+    max-height: min(90vh, 820px);
     overflow-y: auto;
     padding: clamp(18px, 4vw, 30px);
     border-radius: 18px;
@@ -5606,7 +5625,7 @@ bindFormEvents();
   .paystack-modal {
     width: min(100%, 440px);
     max-width: 440px;
-    max-height: calc(100dvh - 32px);
+    max-height: calc(100vh - 32px);
     overflow-y: auto;
     border-radius: 16px;
     margin: auto;
@@ -5650,7 +5669,7 @@ bindFormEvents();
     #super-overlay-container { padding: 10px; }
     #super-overlay-container .profile-card {
       width: 100%;
-      max-height: calc(100dvh - 20px);
+      max-height: calc(100vh - 20px);
       padding: 18px 14px;
     }
     #super-overlay-container .profile-card > div[style*="grid-template-columns"] {
@@ -5659,7 +5678,7 @@ bindFormEvents();
       font-size: 12px !important;
     }
     .paystack-modal-overlay { padding: 10px; }
-    .paystack-modal { max-height: calc(100dvh - 20px); }
+    .paystack-modal { max-height: calc(100vh - 20px); }
     .modal-header { flex-wrap: wrap; }
     .modal-header .merchant-logo svg { max-width: 100%; height: auto; }
     .receipt-row { gap: 12px; align-items: flex-start; }
@@ -5799,7 +5818,7 @@ bindFormEvents();
         panel.style.setProperty('width',width+'px','important');
         panel.style.setProperty('height',height+'px','important');
         panel.style.setProperty('max-width','calc(100vw - 12px)','important');
-        panel.style.setProperty('max-height','calc(100dvh - 12px)','important');
+        panel.style.setProperty('max-height','calc(100vh - 12px)','important');
         place(panel,pinch.left,pinch.top);
         e.preventDefault(); return;
       }
@@ -5831,7 +5850,7 @@ bindFormEvents();
       const b=getBounds();
       [launcher,...(panel.classList.contains('show')?[panel]:[])].forEach(el=>{
         const r=el.getBoundingClientRect();
-        if(el===panel){el.style.maxWidth='calc(100vw - 12px)';el.style.maxHeight='calc(100dvh - 12px)';}
+        if(el===panel){el.style.maxWidth='calc(100vw - 12px)';el.style.maxHeight='calc(100vh - 12px)';}
         place(el,r.left,r.top);
       });
     };
@@ -6224,7 +6243,7 @@ bindFormEvents();
   #super-overlay-container .profile-card {
     width: min(900px, calc(100vw - 48px)) !important;
     max-width: 900px !important;
-    max-height: calc(100dvh - 48px) !important;
+    max-height: calc(100vh - 48px) !important;
     padding: clamp(24px, 3vw, 38px) !important;
     border-radius: 24px !important;
   }
@@ -6247,7 +6266,7 @@ bindFormEvents();
     #super-overlay-container .profile-card {
       width: calc(100vw - 20px) !important;
       max-width: none !important;
-      max-height: calc(100dvh - 20px) !important;
+      max-height: calc(100vh - 20px) !important;
       padding: 18px 14px !important;
     }
     #super-overlay-container .profile-details > div[style*="display: grid"] {
@@ -6418,7 +6437,7 @@ bindFormEvents();
     --pc-accent-soft: #e8f0ff;
     width: min(900px, calc(100vw - 40px)) !important;
     max-width: 900px !important;
-    max-height: min(900px, calc(100dvh - 40px)) !important;
+    max-height: min(900px, calc(100vh - 40px)) !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
     padding: clamp(20px, 3vw, 36px) !important;
@@ -6550,7 +6569,7 @@ bindFormEvents();
   #super-overlay-container .profile-card select { font-family: inherit; }
   #super-overlay-container .profile-card button:focus-visible,
   #super-overlay-container .profile-card input:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--pc-accent) 45%, transparent);
+    outline: 3px solid rgba(59, 130, 246, .45);
     outline-offset: 3px;
   }
 
@@ -6565,7 +6584,7 @@ bindFormEvents();
     }
     #super-overlay-container .profile-card {
       width: min(100%, 560px) !important;
-      max-height: calc(100dvh - 20px) !important;
+      max-height: calc(100vh - 20px) !important;
       margin: auto !important;
       padding: 18px 14px !important;
       border-radius: 20px !important;
