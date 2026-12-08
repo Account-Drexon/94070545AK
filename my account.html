@@ -658,6 +658,66 @@ button, [role="button"], .btn, .button, a, svg, img { -webkit-user-select: none 
 })();
 </script>
 
+
+
+<!-- Wallet window: content is loaded from the paired my wallet.html file. -->
+<div id="accountWalletOverlay" class="account-wallet-overlay" aria-hidden="true">
+  <section class="account-wallet-window" role="dialog" aria-modal="true" aria-labelledby="accountWalletTitle">
+    <header class="account-wallet-head">
+      <div><span class="account-wallet-kicker">CARDRO ACCOUNT</span><h2 id="accountWalletTitle">My Wallet</h2></div>
+      <button type="button" id="closeAccountWallet" class="account-wallet-close" aria-label="Close wallet">&times;</button>
+    </header>
+    <iframe id="accountWalletFrame" title="My wallet balance and receipt" src="my%20wallet.html?embedded=1" loading="lazy"></iframe>
+  </section>
+</div>
+<style id="account-wallet-window-styles">
+.btn-container{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.wallet-launch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:7px 13px;border:1px solid rgba(99,102,241,.38);border-radius:9px;background:linear-gradient(135deg,#111827,#263b67 58%,#334e85);color:#fff;font-size:12px;font-weight:750;letter-spacing:.045em;cursor:pointer;box-shadow:0 5px 16px rgba(15,23,42,.22);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.wallet-launch-btn:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 8px 22px rgba(15,23,42,.28)}
+.wallet-launch-btn:active{transform:translateY(0)}
+.account-wallet-overlay{display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(3,9,22,.78);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:clamp(8px,2.5vw,24px);box-sizing:border-box;align-items:center;justify-content:center}
+.account-wallet-overlay.is-open{display:flex}
+.account-wallet-window{width:min(96vw,900px);height:min(94dvh,900px);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;background:#07172b;border:1px solid rgba(148,183,235,.28);border-radius:18px;box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.account-wallet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:linear-gradient(120deg,#0b1b32,#142e50);border-bottom:1px solid rgba(148,183,235,.2);color:#f2f7ff}
+.account-wallet-kicker{font-size:9px;letter-spacing:.16em;font-weight:800;color:#83b9ff}
+.account-wallet-head h2{margin:3px 0 0;font-size:17px;line-height:1.2;color:#fff}
+.account-wallet-close{width:35px;height:35px;flex:0 0 35px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+#accountWalletFrame{display:block;flex:1 1 auto;width:100%;height:0;min-height:0;border:0;background:#0b1d33}
+@media(max-width:600px){.account-wallet-overlay{padding:6px}.account-wallet-window{width:100%;height:calc(100dvh - 12px);max-height:calc(100vh - 12px);border-radius:14px}.account-wallet-head{padding:10px 14px}.wallet-launch-btn{padding:7px 10px;font-size:11px}}
+</style>
+<script id="account-wallet-window-controller">
+(function(){
+  function initAccountWalletWindow(){
+    var trigger=document.getElementById('openWalletWindow');
+    var overlay=document.getElementById('accountWalletOverlay');
+    var closeButton=document.getElementById('closeAccountWallet');
+    if(!trigger||!overlay||!closeButton||trigger.dataset.walletBound==='1') return;
+    trigger.dataset.walletBound='1';
+    trigger.removeAttribute('onclick');
+    function openWallet(event){
+      if(event){event.preventDefault();event.stopPropagation();}
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      var frame=document.getElementById('accountWalletFrame');
+      if(frame && !frame.getAttribute('src')) frame.setAttribute('src','my%20wallet.html?embedded=1');
+    }
+    function closeWallet(){
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+      trigger.focus();
+    }
+    trigger.addEventListener('click',openWallet,true);
+    closeButton.addEventListener('click',closeWallet);
+    overlay.addEventListener('click',function(event){if(event.target===overlay)closeWallet();});
+    document.addEventListener('keydown',function(event){if(event.key==='Escape'&&overlay.classList.contains('is-open'))closeWallet();});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initAccountWalletWindow,{once:true});
+  else initAccountWalletWindow();
+})();
+</script>
+
 </body>
 
 <style id="three-action-controls-container-alignment">
@@ -2771,14 +2831,14 @@ animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
                 <span class="status-dot"></span>
                 <span id="networkName">Drexon</span>
             </div>
-            <a href="my wallet.html" class="connect-wallet-btn" id="walletBtn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="connect-wallet-btn" id="walletBtn" aria-haspopup="dialog" aria-controls="accountWalletModal" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:0;font:inherit;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
         <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
         <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
     </svg>
     <span id="walletBtnText">WALLET</span>
-</a>
+</button>
             <button type="button" class="wallet-address-icon-trigger" id="walletAddressOpen" aria-label="Open wallet receiving address" title="Wallet receiving address" onclick="openWalletAddressPanel()" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; width: auto; padding: 8px 14px;">
   <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0;"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h14v4H6a2.5 2.5 0 0 1-2.5-1.5Z"/><path d="M4 6.5V18a2 2 0 0 0 2 2h14V8H6a2.5 2.5 0 0 1-2-1.5Z"/><path d="M15.5 13h4.5"/><circle cx="16" cy="13" r=".7"/></svg>
   <span>Wallet Address</span>
@@ -4027,24 +4087,6 @@ td:last-child {
                         <td class="credit">$10.00</td>
                         <td class="balance">$72,782.18</td>
                     </tr>
-                    <tr hidden>
-                        <td>Nov 31, 2026</td>
-                        <td>Key Activation</td>
-                        <td>0007571332400</td>
-                        <td>—</td>
-                        <td class="credit">$2,000.00</td>
-                        <td class="balance">$7.18</td>
-                    </tr>
-                    <tr>
-                    </tr>
-                    <tr hidden>
-                        <td>Nov 31, 2026</td>
-                        <td>Add. Activation</td>
-                        <td>0160021005440</td>
-                        <td>—</td>
-                        <td class="credit">$1.00</td>
-                        <td class="balance">$7.18</td>
-                    </tr>
                     <tr>
                 </tbody>
             </table>
@@ -4959,6 +5001,13 @@ function filterLedger() {
             <!-- Bell Icon -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
             APP INSTALLATION
+        </button>
+        <button type="button" class="wallet-launch-btn" id="openWalletWindow" aria-haspopup="dialog" aria-controls="accountWalletOverlay">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                <path d="M3 9h18M16 15h2"></path>
+            </svg>
+            MY WALLET
         </button>
     </div>
 
@@ -12244,6 +12293,32 @@ document.addEventListener('click',e=>{if(e.target===document.getElementById('cra
 })();
 </script>
 
+
+<style id="account-wallet-modal-styles">
+#accountWalletModal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,22px);box-sizing:border-box;background:rgba(2,8,18,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#accountWalletModal.is-open{display:flex}
+#accountWalletModal .account-wallet-dialog{position:relative;width:min(1040px,98vw);height:min(900px,94vh);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(112,181,255,.3);border-radius:18px;background:#0b0e11;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+#accountWalletModal .account-wallet-toolbar{height:46px;min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;background:#101b2b;color:#eaf3ff;border-bottom:1px solid rgba(150,190,235,.16);font:700 12px/1 system-ui,sans-serif;letter-spacing:.5px}
+#accountWalletModal .account-wallet-close{width:32px;height:32px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#accountWalletModal iframe{display:block;flex:1;width:100%;height:calc(100% - 46px);min-height:0;border:0;background:#0b0e11}
+body.account-wallet-modal-open{overflow:hidden!important}
+@media(max-width:600px){#accountWalletModal{padding:0}#accountWalletModal .account-wallet-dialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}#accountWalletModal .account-wallet-toolbar{padding-left:12px}}
+</style>
+<div id="accountWalletModal" aria-hidden="true" onclick="accountWalletBackdrop(event)">
+  <section class="account-wallet-dialog" role="dialog" aria-modal="true" aria-label="My wallet">
+    <div class="account-wallet-toolbar"><span>MY WALLET</span><button type="button" class="account-wallet-close" aria-label="Close wallet" onclick="closeAccountWalletModal()">×</button></div>
+    <iframe id="accountWalletFrame" title="Wallet balance and receipt" src="wallet.html" loading="lazy"></iframe>
+  </section>
+</div>
+<script id="account-wallet-modal-controller">
+(function(){
+  function modal(){return document.getElementById('accountWalletModal');}
+  window.openAccountWalletModal=function(){var m=modal();if(!m)return;var frame=document.getElementById('accountWalletFrame');if(frame&&!frame.getAttribute('src'))frame.setAttribute('src','wallet.html');m.classList.add('is-open');m.setAttribute('aria-hidden','false');document.body.classList.add('account-wallet-modal-open');};
+  window.closeAccountWalletModal=function(){var m=modal();if(!m)return;m.classList.remove('is-open');m.setAttribute('aria-hidden','true');document.body.classList.remove('account-wallet-modal-open');};
+  window.accountWalletBackdrop=function(e){if(e.target===e.currentTarget)window.closeAccountWalletModal();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeAccountWalletModal();});
+})();
+</script>
 </html>
 
 <style id="account-settings-dark-blue-polish">
