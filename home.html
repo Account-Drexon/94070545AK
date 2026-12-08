@@ -6696,3 +6696,62 @@ body > #verificationFields:not([hidden]) .captcha-math-question {
     max-width: none !important;
 }
 </style>
+
+
+<style id="iphone-xr-dashboard-layout-fix">
+/* The embedded profile/dashboard section contains its own body styles.
+   On iOS Safari those styles affect the whole document, vertically centering
+   the entire page and making surrounding sections appear hidden. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  min-height: -webkit-fill-available !important;
+  padding: max(16px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom)) !important;
+  -webkit-overflow-scrolling: touch;
+}
+.dashboard-container {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto 20px !important;
+  overflow: visible !important;
+}
+.dashboard-container .header {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+.dashboard-container .profile-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-width: 0 !important;
+}
+.dashboard-container .profile-card,
+.dashboard-container .details-section,
+.dashboard-container .info-group {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.dashboard-container img,
+.dashboard-container svg {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  body { padding-left: 10px !important; padding-right: 10px !important; }
+  .dashboard-container { border-radius: 14px !important; }
+  .dashboard-container .header,
+  .dashboard-container .profile-grid { padding: 16px !important; }
+  .dashboard-container .actions { padding: 0 16px 16px !important; flex-wrap: wrap !important; }
+  .dashboard-container .actions button { min-width: 0 !important; }
+}
+</style>
