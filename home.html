@@ -3619,97 +3619,60 @@ function switchTab(button, targetId) {
             left: 100%;
         }
 
-        /* iPhone layout only: retain the original desktop header unchanged. */
-        @media (max-width: 900px) {
-            .web3-header {
-                width: calc(100% - 20px);
-                max-width: 1280px;
-                height: 64px;
-                padding: 0 12px;
-                gap: 8px;
-                box-sizing: border-box;
-            }
-            .brand-container {
-                min-width: 0;
-                flex: 0 1 auto;
-                gap: 7px;
-            }
-            .logo-svg-wrapper {
-                width: 34px;
-                height: 34px;
-                flex: 0 0 34px;
-            }
-            .logo-svg-wrapper svg {
-                width: 27px;
-                height: 27px;
-            }
-            .brand-title-wrap { min-width: 0; }
-            .brand-title {
-                font-size: clamp(1.05rem, 5vw, 1.65rem);
-                white-space: nowrap;
-            }
-            .brand-subtitle { display: none; }
-            .nav-links {
-                display: flex;
-                flex: 0 1 auto;
-                min-width: 0;
-                padding: 3px;
-                gap: 0;
-            }
-            .nav-link {
-                padding: 7px 6px;
-                font-size: clamp(0.48rem, 1.7vw, 0.68rem);
-                white-space: nowrap;
-            }
-            .header-actions {
-                display: flex;
-                flex: 0 0 auto;
-                margin-left: auto;
-                gap: 6px;
-            }
-            .network-badge {
-                padding: 7px;
-                gap: 0;
-            }
-            #networkName { display: none; }
-            .connect-wallet-btn {
-                display: inline-flex !important;
-                flex: 0 0 auto;
-                padding: 9px 10px;
-                gap: 5px;
-                font-size: 0.7rem;
-                white-space: nowrap;
-            }
-        }
-        @media (max-width: 420px) {
-            .web3-header {
-                top: max(10px, env(safe-area-inset-top));
-                height: 58px;
-                padding-left: 8px;
-                padding-right: 8px;
-                border-radius: 16px;
-                gap: 5px;
-            }
-            .web3-header.scrolled { top: 6px; height: 54px; }
-            .logo-svg-wrapper {
-                width: 29px;
-                height: 29px;
-                flex-basis: 29px;
-                border-radius: 9px;
-            }
-            .logo-svg-wrapper svg { width: 23px; height: 23px; }
-            .brand-container { gap: 5px; }
-            .brand-title { font-size: 1.05rem; }
-            .nav-link { padding: 6px 4px; font-size: 0.49rem; }
-            .header-actions { gap: 4px; }
-            .network-badge { padding: 0; width: 8px; height: 8px; border-radius: 50%; }
-            .status-dot { width: 7px; height: 7px; }
-            .connect-wallet-btn { padding: 8px 7px; font-size: 0.62rem; gap: 4px; }
-            .connect-wallet-btn svg { width: 13px; height: 13px; }
-        }
-        @supports (-webkit-touch-callout: none) {
-            .web3-header { -webkit-backdrop-filter: blur(16px); }
-        }
+        
+/* Mobile-only layout: retain the original header design on larger screens. */
+@media (max-width: 900px) {
+    .web3-header {
+        width: calc(100% - 20px);
+        height: 64px;
+        padding: 0 12px;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+    .brand-container { min-width: 0; flex: 0 1 auto; gap: 7px; }
+    .logo-svg-wrapper { width: 34px; height: 34px; flex: 0 0 34px; }
+    .logo-svg-wrapper svg { width: 27px; height: 27px; }
+    .brand-title-wrap { min-width: 0; }
+    .brand-title { font-size: clamp(1.05rem, 4.5vw, 1.55rem); white-space: nowrap; }
+    .brand-subtitle { display: none; }
+    .nav-links {
+        display: flex;
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 3px;
+        gap: 0;
+    }
+    .nav-link {
+        padding: 7px 6px;
+        font-size: clamp(0.48rem, 1.65vw, 0.68rem);
+        white-space: nowrap;
+    }
+    .header-actions { display: flex; flex: 0 0 auto; margin-left: auto; gap: 6px; }
+    .network-badge { padding: 7px; gap: 0; }
+    #networkName { display: none; }
+    .connect-wallet-btn {
+        display: inline-flex !important;
+        flex: 0 0 auto;
+        padding: 9px 10px;
+        gap: 5px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+}
+@media (max-width: 420px) {
+    .web3-header { height: 58px; padding-left: 8px; padding-right: 8px; gap: 5px; }
+    .logo-svg-wrapper { width: 29px; height: 29px; flex-basis: 29px; }
+    .logo-svg-wrapper svg { width: 23px; height: 23px; }
+    .brand-container { gap: 5px; }
+    .brand-title { font-size: 1.02rem; }
+    .nav-link { padding: 6px 4px; font-size: 0.48rem; }
+    .header-actions { gap: 4px; }
+    .network-badge { width: 8px; height: 8px; padding: 0; border-radius: 50%; }
+    .status-dot { width: 7px; height: 7px; }
+    .connect-wallet-btn { padding: 8px 7px; font-size: 0.61rem; gap: 4px; }
+    .connect-wallet-btn svg { width: 13px; height: 13px; }
+}
+
 
     </style>
 </head>
@@ -3729,8 +3692,9 @@ function switchTab(button, targetId) {
                 <span class="brand-title">ᴄᴀʀᴅʀ๏</span>
                 <span class="brand-subtitle"></span>
             </div>
-        </div>
+        </a>
 
+        </div>
         <!-- Center Navigation Links -->
         <nav class="nav-links" aria-label="Main navigation">
             <button type="button" class="nav-link active">ACCOUNT GATEWAY</button>
