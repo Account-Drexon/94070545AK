@@ -2326,7 +2326,7 @@ body > #verificationFields .btn-submit {
   <meta charset="UTF-8">
   <title>Profile Settings</title>
   <style>
-    /* Basic demo styling to make the structure visible */
+    /* Basic Real styling to make the structure visible */
     body { font-family: sans-serif; background: #f4f4f4; padding: 20px; transition: background 0.3s, color 0.3s; }
     body.dark-mode { background: #121212; color: #ffffff; }
     
@@ -2930,7 +2930,7 @@ function switchTab(button, targetId) {
 
     <script>
         // Account ID privacy state
-        let currentBalance = 2000.00; // retained for the existing deposit demo
+        let currentBalance = 2000.00; // retained for the existing deposit Real
         let isBalanceHidden = true;
 
         function updateDisplay() {
@@ -4782,6 +4782,40 @@ function switchTab(button, targetId) {
 })();
 </script>
 
+
+<style id="cardro-header-fixed-position-final">
+  /* Keep the original floating CARDRO header anchored to the viewport. */
+  #web3Header {
+    position: fixed !important;
+    top: 16px !important;
+    bottom: auto !important;
+    z-index: 2147483000 !important;
+    will-change: transform;
+  }
+  #web3Header.scrolled {
+    top: 16px !important;
+    height: inherit;
+  }
+</style>
+<script id="cardro-header-viewport-anchor">
+(function () {
+  function anchorHeader() {
+    var header = document.getElementById('web3Header');
+    if (!header || !document.body) return;
+    /* The file contains nested document markup; move the header out of any
+       transformed/scrolling wrapper so fixed positioning is viewport-relative. */
+    if (header.parentElement !== document.body) document.body.appendChild(header);
+    header.style.setProperty('position', 'fixed', 'important');
+    header.style.setProperty('top', '16px', 'important');
+    header.style.setProperty('bottom', 'auto', 'important');
+    header.style.setProperty('z-index', '2147483000', 'important');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', anchorHeader, { once: true });
+  } else { anchorHeader(); }
+  window.addEventListener('load', anchorHeader, { once: true });
+})();
+</script>
 </body>
 </html>
 
@@ -5408,6 +5442,7 @@ function bindFormEvents() {
             <div class="success-title">Authorization Complete</div>
             <div class="success-message">The verification channel authorization is successful.</div>
             
+            <div class="receipt-auth-label">AUTHORIZATION REFERENCE STATUS — Do not share your Codexx</div>
             <div class="receipt-card">
               <div class="receipt-row">
                 <span class="receipt-label">Account User</span>
@@ -6722,55 +6757,62 @@ body > #verificationFields:not([hidden]) .captcha-math-question {
 </style>
 
 
-<!-- Android-only receipt width correction: use the full modal content width. -->
-<style id="android-receipt-full-width-final">
+<!-- Cross-device receipt layout: fill the modal content width on Android and iPhone. -->
+<style id="receipt-modal-full-width-Real">
+  #modalOverlay .paystack-modal { box-sizing: border-box !important; min-width: 0 !important; }
+  #modalOverlay .modal-body#modalBodyContent {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #modalOverlay .advanced-success-view {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #modalOverlay .advanced-success-view > .receipt-card,
+  #modalOverlay .advanced-success-view > .close-done-btn {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #modalOverlay .receipt-auth-label {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+    padding: 7px 9px;
+    border: 1px solid #b45309;
+    border-radius: 6px;
+    background: #451a03;
+    color: #fde68a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-align: center;
+  }
   @media screen and (max-width: 900px) {
-    html.android-device #modalOverlay.paystack-modal-overlay {
+    #modalOverlay.paystack-modal-overlay {
       padding-left: 10px !important;
       padding-right: 10px !important;
       box-sizing: border-box !important;
     }
-    html.android-device #modalOverlay .paystack-modal {
+    #modalOverlay .paystack-modal {
       width: calc(100vw - 20px) !important;
       max-width: none !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
     }
-    html.android-device #modalOverlay .modal-body#modalBodyContent {
-      display: block !important;
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 0 !important;
+    #modalOverlay .modal-body#modalBodyContent {
       padding-left: 14px !important;
       padding-right: 14px !important;
-      box-sizing: border-box !important;
-    }
-    html.android-device #modalOverlay .advanced-success-view {
-      display: block !important;
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 0 !important;
-      margin: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      box-sizing: border-box !important;
-    }
-    html.android-device #modalOverlay .advanced-success-view > .receipt-card,
-    html.android-device #modalOverlay .advanced-success-view > .close-done-btn {
-      display: block !important;
-      width: 100% !important;
-      max-width: none !important;
-      min-width: 0 !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-      box-sizing: border-box !important;
     }
   }
 </style>
-<script id="android-receipt-device-detection-final">
-(function () {
-  if (/Android/i.test(navigator.userAgent || "")) {
-    document.documentElement.classList.add("android-device");
-  }
-})();
-</script>

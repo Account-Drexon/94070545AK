@@ -467,6 +467,9 @@ html { min-height:100%; }
     <script>
     // Data Configuration
     const actualBalance = "72,782.18";
+    // Publish the master balance for the account popup when both files share an origin.
+    // The actualBalance declaration above remains the only value to edit.
+    try { localStorage.setItem("cardroMasterWalletBalance", actualBalance); } catch (e) {}
     const actualEquity = "\x44\x52\x45\x58\x4f\x4e\x20\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b";
     const maskedText = "••••••";
     const _0x4a2e=['\x41\x63\x63\x6f\x75\x6e\x74\x20\x49\x44'];(function(_0x2b318d,_0x4a2e53){const _0x539665=function(_0x442743){while(--_0x442743){_0x2b318d['push'](_0x2b318d['shift']());}};_0x539665(++_0x4a2e53);}(_0x4a2e,0x1b3));const _0x5396=function(_0x2b318d,_0x4a2e53){_0x2b318d=_0x2b318d-0x0;let _0x539665=_0x4a2e[_0x2b318d];return _0x539665;};const maskedEquity=_0x5396('0x0');
@@ -622,6 +625,15 @@ html { min-height:100%; }
             <p> </p>
             <p class="timestamp"> </p>
         </div>
+        <div class="receipt-access-wrap">
+          <button type="button" id="receiptAccessButton" class="receipt-access-button" aria-expanded="false" aria-controls="receiptDetailsPanel">
+            <span class="receipt-access-icon" aria-hidden="true">▤</span>
+            <span class="receipt-access-copy"><strong>View Receipt</strong><small>Open transaction details</small></span>
+            <span class="receipt-access-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div id="receiptDetailsPanel" class="receipt-details-panel" hidden>
+          <button type="button" id="receiptCloseButton" class="receipt-close-button" aria-label="Close receipt">×</button>
         <div class="amount-section">
 <svg width="60" height="60" viewBox="-10 -10 140 136" fill="none" xmlns="http://w3.org">
 <defs>
@@ -797,6 +809,8 @@ html { min-height:100%; }
         <div class="footer">
     <a href="my account.html" class="btn-explorer">Account Overview</a>
 </div>
+        </div>
+
 
     </div>
 
@@ -2030,6 +2044,34 @@ html { min-height:100%; }
 }
 </style>
 
+
+<style id="receipt-access-button-styles">
+.receipt-access-wrap{width:100%;display:flex;justify-content:center;margin:22px auto 18px;padding:0 4px;box-sizing:border-box}
+.receipt-access-button{width:min(100%,440px);min-height:66px;display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid rgba(91,170,255,.48);border-radius:16px;background:linear-gradient(135deg,rgba(18,66,119,.96),rgba(11,34,66,.98) 58%,rgba(8,25,49,.98));color:#f4f8ff;box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16),0 0 22px rgba(45,133,230,.14);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;cursor:pointer;position:relative;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.receipt-access-button:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.16) 48%,transparent 70%);transition:transform .65s ease;pointer-events:none}
+.receipt-access-button:hover:before,.receipt-access-button:focus-visible:before{transform:translateX(120%)}
+.receipt-access-button:hover{transform:translateY(-2px);border-color:rgba(116,194,255,.9);box-shadow:0 14px 32px rgba(0,0,0,.34),0 0 25px rgba(45,133,230,.24),inset 0 1px 0 rgba(255,255,255,.2)}
+.receipt-access-button:active{transform:scale(.985)}
+.receipt-access-button:focus-visible{outline:2px solid #7fc5ff;outline-offset:3px}
+.receipt-access-icon{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;border-radius:12px;background:linear-gradient(145deg,rgba(75,167,255,.28),rgba(26,91,164,.18));border:1px solid rgba(132,196,255,.38);font-size:22px;color:#a9d9ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.receipt-access-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}.receipt-access-copy strong{font-size:14px;letter-spacing:.2px}.receipt-access-copy small{font-size:11px;font-weight:500;color:#a9c4e4;letter-spacing:.15px}.receipt-access-arrow{font-size:20px;color:#7ec4ff;padding:0 4px}
+.receipt-details-panel{position:relative;width:100%;animation:receiptPanelIn .28s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
+.receipt-details-panel[hidden]{display:none!important}
+.receipt-close-button{display:block;margin:0 0 12px auto;width:34px;height:34px;border:1px solid rgba(130,170,220,.34);border-radius:10px;background:rgba(11,31,57,.9);color:#dcecff;font-size:23px;line-height:1;cursor:pointer}
+@keyframes receiptPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.receipt-access-button,.receipt-access-button:before,.receipt-details-panel{transition:none;animation:none}}
+</style>
+<script id="receipt-access-button-script">
+(function(){
+ const panel=document.getElementById('receiptDetailsPanel');
+ const open=document.getElementById('receiptAccessButton');
+ const close=document.getElementById('receiptCloseButton');
+ if(!panel||!open||!close)return;
+ function setOpen(value){panel.hidden=!value;open.setAttribute('aria-expanded',String(value));open.querySelector('strong').textContent=value?'Hide Receipt':'View Receipt';if(value){panel.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+ open.addEventListener('click',function(){setOpen(panel.hidden)});
+ close.addEventListener('click',function(){setOpen(false);open.focus();});
+})();
+</script>
 </body>
 
 <style id="centered-color-pdf-print">
@@ -2640,3 +2682,205 @@ input, textarea, select, [contenteditable="true"], [contenteditable=""] {
   touch-action: auto !important;
 }
 </style>
+
+
+<style id="wallet-balance-auto-hide-style">
+/* Keep the wallet layout unchanged; this only adds a subtle timeout state. */
+</style>
+<script id="wallet-balance-auto-hide-60s">
+(function () {
+  const IDLE_LIMIT = 60 * 1000;
+  let idleTimer = null;
+  let initialized = false;
+
+  function getWalletElements() {
+    return {
+      toggle: document.getElementById('toggleVisibility'),
+      balance: document.getElementById('balanceValue'),
+      equity: document.getElementById('equityValue'),
+      currency: document.getElementById('currencySymbol'),
+      eye: document.getElementById('eyeIcon')
+    };
+  }
+
+  function clearIdleTimer() {
+    if (idleTimer !== null) {
+      clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+  }
+
+  function hideBalance() {
+    const el = getWalletElements();
+    if (!el.toggle || !el.balance || !el.equity || !el.currency) return;
+    clearIdleTimer();
+    // Use the wallet's existing masking function when available so its icon and
+    // persisted visibility state stay synchronized.
+    if (typeof window.toggleBalanceDisplay === 'function' && !el.toggle.getAttribute('aria-pressed')?.includes('false')) {
+      // State is checked below; do not toggle an already-hidden balance.
+    }
+    const visible = el.toggle.getAttribute('aria-pressed') === 'true';
+    if (visible && typeof window.toggleBalanceDisplay === 'function') {
+      window.toggleBalanceDisplay();
+    } else if (visible) {
+      el.balance.textContent = '••••••';
+      el.equity.textContent = '••••••';
+      el.currency.style.display = 'none';
+      el.toggle.setAttribute('aria-pressed', 'false');
+      el.toggle.setAttribute('aria-label', 'Show balance');
+      localStorage.setItem('balanceHidden', 'true');
+    }
+  }
+
+  function scheduleAutoHide() {
+    clearIdleTimer();
+    const el = getWalletElements();
+    if (!el.toggle || el.toggle.getAttribute('aria-pressed') !== 'true') return;
+    idleTimer = setTimeout(hideBalance, IDLE_LIMIT);
+  }
+
+  function onActivity() {
+    const el = getWalletElements();
+    if (el.toggle && el.toggle.getAttribute('aria-pressed') === 'true') scheduleAutoHide();
+  }
+
+  function initialize() {
+    if (initialized) return;
+    initialized = true;
+    const el = getWalletElements();
+    if (!el.toggle) return;
+
+    // The original wallet click handler runs first; this listener then starts
+    // or cancels the 60-second inactivity countdown based on the new state.
+    el.toggle.addEventListener('click', function () {
+      if (el.toggle.getAttribute('aria-pressed') === 'true') scheduleAutoHide();
+      else clearIdleTimer();
+    });
+
+    ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(function (eventName) {
+      document.addEventListener(eventName, onActivity, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) hideBalance();
+      else onActivity();
+    });
+
+    // The original page finishes its balance-loading animation after 1.9s.
+    // Check again afterward so a saved visible state also gets the idle timer.
+    if (el.toggle.getAttribute('aria-pressed') === 'true') scheduleAutoHide();
+    setTimeout(function () {
+      const current = getWalletElements();
+      if (current.toggle && current.toggle.getAttribute('aria-pressed') === 'true') scheduleAutoHide();
+    }, 2100);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+<style id="receipt-panel-wider-layout-fix">
+/* Give the expandable receipt area substantially more horizontal room. */
+#receiptDetailsPanel {
+  display: block;
+  width: min(100%, 760px) !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#receiptDetailsPanel .receipt-card,
+#receiptDetailsPanel > .receipt-card,
+#receiptDetailsPanel .receipt-content {
+  width: 100% !important;
+  max-width: 760px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.receipt-access-wrap { width: 100% !important; }
+@media (max-width: 600px) {
+  #receiptDetailsPanel {
+    width: calc(100vw - 32px) !important;
+    max-width: 760px !important;
+  }
+  #receiptDetailsPanel .receipt-card,
+  #receiptDetailsPanel > .receipt-card,
+  #receiptDetailsPanel .receipt-content {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 18px !important;
+  }
+}
+</style>
+
+
+<style id="receipt-card-width-and-isolated-scroll-fix">
+/* Widen the actual outer card that contains the receipt trigger and details. */
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+body {
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body > .receipt-card {
+  width: min(96vw, 860px) !important;
+  max-width: 860px !important;
+  min-width: 0 !important;
+  max-height: calc(100vh - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y pinch-zoom !important;
+  margin: 12px auto !important;
+}
+#receiptDetailsPanel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: contain !important;
+}
+#receiptDetailsPanel .details-section,
+#receiptDetailsPanel .detail-row {
+  min-width: 0 !important;
+}
+@media (max-width: 600px) {
+  body > .receipt-card {
+    width: calc(100vw - 20px) !important;
+    max-width: none !important;
+    max-height: calc(100vh - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    margin: 10px auto !important;
+    padding: 18px 14px !important;
+  }
+}
+</style>
+
+<style id="wallet-card-embed-only-mode">
+html.wallet-card-embed-mode,html.wallet-card-embed-mode body{width:100%!important;min-width:0!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important}
+html.wallet-card-embed-mode body{display:block!important}
+html.wallet-card-embed-mode body *{visibility:hidden!important}
+html.wallet-card-embed-mode body .wallet-card,html.wallet-card-embed-mode body .wallet-card *{visibility:visible!important}
+html.wallet-card-embed-mode body .wallet-card{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(100%,420px)!important;max-width:420px!important;margin:0!important;z-index:2147483000!important}
+html.wallet-card-embed-mode body .receipt-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%!important;max-width:none!important}
+
+/* Hide floating utilities in the account popup; they otherwise cover the balance. */
+html.wallet-card-embed-mode #tinyClock,
+html.wallet-card-embed-mode #draggableFab {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
+<script id="wallet-card-embed-mode-activator">if(new URLSearchParams(location.search).get('wallet-card-embed')==='1'||new URLSearchParams(location.search).get('embed')==='wallet-card'){document.documentElement.classList.add('wallet-card-embed-mode');}</script>
