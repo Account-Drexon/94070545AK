@@ -1,39 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" id="cardro-desktop-viewport">
-<script id="cardro-force-desktop-mode">
-(function () {
-  var DESIGN_WIDTH = 1280;
-  function applyDesktopViewport() {
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
-    var scale = Math.min(1, Math.max(0.1, screenWidth / DESIGN_WIDTH));
-    var meta = document.getElementById('cardro-desktop-viewport');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.id = 'cardro-desktop-viewport';
-      meta.name = 'viewport';
-      (document.head || document.documentElement).appendChild(meta);
-    }
-    meta.setAttribute('content',
-      'width=' + DESIGN_WIDTH +
-      ', initial-scale=' + scale.toFixed(4) +
-      ', maximum-scale=' + scale.toFixed(4) +
-      ', minimum-scale=' + scale.toFixed(4) +
-      ', user-scalable=no, viewport-fit=cover');
-    document.documentElement.classList.add('cardro-desktop-mode');
-  }
-  applyDesktopViewport();
-  window.addEventListener('orientationchange', function () {
-    window.setTimeout(applyDesktopViewport, 180);
-  }, { passive: true });
-})();
-</script>
-<style id="cardro-force-desktop-layout">
-html.cardro-desktop-mode { min-width: 1280px !important; }
-body { min-width: 1280px !important; }
-</style>
-
+<head>
 
 <style id="account-login-prepaint-visibility">
   /* Prevent the login panel from appearing during initial page rendering. */
@@ -58,6 +25,7 @@ button, [role="button"], .btn, .button, a, svg, img { -webkit-user-select: none 
 </script>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Cardro Account | Overview</title>
     <style>
         :root {
@@ -333,6 +301,7 @@ button, [role="button"], .btn, .button, a, svg, img { -webkit-user-select: none 
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Account | Legal Terms</title>
     <style>
         :root {
@@ -1420,6 +1389,7 @@ button, [role="button"], .btn, .button, a, svg, img { -webkit-user-select: none 
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Account Drexon - E-Statement</title>
     <style>
 
@@ -1670,6 +1640,7 @@ button, [role="button"], .btn, .button, a, svg, img { -webkit-user-select: none 
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Action Button</title>
    <style>
     /* Register custom angle property for smooth gradient rotation */
@@ -2568,6 +2539,7 @@ animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Web3 Header Component</title>
     <style>
         :root {
@@ -3127,6 +3099,7 @@ animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
 <body>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Fallback Copy Text</title>
     <style>
         .copy-container {
@@ -4419,6 +4392,7 @@ function filterLedger() {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Advanced Cardro Checkout Portal</title>
     <!-- Cardro Inline JS V2 SDK -->
     <script src="https://js.Cardro.co/v2/inline.js"></script>
@@ -5132,6 +5106,7 @@ function filterLedger() {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Advanced Notification Button</title>
     <style>
         :root {
@@ -5659,6 +5634,7 @@ function filterLedger() {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Statement of Account Header</title>
     <style>
         :root {
@@ -5908,6 +5884,7 @@ function filterLedger() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
   <title>Account Portal & Profile Dashboard</title>
   <style>
     * {
@@ -6126,6 +6103,7 @@ function filterLedger() {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
   <title>USDT Subscription, Jigsaw Gate & Activation Portal</title>
   <style>#usdt-license-widget {
       --bg-color: #0f172a;
@@ -7878,6 +7856,7 @@ function filterLedger() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
   <title>APK Modal Downloader</title>
   <style>
     body {
@@ -8800,6 +8779,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
   <title>Movable Black Theme FAB</title>
   <style>
     body {
@@ -9344,6 +9324,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Statement of Account Header - Responsive Dark Theme</title>
     <style>
         :root {
@@ -9478,6 +9459,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
     <title>Savings Goal - Glowing Edge</title>
     <style>
         :root {
@@ -10017,6 +9999,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
   <title>key</title>
   <style>
     :root {
@@ -10686,6 +10669,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
 <title>Account Settings Drawer</title>
 <style>
   body {
