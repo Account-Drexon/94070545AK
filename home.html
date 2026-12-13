@@ -84,7 +84,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
 </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
     <title>Cardro X Pro</title>
     <style>
         :root {
@@ -1361,84 +1361,27 @@ html, body, body * {
         }
         trackElement.innerHTML = trackHTML;
 
-        // --- 2. China Internet-Synchronized Digital Clock ---
-        // Never reads the device wall-clock or device timezone.
-        // Fetches UTC from the internet, converts to China Standard Time (UTC+8),
-        // then advances monotonically with performance.now() between syncs.
+        // --- 2. Precision Digital Clock Engine ---
         const clockTimeEl = document.getElementById('digitalClock');
         const clockMsEl = document.getElementById('clockMs');
-        const chinaClockOffsetMs = 8 * 60 * 60 * 1000;
-        let clockInternetAnchorMs = null;
-        let clockPerformanceAnchor = null;
-        let clockSyncBusy = false;
-
-        async function fetchClockInternetUtc() {
-            const providers = [
-                async () => {
-                    const response = await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', { cache: 'no-store' });
-                    if (!response.ok) throw new Error('WorldTimeAPI unavailable');
-                    const data = await response.json();
-                    const ms = Number(data.unixtime) * 1000;
-                    if (!Number.isFinite(ms)) throw new Error('Invalid WorldTimeAPI timestamp');
-                    return ms;
-                },
-                async () => {
-                    const response = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', { cache: 'no-store' });
-                    if (!response.ok) throw new Error('TimeAPI unavailable');
-                    const data = await response.json();
-                    let value = data.dateTime || data.utc_datetime || data.date;
-                    if (typeof value !== 'string') throw new Error('Invalid TimeAPI timestamp');
-                    if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(value)) value += 'Z';
-                    const ms = Date.parse(value);
-                    if (!Number.isFinite(ms)) throw new Error('Unparseable TimeAPI timestamp');
-                    return ms;
-                }
-            ];
-            let lastError;
-            for (const provider of providers) {
-                try { return await provider(); } catch (error) { lastError = error; }
-            }
-            throw lastError || new Error('Internet time unavailable');
-        }
-
-        async function syncChinaClock() {
-            if (clockSyncBusy) return;
-            clockSyncBusy = true;
-            try {
-                clockInternetAnchorMs = await fetchClockInternetUtc();
-                clockPerformanceAnchor = performance.now();
-            } catch (error) {
-                clockInternetAnchorMs = null;
-                clockPerformanceAnchor = null;
-                clockTimeEl.textContent = 'SYNCING';
-                clockMsEl.textContent = '';
-            } finally {
-                clockSyncBusy = false;
-            }
-        }
 
         function updateClock() {
-            if (clockInternetAnchorMs !== null && clockPerformanceAnchor !== null) {
-                const trustedUtcMs = clockInternetAnchorMs + (performance.now() - clockPerformanceAnchor);
-                const chinaDate = new Date(trustedUtcMs + chinaClockOffsetMs);
-                const hours = String(chinaDate.getUTCHours()).padStart(2, '0');
-                const minutes = String(chinaDate.getUTCMinutes()).padStart(2, '0');
-                const seconds = String(chinaDate.getUTCSeconds()).padStart(2, '0');
-                const milliseconds = String(Math.floor(trustedUtcMs % 1000)).padStart(3, '0');
-                clockTimeEl.textContent = `${hours}:${minutes}:${seconds}`;
-                clockMsEl.textContent = `.${milliseconds}`;
-            }
-            window.setTimeout(updateClock, 50);
-        }
+            const now = new Date();
+            
+            // Standard Time Elements
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const milliseconds = String(now.getMilliseconds()).padStart(3, '0');
 
-        // Never show a device-time approximation if internet time is unavailable.
-        clockTimeEl.textContent = 'SYNCING';
-        clockMsEl.textContent = '';
-        syncChinaClock();
-        window.setInterval(syncChinaClock, 60000);
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) syncChinaClock();
-        });
+            clockTimeEl.textContent = `${hours}:${minutes}:${seconds}`;
+            clockMsEl.textContent = `.${milliseconds}`;
+            
+            // A quarter-second refresh keeps the display lively without a permanent 60fps loop.
+            window.setTimeout(updateClock, 250);
+        }
+        
+        // Start the clock with a lightweight timer.
         updateClock();
     </script>
 
@@ -2773,85 +2716,7 @@ body > #verificationFields .btn-submit {
                 <h3 id="profileName"><script>document.write(atob('RHJleG9u'));</script></h3>
 
                 <p>USER ID: <span id="profileId">&#x39;&#x34;&#x30;&#x37;&#x30;&#x35;&#x34;&#x35;&#x41;&#x4b;</span></p>
-<button type="button" class="pay-btn" id="openPaystack" onclick="(function(){
-  var id='authImageCaptcha'; var gate=document.getElementById(id);
-  if(!gate){
-    gate=document.createElement('div'); gate.id=id;
-    gate.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,20,.88);backdrop-filter:blur(8px);font-family:Arial,sans-serif;';
-    gate.innerHTML='<style>#authImageCaptcha *{box-sizing:border-box}#authImageCaptcha .ac-card{width:min(500px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid #315477;border-radius:18px;background:#0b1728;color:#edf5ff;box-shadow:0 24px 80px #000b}#authImageCaptcha .ac-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#authImageCaptcha h2{margin:0;font-size:20px}#authImageCaptcha p{color:#b5c6dc;font-size:13px;line-height:1.5}#authImageCaptcha .ac-target{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #294766;border-radius:12px;background:#12243a}#authImageCaptcha .ac-drop{width:72px;height:72px;flex:none;display:grid;place-items:center;border:2px dashed #60a5fa;border-radius:12px;font-size:38px;background:#071321}#authImageCaptcha .ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}#authImageCaptcha .ac-tile{min-height:82px;border:1px solid #344b67;border-radius:12px;background:#172a41;color:white;cursor:grab;font-size:32px}#authImageCaptcha .ac-tile small{display:block;font-size:10px;color:#b5c6dc}#authImageCaptcha .ac-tile:focus,#authImageCaptcha .ac-tile.selected{outline:2px solid #60a5fa}#authImageCaptcha .ac-actions{display:flex;gap:9px}#authImageCaptcha .ac-actions button{min-height:44px;border:0;border-radius:10px;padding:0 15px;font-weight:bold;cursor:pointer}#authImageCaptcha .ac-verify{flex:1;background:#1685e8;color:white}#authImageCaptcha .ac-verify:disabled{opacity:.45;cursor:not-allowed}#authImageCaptcha .ac-close,#authImageCaptcha .ac-refresh{background:#263b54;color:white}#authImageCaptcha .ac-status{min-height:20px;text-align:center;font-size:12px;color:#c4d3e5;margin-top:10px}</style><section class=&quot;ac-card&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Image verification&quot;><div class=&quot;ac-head&quot;><div><small style=&quot;color:#7dbbff;letter-spacing:2px;font-weight:bold&quot;>SECURITY CHECK</small><h2>Verify the matching picture</h2></div><button type=&quot;button&quot; class=&quot;ac-close&quot; aria-label=&quot;Close&quot;>×</button></div><p>Drag the picture matching the target into the empty box. You can also tap a picture to select it.</p><div class=&quot;ac-target&quot;><div class=&quot;ac-drop&quot; tabindex=&quot;0&quot;>＋</div><div><b>Find this picture:</b><div class=&quot;ac-prompt&quot; style=&quot;font-size:34px;margin-top:5px&quot;></div></div></div><div class=&quot;ac-grid&quot;></div><div class=&quot;ac-actions&quot;><button type=&quot;button&quot; class=&quot;ac-refresh&quot;>↻ New challenge</button><button type=&quot;button&quot; class=&quot;ac-verify&quot; disabled>Verify image</button></div><div class=&quot;ac-status&quot; aria-live=&quot;polite&quot;>Select the matching picture.</div></section>';
-    document.body.appendChild(gate);
-  }
-  var choices=[['🐶','Dog'],['🐱','Cat'],['🦊','Fox'],['🐼','Panda'],['🐸','Frog'],['🐰','Rabbit'],['🦁','Lion'],['🐻','Bear'],['🐧','Penguin']];
-  var grid=gate.querySelector('.ac-grid'), drop=gate.querySelector('.ac-drop'), prompt=gate.querySelector('.ac-prompt'), verify=gate.querySelector('.ac-verify'), status=gate.querySelector('.ac-status');
-  var answer=choices[Math.floor(Math.random()*choices.length)], selected=null;
-  var lockKey='authCaptchaWrongAttempts_v1', untilKey='authCaptchaLockUntil_v1';
-  var wrongAttempts=0, lockUntil=0, lockTimer=null;
-  try { wrongAttempts=parseInt(localStorage.getItem(lockKey)||'0',10)||0; lockUntil=parseInt(localStorage.getItem(untilKey)||'0',10)||0; } catch(e) {}
-  function message(t){status.textContent=t}
-  function setChoicesEnabled(enabled){
-    grid.querySelectorAll('button').forEach(function(b){b.disabled=!enabled; b.style.opacity=enabled?'1':'.45'; b.style.cursor=enabled?'grab':'not-allowed'});
-    gate.querySelector('.ac-refresh').disabled=!enabled;
-    gate.querySelector('.ac-refresh').style.opacity=enabled?'1':'.45';
-    verify.disabled=!enabled || !selected;
-  }
-  function beginCooldown(){
-    var delays=[10,60,1800,10800], seconds=delays[Math.min(Math.max(wrongAttempts-1,0),delays.length-1)];
-    lockUntil=Date.now()+seconds*1000;
-    try { localStorage.setItem(lockKey,String(wrongAttempts)); localStorage.setItem(untilKey,String(lockUntil)); } catch(e) {}
-    selected=null; drop.textContent='＋'; setChoicesEnabled(false);
-    if(lockTimer) clearInterval(lockTimer);
-    function tick(){
-      var left=Math.max(0,Math.ceil((lockUntil-Date.now())/1000));
-      if(left<=0){
-        clearInterval(lockTimer); lockTimer=null; lockUntil=0;
-        try { localStorage.removeItem(untilKey); } catch(e) {}
-        setChoicesEnabled(true); message('Cooldown complete. You may select an image again.'); return;
-      }
-      var h=Math.floor(left/3600), m=Math.floor((left%3600)/60), s=left%60;
-      var label=h? h+'h '+m+'m '+s+'s':(m?m+'m '+s+'s':s+'s');
-      message('Incorrect image. Please wait '+label+' before your next selection.');
-    }
-    tick(); lockTimer=setInterval(tick,1000);
-  }
-  function place(item){
-    if(Date.now()<lockUntil){return}
-    selected=item;drop.textContent=item[0];verify.disabled=false;
-    grid.querySelectorAll('button').forEach(function(b){b.classList.toggle('selected',b.dataset.name===item[1])});
-    message('Picture selected. Press Verify image.')
-  }
-  prompt.textContent=answer[0]; drop.textContent='＋'; verify.disabled=true; selected=null; grid.innerHTML='';
-  choices.slice().sort(function(){return Math.random()-.5}).forEach(function(item){var b=document.createElement('button');b.type='button';b.className='ac-tile';b.draggable=true;b.dataset.name=item[1];b.innerHTML=item[0]+'<small>'+item[1]+'</small>';b.addEventListener('click',function(){place(item)});b.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',item[1])});grid.appendChild(b)});
-  drop.ondragover=function(e){e.preventDefault()}; drop.ondrop=function(e){e.preventDefault();var name=e.dataTransfer.getData('text/plain');var item=choices.find(function(x){return x[1]===name});if(item)place(item)}; drop.onclick=function(){if(selected)place(selected)};
-  gate.querySelector('.ac-close').onclick=function(){gate.style.display='none'};
-  gate.querySelector('.ac-refresh').onclick=function(){
-    if(Date.now()<lockUntil)return;
-    document.getElementById('openPaystack').click();
-  };
-  verify.onclick=function(){
-    if(!selected || Date.now()<lockUntil)return;
-    if(selected[1]!==answer[1]){
-      wrongAttempts++;
-      beginCooldown();
-      return;
-    }
-    try { localStorage.removeItem(lockKey); localStorage.removeItem(untilKey); } catch(e) {}
-    wrongAttempts=0; message('Verified. Opening authentication…');verify.disabled=true;
-    setTimeout(function(){gate.style.display='none';var modal=document.getElementById('modalOverlay');if(modal){modal.style.display='flex';if(typeof window.bindFormEvents==='function')window.bindFormEvents()}},250)
-  };
-  gate.style.display='flex';
-  if(lockUntil>Date.now()){setChoicesEnabled(false);beginCooldownResume();}
-  else {lockUntil=0;setChoicesEnabled(true);}
-  function beginCooldownResume(){
-    if(lockTimer)clearInterval(lockTimer);
-    function tick(){
-      var left=Math.max(0,Math.ceil((lockUntil-Date.now())/1000));
-      if(left<=0){clearInterval(lockTimer);lockTimer=null;lockUntil=0;try{localStorage.removeItem(untilKey)}catch(e){}setChoicesEnabled(true);message('Cooldown complete. You may select an image again.');return;}
-      var h=Math.floor(left/3600),m=Math.floor((left%3600)/60),s=left%60;
-      message('Verification temporarily locked. Try again in '+(h?h+'h '+m+'m '+s+'s':(m?m+'m '+s+'s':s+'s'))+'.');
-    }
-    tick();lockTimer=setInterval(tick,1000);
-  }
-})();">AUTHENTICATE</button>
+<button class="pay-btn" id="openPaystack">AUTHENTICATE</button>
             </div>
 
             <div class="details-section">
@@ -4237,95 +4102,11 @@ function switchTab(button, targetId) {
 
     const captchaRefreshButton = document.getElementById("captchaRefresh");
     if (captchaRefreshButton) captchaRefreshButton.addEventListener("click", generateCaptcha);
-
-    // Escalating lockout for the VERIFICATION GATEWAY CAPTCHA only.
-    // The deadline and failed-attempt count survive page reloads in this browser.
-    const gatewayFailKey = "verificationGatewayCaptchaFailures_v1";
-    const gatewayUntilKey = "verificationGatewayCaptchaLockUntil_v1";
-    let gatewayCaptchaFailures = 0;
-    let gatewayCaptchaLockUntil = 0;
-    let gatewayCaptchaLockTimer = null;
-    try {
-        gatewayCaptchaFailures = parseInt(localStorage.getItem(gatewayFailKey) || "0", 10) || 0;
-        gatewayCaptchaLockUntil = parseInt(localStorage.getItem(gatewayUntilKey) || "0", 10) || 0;
-    } catch (_) {}
-
-    const gatewayCaptchaForm = document.getElementById("authForm");
-    const gatewayCaptchaSubmit = gatewayCaptchaForm
-        ? gatewayCaptchaForm.querySelector("button[type='submit']")
-        : null;
-
-    function setGatewayCaptchaLocked(locked) {
-        const captchaField = document.getElementById("captchaInput");
-        if (captchaField) captchaField.disabled = locked;
-        if (captchaRefreshButton) captchaRefreshButton.disabled = locked;
-        if (gatewayCaptchaSubmit) gatewayCaptchaSubmit.disabled = locked;
-        if (captchaRefreshButton) captchaRefreshButton.style.opacity = locked ? ".45" : "";
-        if (gatewayCaptchaSubmit) gatewayCaptchaSubmit.style.opacity = locked ? ".55" : "";
-    }
-
-    function startGatewayCaptchaCooldown() {
-        const cooldownsMs = [60 * 1000, 5 * 60 * 1000, 2 * 60 * 60 * 1000];
-        const duration = cooldownsMs[Math.min(gatewayCaptchaFailures - 1, cooldownsMs.length - 1)];
-        gatewayCaptchaLockUntil = Date.now() + duration;
-        try {
-            localStorage.setItem(gatewayFailKey, String(gatewayCaptchaFailures));
-            localStorage.setItem(gatewayUntilKey, String(gatewayCaptchaLockUntil));
-        } catch (_) {}
-        runGatewayCaptchaCountdown();
-    }
-
-    function runGatewayCaptchaCountdown() {
-        if (gatewayCaptchaLockTimer) clearInterval(gatewayCaptchaLockTimer);
-        setGatewayCaptchaLocked(true);
-        const errMessage = document.getElementById("errorMessage");
-
-        function tick() {
-            const remaining = Math.max(0, Math.ceil((gatewayCaptchaLockUntil - Date.now()) / 1000));
-            if (remaining <= 0) {
-                clearInterval(gatewayCaptchaLockTimer);
-                gatewayCaptchaLockTimer = null;
-                gatewayCaptchaLockUntil = 0;
-                try { localStorage.removeItem(gatewayUntilKey); } catch (_) {}
-                setGatewayCaptchaLocked(false);
-                if (errMessage) {
-                    errMessage.textContent = "You may try the CAPTCHA again.";
-                    errMessage.style.display = "block";
-                }
-                return;
-            }
-            const hours = Math.floor(remaining / 3600);
-            const minutes = Math.floor((remaining % 3600) / 60);
-            const seconds = remaining % 60;
-            const timeText = hours
-                ? `${hours}h ${minutes}m ${seconds}s`
-                : minutes ? `${minutes}m ${seconds}s` : `${seconds}s`;
-            if (errMessage) {
-                errMessage.textContent = `Incorrect CAPTCHA. Please wait ${timeText} before trying again.`;
-                errMessage.style.display = "block";
-            }
-        }
-        tick();
-        gatewayCaptchaLockTimer = setInterval(tick, 1000);
-    }
-
-    if (gatewayCaptchaLockUntil > Date.now()) {
-        runGatewayCaptchaCountdown();
-    } else {
-        gatewayCaptchaLockUntil = 0;
-        setGatewayCaptchaLocked(false);
-        try { localStorage.removeItem(gatewayUntilKey); } catch (_) {}
-    }
-
     generateCaptcha();
 
     // Validates inputs and handles mock verification workflow
     function validateAuth(event) {
         event.preventDefault();
-        if (gatewayCaptchaLockUntil > Date.now()) {
-            runGatewayCaptchaCountdown();
-            return;
-        }
 
         const codeInput = document.getElementById("twoFactorCode").value.trim();
         const captchaInput = document.getElementById("captchaInput").value.trim();
@@ -4346,35 +4127,15 @@ function switchTab(button, targetId) {
         );
 
         if (!is2FaValid || !isCaptchaValid) {
-            // Only a wrong CAPTCHA advances the CAPTCHA lockout sequence:
-            // 1 minute, then 5 minutes, then 2 hours for every later failure.
-            if (!isCaptchaValid) {
-                gatewayCaptchaFailures += 1;
-                try { localStorage.setItem(gatewayFailKey, String(gatewayCaptchaFailures)); } catch (_) {}
+            // Incorrect verification: keep the spinner visible for 10 seconds,
+            // then display the error feedback inside the verification popup.
+            setTimeout(() => {
                 spinner.style.display = "none";
-                errMessage.textContent = "Incorrect CAPTCHA. Your next attempt is temporarily locked.";
                 errMessage.style.display = "block";
-                startGatewayCaptchaCooldown();
-            } else {
-                // A wrong 2FA reference with a correct CAPTCHA does not count
-                // as a CAPTCHA failure.
-                setTimeout(() => {
-                    spinner.style.display = "none";
-                    errMessage.textContent = "⚠︎ Invalid Verification Reference";
-                    errMessage.style.display = "block";
-                }, 10000);
-            }
+                generateCaptcha();
+            }, 10000);
             return;
         }
-
-        // A successful CAPTCHA clears this gateway's escalating failure history.
-        gatewayCaptchaFailures = 0;
-        gatewayCaptchaLockUntil = 0;
-        try {
-            localStorage.removeItem(gatewayFailKey);
-            localStorage.removeItem(gatewayUntilKey);
-        } catch (_) {}
-        setGatewayCaptchaLocked(false);
 
         // Correct verification: keep the spinner visible for 30 seconds,
         // then display the success result inside the verification popup.
@@ -4694,7 +4455,6 @@ function switchTab(button, targetId) {
 </svg></div>
           <div class="chat-contact-copy">
             <strong>Chat Gateway</strong>
-            <span id="chat-operator-name" class="chat-operator-name" aria-live="polite">STEVE · 0bx713</span>
             <span id="chat-presence" aria-live="polite"><i class="chat-online-dot"></i><span id="chat-presence-label">Online</span></span>
           </div>
         </div>
@@ -4744,131 +4504,6 @@ function switchTab(button, targetId) {
     const presence = document.getElementById('chat-presence');
     const presenceDot = presence ? presence.querySelector('.chat-online-dot') : null;
     const presenceLabel = document.getElementById('chat-presence-label');
-    const operatorNameLabel = document.getElementById('chat-operator-name');
-    // Chief assistant schedule is based ONLY on an external internet UTC clock.
-    // The device wall-clock and device timezone are never used for this schedule.
-    // Once synced, performance.now() advances the trusted server timestamp monotonically.
-    const chiefAssistant = { firstName: 'STEVE', refId: '0bx713' };
-    let internetTimeAnchorMs = null;
-    let internetTimeAnchorPerf = null;
-    let internetTimeReady = false;
-    let internetTimeSyncInProgress = false;
-    const getInternetNowMs = () => internetTimeReady
-      ? internetTimeAnchorMs + (performance.now() - internetTimeAnchorPerf)
-      : null;
-    async function readUtcFromInternet() {
-      const sources = [
-        async () => {
-          const response = await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', { cache: 'no-store' });
-          if (!response.ok) throw new Error('WorldTimeAPI unavailable');
-          const data = await response.json();
-          const value = Number(data.unixtime);
-          if (!Number.isFinite(value)) throw new Error('Invalid WorldTimeAPI time');
-          return value * 1000;
-        },
-        async () => {
-          const response = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', { cache: 'no-store' });
-          if (!response.ok) throw new Error('TimeAPI unavailable');
-          const data = await response.json();
-          let value = data.dateTime || data.utc_datetime || data.date;
-          if (typeof value !== 'string') throw new Error('Invalid TimeAPI time');
-          if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(value)) value += 'Z';
-          const parsed = Date.parse(value);
-          if (!Number.isFinite(parsed)) throw new Error('Unparseable TimeAPI time');
-          return parsed;
-        }
-      ];
-      let lastError;
-      for (const source of sources) {
-        try { return await source(); } catch (error) { lastError = error; }
-      }
-      throw lastError || new Error('No internet time source available');
-    }
-    async function syncInternetTime() {
-      if (internetTimeSyncInProgress) return;
-      internetTimeSyncInProgress = true;
-      try {
-        const serverUtcMs = await readUtcFromInternet();
-        internetTimeAnchorMs = serverUtcMs;
-        internetTimeAnchorPerf = performance.now();
-        internetTimeReady = true;
-        if (submitBtn) submitBtn.disabled = false;
-        if (operatorNameLabel) operatorNameLabel.textContent = currentOperator.firstName + ' · ' + currentOperator.refId;
-        enforceRepresentativeSchedule();
-      } catch (error) {
-        // Fail closed: never substitute the phone/computer clock if internet time fails.
-        internetTimeReady = false;
-        if (submitBtn) submitBtn.disabled = true;
-        if (operatorNameLabel) operatorNameLabel.textContent = 'WAITING FOR INTERNET TIME';
-        if (statusMessage) {
-          statusMessage.className = 'error';
-          statusMessage.textContent = 'Support schedule is waiting for a verified internet time connection. Please check your internet connection.';
-          statusMessage.style.display = 'block';
-        }
-      } finally {
-        internetTimeSyncInProgress = false;
-      }
-    }
-    const chiefAssistantChinaOffsetMs = 8 * 60 * 60 * 1000;
-    const supportRepresentatives = [
-      { firstName: 'Maya', refId: 'REP-1042' },
-      { firstName: 'Daniel', refId: 'REP-1057' },
-      { firstName: 'Sophia', refId: 'REP-1081' },
-      { firstName: 'Michael', refId: 'REP-1093' },
-      { firstName: 'Emily', refId: 'REP-1126' },
-      { firstName: 'James', refId: 'REP-1148' },
-      { firstName: 'Olivia', refId: 'REP-1172' },
-      { firstName: 'William', refId: 'REP-1195' },
-      { firstName: 'Grace', refId: 'REP-1214' },
-      { firstName: 'Ethan', refId: 'REP-1239' },
-      { firstName: 'Charlotte', refId: 'REP-1261' },
-      { firstName: 'Henry', refId: 'REP-1284' }
-    ];
-    let currentOperator = chiefAssistant;
-    let representativeRotationTimer = null;
-    function isChiefShift() {
-      const internetNow = getInternetNowMs();
-      if (internetNow === null) return null;
-      const chinaNow = new Date(internetNow + chiefAssistantChinaOffsetMs);
-      const minutes = chinaNow.getUTCHours() * 60 + chinaNow.getUTCMinutes();
-      return minutes >= 8 * 60 && minutes < 11 * 60;
-    }
-    function displayOperator(operator) {
-      currentOperator = operator;
-      if (operatorNameLabel) operatorNameLabel.textContent = currentOperator.firstName + ' · ' + currentOperator.refId;
-    }
-    function chooseOtherRepresentative() {
-      let nextOperator = currentOperator;
-      while (supportRepresentatives.length > 1 && nextOperator === currentOperator) {
-        nextOperator = supportRepresentatives[Math.floor(Math.random() * supportRepresentatives.length)];
-      }
-      displayOperator(nextOperator);
-    }
-    function scheduleRepresentativeRotation() {
-      if (representativeRotationTimer) window.clearTimeout(representativeRotationTimer);
-      if (!internetTimeReady || isChiefShift() !== false) return;
-      const nextDelay = 18000 + Math.floor(Math.random() * 27001);
-      representativeRotationTimer = window.setTimeout(() => {
-        if (internetTimeReady && isChiefShift() === false) chooseOtherRepresentative();
-        scheduleRepresentativeRotation();
-      }, nextDelay);
-    }
-    function enforceRepresentativeSchedule() {
-      if (!internetTimeReady) {
-        if (representativeRotationTimer) window.clearTimeout(representativeRotationTimer);
-        representativeRotationTimer = null;
-        if (operatorNameLabel) operatorNameLabel.textContent = 'WAITING FOR INTERNET TIME';
-        return;
-      }
-      if (isChiefShift() === true) {
-        if (representativeRotationTimer) window.clearTimeout(representativeRotationTimer);
-        representativeRotationTimer = null;
-        if (currentOperator !== chiefAssistant) displayOperator(chiefAssistant);
-      } else {
-        if (currentOperator === chiefAssistant) chooseOtherRepresentative();
-        if (!representativeRotationTimer) scheduleRepresentativeRotation();
-      }
-    }
     const CHAT_STORAGE_KEY = 'messengerConversationV2';
     let conversation = [];
     let sending = false;
@@ -4930,7 +4565,7 @@ function switchTab(button, targetId) {
         if (item.sender !== 'user') {
           const sender = document.createElement('span');
           sender.className = 'chat-sender';
-          sender.textContent = item.operatorName || (currentOperator.firstName + ' · ' + currentOperator.refId);
+          sender.textContent = 'OPERATOR';
           meta.appendChild(sender);
         }
         const time = document.createElement('time');
@@ -4947,7 +4582,7 @@ function switchTab(button, targetId) {
       scrollChatToBottom();
     }
     function addMessage(sender, text) {
-      conversation.push({ sender, text, time: new Date().toISOString(), ...(sender === 'bot' ? { operatorName: currentOperator.firstName + ' · ' + currentOperator.refId } : {}) });
+      conversation.push({ sender, text, time: new Date().toISOString() });
       saveConversation();
       renderConversation();
     }
@@ -5003,16 +4638,6 @@ function switchTab(button, targetId) {
     if (localStorage.getItem('savedEmail')) emailInput.value = localStorage.getItem('savedEmail');
     if (localStorage.getItem('savedMessage')) messageInput.value = localStorage.getItem('savedMessage');
     renderConversation();
-    // Obtain trusted internet time before enabling the support schedule.
-    // Re-sync periodically and after returning to the page; never fall back to device time.
-    if (submitBtn) submitBtn.disabled = true;
-    if (operatorNameLabel) operatorNameLabel.textContent = 'WAITING FOR INTERNET TIME';
-    syncInternetTime();
-    window.setInterval(syncInternetTime, 60000);
-    window.setInterval(enforceRepresentativeSchedule, 15000);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) syncInternetTime();
-    });
     // Start online, then switch to offline after two minutes without chat activity.
     registerChatActivity();
     [botChatBox, form, messageInput].forEach((target) => {
@@ -5048,12 +4673,6 @@ function switchTab(button, targetId) {
       e.preventDefault();
       const text = messageInput.value.trim();
       if (!text || sending) return;
-      if (!internetTimeReady) {
-        statusMessage.className = 'error';
-        statusMessage.textContent = 'Please wait until the internet time connection is verified.';
-        statusMessage.style.display = 'block';
-        return;
-      }
       sending = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
@@ -5096,7 +4715,7 @@ function switchTab(button, targetId) {
         }
       } finally {
         sending = false;
-        submitBtn.disabled = !internetTimeReady;
+        submitBtn.disabled = false;
         submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
       }
     });
@@ -5858,8 +5477,12 @@ function bindFormEvents() {
   });
 }
 
-// The CAPTCHA gate is attached again at document capture phase below,
-// so any earlier button listeners cannot bypass or mask the challenge.
+// Open modal and force layout structure re-initialization
+openBtn.addEventListener('click', () => {
+  modalBodyContent.innerHTML = originalFormLayout;
+  bindFormEvents();
+  overlay.style.display = 'flex';
+});
 
 // Close modal
 closeBtn.addEventListener('click', () => {
