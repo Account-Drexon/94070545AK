@@ -14834,3 +14834,19 @@ body.dark-mode #super-overlay-container .profile-card .profile-details-launcher 
  document.addEventListener('click',function(e){var p=document.getElementById('walletCardPopup');if(p&&e.target===p)window.closeWalletCardPopup();},true);
 })();
 </script>
+
+<style id="cardro-match-wallet-desktop-layout-final">
+/* Match the wallet page desktop canvas; preserve pinch zoom controls. */
+html, body {
+  min-width: 1280px !important;
+  max-width: none !important;
+  width: auto !important;
+  overflow-x: visible !important;
+}
+html {
+  min-width: 1280px !important;
+}
+body {
+  min-width: 1280px !important;
+}
+</style>
