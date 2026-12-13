@@ -1131,7 +1131,7 @@ form input,
             /* Fixed desktop viewport for the authenticated page.
                No automatic zoom: only the user's browser zoom can change scale. */
             const viewport = document.getElementById("cardro-desktop-viewport");
-            if (viewport) viewport.setAttribute("content", "width=1024, initial-scale=1, user-scalable=yes");
+            if (viewport) viewport.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover");
             document.documentElement.classList.remove("cardro-desktop-mode");
         }
 
@@ -14843,27 +14843,24 @@ body.dark-mode #super-overlay-container .profile-card .profile-details-launcher 
      }
     } catch(storageError) {}
     html=html.replace('</body>', '<script>document.documentElement.classList.add("wallet-card-embed-mode");<\/script>
-<style id="account-fixed-desktop-canvas">
-/* Authenticated page: fixed desktop canvas. It does not fluidly resize or
-   auto-fit the browser window. Browser zoom remains under user control. */
-html.account-session-valid {
-  width: 1024px !important;
-  min-width: 1024px !important;
-  max-width: none !important;
-  overflow-x: auto !important;
+
+
+<style id="account-inapp-viewport-stability">
+/* Authenticated page follows the app's actual viewport at 100% initial scale.
+   It remains stationary unless the user manually zooms or scrolls. */
+html.account-session-valid,
+html.account-session-valid body {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 html.account-session-valid body {
-  width: 1024px !important;
-  min-width: 1024px !important;
-  max-width: none !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  overflow-x: visible !important;
+  overflow-x: hidden !important;
 }
 html.account-session-valid #main-content {
   width: 100% !important;
-  min-width: 1024px !important;
-  max-width: none !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 </style>
 </body>');
