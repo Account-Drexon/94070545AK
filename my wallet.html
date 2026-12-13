@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" id="cardro-desktop-viewport">
+<meta name="viewport" content="width=1280, initial-scale=1, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
 <script id="cardro-force-desktop-mode">
 (function () {
   var DESIGN_WIDTH = 1280;
@@ -18,9 +18,7 @@
     meta.setAttribute('content',
       'width=' + DESIGN_WIDTH +
       ', initial-scale=' + scale.toFixed(4) +
-      ', maximum-scale=' + scale.toFixed(4) +
-      ', minimum-scale=' + scale.toFixed(4) +
-      ', user-scalable=no, viewport-fit=cover');
+      ', user-scalable=yes, viewport-fit=cover');
     document.documentElement.classList.add('cardro-desktop-mode');
   }
   applyDesktopViewport();
