@@ -2273,7 +2273,7 @@ body {
     <div class="wallet-pref-row"><div><strong>Mask sensitive information</strong><small>Blur the address and seed phrase when the wallet opens.</small></div><label class="wallet-pref-switch"><input id="prefMaskSensitive" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Auto-hide revealed details</strong><small>Hide sensitive details again after the selected time.</small></div><select id="prefAutoHide"><option value="0">Never (until closed)</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></div>
     <div class="wallet-pref-row"><div><strong>Confirm before copying</strong><small>Ask before copying address or seed phrase.</small></div><label class="wallet-pref-switch"><input id="prefConfirmCopy" type="checkbox"><span></span></label></div>
-    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option><option>Ethereum Sepolia (testnet)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Ethereum Sepolia (testnet)</option><option>Tether (TRC-20)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
     <div class="wallet-pref-row"><div><strong>Currency display</strong><small>Preferred currency label (no live conversion).</small></div><select id="prefCurrency"><option value="USDT">USDT (₮)</option><option value="USD">USD ($)</option></select></div>
     <div class="wallet-pref-row"><div><strong>Reduce animations</strong><small>Use less motion for transitions.</small></div><label class="wallet-pref-switch"><input id="prefReduceMotion" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Copy feedback</strong><small>Show a brief copied confirmation.</small></div><label class="wallet-pref-switch"><input id="prefCopyFeedback" type="checkbox"><span></span></label></div>
@@ -2303,7 +2303,7 @@ body {
  const prefsOverlay=document.getElementById('walletPreferencesOverlay'), infoOverlay=document.getElementById('walletInfoOverlay');
  const openPrefs=document.getElementById('walletPreferencesOpen'), closePrefs=document.getElementById('walletPreferencesClose');
  const ids=['prefMaskSensitive','prefAutoHide','prefConfirmCopy','prefNetwork','prefCurrency','prefReduceMotion','prefCopyFeedback','prefIdleLock','prefBlurOnHidden','prefCompactPanel'];
- const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Tether (TRC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
+ const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Ethereum (ERC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
  let hideTimer=null, idleLockTimer=null;
  function getPrefs(){try{return {...defaults,...JSON.parse(localStorage.getItem('walletPreferences')||'{}')}}catch(e){return {...defaults}}}
  function loadPrefs(){const p=getPrefs();ids.forEach(id=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=!!p[id];else el.value=p[id]??defaults[id]}})}
