@@ -2303,7 +2303,7 @@ body {
  const prefsOverlay=document.getElementById('walletPreferencesOverlay'), infoOverlay=document.getElementById('walletInfoOverlay');
  const openPrefs=document.getElementById('walletPreferencesOpen'), closePrefs=document.getElementById('walletPreferencesClose');
  const ids=['prefMaskSensitive','prefAutoHide','prefConfirmCopy','prefNetwork','prefCurrency','prefReduceMotion','prefCopyFeedback','prefIdleLock','prefBlurOnHidden','prefCompactPanel'];
- const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Ethereum (ERC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
+ const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Tether (TRC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
  let hideTimer=null, idleLockTimer=null;
  function getPrefs(){try{return {...defaults,...JSON.parse(localStorage.getItem('walletPreferences')||'{}')}}catch(e){return {...defaults}}}
  function loadPrefs(){const p=getPrefs();ids.forEach(id=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=!!p[id];else el.value=p[id]??defaults[id]}})}
