@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" style="background:#000000; color-scheme:dark;">
 <head>
+<meta name="viewport" content="width=1024, user-scalable=yes">
 <script id="cardro-session-gate">
 (function () {
   var key = 'cardro_login_started_at';
@@ -84,8 +85,7 @@ html body > * { transition: filter .55s ease, opacity .55s ease; }
 </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
-    <title>Cardro X Pro</title>
+<title>Cardro X Pro</title>
     <style>
         :root {
             --bg-color: #0a0a0c;
@@ -1291,6 +1291,32 @@ html, body, body * {
 }
 </style>
 
+
+<style id="password-no-auto-zoom">
+/* Keep password entry at a stable size so focusing/typing never triggers mobile auto-zoom. */
+input[type="password"], input[type="password"]:focus {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  transform: none;
+}
+</style>
+
+<style id="login-input-no-auto-zoom">
+/* Prevent automatic mobile zoom when entering login credentials; manual zoom remains available. */
+input[type="password"],
+form input,
+.auth-input-group input,
+.auth-input input,
+.input-wrap input,
+.field input,
+.login-card input,
+.login-form input {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+</style>
 </head>
 <body>
 

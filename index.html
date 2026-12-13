@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="viewport" content="width=1024, user-scalable=yes">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024, initial-scale=1.0, viewport-fit=cover">
-    <title>Cardro Account Login | Account Dashboard</title>
+<title>Cardro Account Login | Account Dashboard</title>
     <style>
         :root {
             --bg-color: #05050a;
@@ -1057,15 +1057,62 @@
         }
 
     </style>
-</head>
-<body>
 
+<style id="password-no-auto-zoom">
+/* Keep password entry at a stable size so focusing/typing never triggers mobile auto-zoom. */
+input[type="password"], input[type="password"]:focus {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  transform: none;
+}
+</style>
+
+<style id="login-input-no-auto-zoom">
+/* Prevent automatic mobile zoom when entering login credentials; manual zoom remains available. */
+input[type="password"],
+form input,
+.auth-input-group input,
+.auth-input input,
+.input-wrap input,
+.field input,
+.login-card input,
+.login-form input {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+</style>
+
+<style id="login-card-collapse-control">
+#login-card-toggle {
+  position: relative; z-index: 2; display: inline-flex; align-items: center;
+  justify-content: center; min-width: 168px; min-height: 48px; margin: auto;
+  padding: 13px 24px; border: 1px solid rgba(105,195,255,.55);
+  border-radius: 14px; color: #eef8ff; background: linear-gradient(135deg,#1764bd,#123c80);
+  box-shadow: 0 8px 26px rgba(28,119,220,.28);
+  font: 700 13px/1.2 var(--font-sans); letter-spacing: .8px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#login-card-toggle:active { transform: scale(.97); }
+.login-container.login-card-collapsed { display: none !important; }
+body.login-card-closed { display:flex; flex-direction:column; justify-content:center; align-items:center; }
+body.login-card-open #login-card-toggle {
+  position:fixed; top:14px; right:14px; min-width:42px; min-height:42px;
+  padding:9px 13px; border-radius:12px; font-size:11px;
+}
+</style>
+
+</head>
+<body class="login-card-closed">
+
+    <button type="button" id="login-card-toggle" aria-controls="loginCard" aria-expanded="false">OPEN LOGIN</button>
     <div class="matrix-bg"></div>
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
 
     <!-- Added transform and transform-origin to cleanly scale down the interface -->
-    <div class="login-container">
+    <div class="login-container login-card-collapsed" id="loginCard">
         
         <!-- Re-configured security badge to double as network indicator -->
         <div class="security-badge online" id="networkBadge">
@@ -1370,6 +1417,24 @@ function validateAndRedirect(inputId, inputPassword) {
         }
     });
 
+</script>
+
+
+<script id="login-card-collapse-behavior">
+(() => {
+  const button=document.getElementById('login-card-toggle');
+  const card=document.getElementById('loginCard');
+  if(!button||!card)return;
+  button.addEventListener('click',()=>{
+    const opening=card.classList.contains('login-card-collapsed');
+    card.classList.toggle('login-card-collapsed',!opening);
+    document.body.classList.toggle('login-card-closed',!opening);
+    document.body.classList.toggle('login-card-open',opening);
+    button.setAttribute('aria-expanded',String(opening));
+    button.textContent=opening?'CLOSE':'OPEN LOGIN';
+    if(opening) window.setTimeout(()=>document.getElementById('userId')?.focus({preventScroll:true}),180);
+  });
+})();
 </script>
 
 </body>
