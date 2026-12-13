@@ -26,7 +26,7 @@
     if (unlocked) {
       /* Authenticated page: use the same fixed desktop viewport as my account.html.
          Do not apply an automatic scale; keep browser zoom under user control. */
-      meta.setAttribute('content', 'width=1024, user-scalable=yes');
+      meta.setAttribute('content', 'width=1024, initial-scale=1, user-scalable=yes');
       document.documentElement.classList.remove('cardro-desktop-mode');
     } else {
       var screenWidth = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
@@ -1131,7 +1131,7 @@ form input,
             /* Fixed desktop viewport for the authenticated page.
                No automatic zoom: only the user's browser zoom can change scale. */
             const viewport = document.getElementById("cardro-desktop-viewport");
-            if (viewport) viewport.setAttribute("content", "width=1024, user-scalable=yes");
+            if (viewport) viewport.setAttribute("content", "width=1024, initial-scale=1, user-scalable=yes");
             document.documentElement.classList.remove("cardro-desktop-mode");
         }
 
@@ -14842,7 +14842,31 @@ body.dark-mode #super-overlay-container .profile-card .profile-details-launcher 
        'const actualBalance = '+JSON.stringify(latestBalance)+';');
      }
     } catch(storageError) {}
-    html=html.replace('</body>', '<script>document.documentElement.classList.add("wallet-card-embed-mode");<\/script></body>');
+    html=html.replace('</body>', '<script>document.documentElement.classList.add("wallet-card-embed-mode");<\/script>
+<style id="account-fixed-desktop-canvas">
+/* Authenticated page: fixed desktop canvas. It does not fluidly resize or
+   auto-fit the browser window. Browser zoom remains under user control. */
+html.account-session-valid {
+  width: 1024px !important;
+  min-width: 1024px !important;
+  max-width: none !important;
+  overflow-x: auto !important;
+}
+html.account-session-valid body {
+  width: 1024px !important;
+  min-width: 1024px !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-x: visible !important;
+}
+html.account-session-valid #main-content {
+  width: 100% !important;
+  min-width: 1024px !important;
+  max-width: none !important;
+}
+</style>
+</body>');
     frame.srcdoc=html;
    }
   }catch(error){console.error('Unable to load the master wallet source',error);}
