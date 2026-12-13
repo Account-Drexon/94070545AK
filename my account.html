@@ -5,7 +5,7 @@
 <script id="cardro-force-desktop-mode">
 (function () {
   var DESIGN_WIDTH = 1280;
-  function setDesktopViewport() {
+  function getMeta() {
     var meta = document.getElementById('cardro-desktop-viewport');
     if (!meta) {
       meta = document.createElement('meta');
@@ -13,30 +13,38 @@
       meta.name = 'viewport';
       (document.head || document.documentElement).appendChild(meta);
     }
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
-    var scale = Math.min(1, Math.max(0.1, screenWidth / DESIGN_WIDTH));
-    meta.setAttribute('content', 'width=' + DESIGN_WIDTH + ', initial-scale=' + scale.toFixed(4) + ', user-scalable=yes, viewport-fit=cover');
-    document.documentElement.classList.add('cardro-desktop-mode');
-    document.documentElement.classList.remove('account-session-valid');
+    return meta;
   }
-  window.applyAccountDesktopFit = function () {
-    /* Keep the authenticated page in the same fixed-width desktop layout as
-       the login page. No CSS zoom and no mobile-responsive viewport. */
-    setDesktopViewport();
-    document.documentElement.classList.add('account-session-valid');
-    document.documentElement.classList.add('cardro-desktop-mode');
-  };
-  window.clearAccountDesktopFit = function () {};
-  setDesktopViewport();
-  window.addEventListener('resize', setDesktopViewport, { passive: true });
+  function viewportScale() {
+    var width = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
+    return Math.min(1, Math.max(0.1, width / DESIGN_WIDTH));
+  }
+  function applyDesktopViewport(unlocked) {
+    var meta = getMeta();
+    var scale = viewportScale();
+    meta.setAttribute('content', 'width=' + DESIGN_WIDTH + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.1, maximum-scale=5, user-scalable=yes, viewport-fit=cover');
+    var root = document.documentElement;
+    root.classList.add('cardro-desktop-mode');
+    if (unlocked) root.classList.add('account-session-valid');
+    else root.classList.remove('account-session-valid');
+  }
+  function sessionIsUnlocked() {
+    try {
+      var t = Number(sessionStorage.getItem('accountOverviewUnlockedAt'));
+      return Number.isFinite(t) && t > 0 && (Date.now() - t) < 600000;
+    } catch (e) { return false; }
+  }
+  window.applyAccountDesktopFit = function () { applyDesktopViewport(true); };
+  window.clearAccountDesktopFit = function () { applyDesktopViewport(false); };
+  applyDesktopViewport(sessionIsUnlocked());
   window.addEventListener('orientationchange', function () {
-    window.setTimeout(setDesktopViewport, 180);
+    window.setTimeout(function () { applyDesktopViewport(sessionIsUnlocked()); }, 250);
   }, { passive: true });
 })();
 </script>
 <style id="cardro-force-desktop-layout">
 html.cardro-desktop-mode { min-width: 1280px !important; }
-html.cardro-desktop-mode body { min-width: 1280px !important; }
+body { min-width: 1280px !important; }
 </style>
 
 <style id="account-login-prepaint-visibility">
@@ -761,8 +769,6 @@ form input,
 })();
 </script>
 
-
-
 </body>
 
 <style id="three-action-controls-container-alignment">
@@ -1117,17 +1123,6 @@ form input,
             const mainContent = document.getElementById("main-content");
             if (overlay) overlay.style.display = "none";
             if (mainContent) mainContent.style.display = "block";
-            document.documentElement.classList.add("account-session-valid");
-            if (typeof window.applyAccountDesktopFit === "function") {
-                requestAnimationFrame(function () { window.applyAccountDesktopFit(); });
-            }
-
-            /* Keep the authenticated page in the fixed desktop layout used by
-               the login page. Do not switch to the phone-responsive viewport. */
-            document.documentElement.classList.add("cardro-desktop-mode");
-            if (typeof window.applyAccountDesktopFit === "function") {
-                requestAnimationFrame(function () { window.applyAccountDesktopFit(); });
-            }
         }
 
         function logoutAccount() {
@@ -1148,16 +1143,6 @@ form input,
             if (mainContent) mainContent.style.display = "none";
             if (overlay) overlay.style.display = "flex";
             document.documentElement.classList.remove("account-session-valid");
-            if (typeof window.clearAccountDesktopFit === "function") window.clearAccountDesktopFit();
-            /* Restore the original login viewport without changing its layout. */
-            const viewport = document.getElementById("cardro-desktop-viewport");
-            if (viewport) {
-                const designWidth = 1280;
-                const screenWidth = (window.screen && window.screen.width) || window.innerWidth || designWidth;
-                const scale = Math.min(1, Math.max(0.1, screenWidth / designWidth));
-                viewport.setAttribute("content", "width=1280, initial-scale=" + scale.toFixed(4) + ", user-scalable=yes, viewport-fit=cover");
-            }
-            document.documentElement.classList.add("cardro-desktop-mode");
             const passwordInput = document.getElementById("password-input");
             if (passwordInput) passwordInput.value = "";
         }
@@ -14838,17 +14823,7 @@ body.dark-mode #super-overlay-container .profile-card .profile-details-launcher 
        'const actualBalance = '+JSON.stringify(latestBalance)+';');
      }
     } catch(storageError) {}
-    html=html.replace('</body>', '<script>document.documentElement.classList.add("wallet-card-embed-mode");<\/script>
-
-
-<style id="account-inapp-viewport-stability">
-/* Keep the original desktop canvas dimensions. JavaScript applies a proportional
-   fit to the app viewport only while the account page is unlocked. */
-html.account-session-valid { overflow-x: hidden !important; }
-html.account-session-valid body { overflow-x: hidden !important; }
-html.account-session-valid #main-content { width: 1280px !important; max-width: none !important; }
-</style>
-</body>');
+    html=html.replace('</body>', '<script>document.documentElement.classList.add("wallet-card-embed-mode");<\/script></body>');
     frame.srcdoc=html;
    }
   }catch(error){console.error('Unable to load the master wallet source',error);}
@@ -14869,3 +14844,24 @@ html.account-session-valid #main-content { width: 1280px !important; max-width: 
  document.addEventListener('click',function(e){var p=document.getElementById('walletCardPopup');if(p&&e.target===p)window.closeWalletCardPopup();},true);
 })();
 </script>
+
+<style id="cardro-authenticated-desktop-canvas-final">
+/* Authenticated content always uses the 1280px desktop design canvas.
+   The viewport meta fits that canvas once; there is no CSS zoom/transform.
+   User pinch-zoom remains enabled by the viewport declaration above. */
+html.cardro-desktop-mode.account-session-valid {
+  width:1280px !important; min-width:1280px !important; max-width:none !important;
+  overflow-x:visible !important;
+}
+html.cardro-desktop-mode.account-session-valid body {
+  width:1280px !important; min-width:1280px !important; max-width:none !important;
+  overflow-x:visible !important;
+}
+html.cardro-desktop-mode.account-session-valid #main-content {
+  display:block !important; width:1280px !important; min-width:1280px !important;
+  max-width:none !important; margin-left:0 !important; margin-right:0 !important;
+}
+html.cardro-desktop-mode.account-session-valid .web3-header {
+  max-width:1280px !important;
+}
+</style>
