@@ -1,51 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=1280, initial-scale=1, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
-<script id="cardro-force-desktop-mode">
-(function () {
-  var DESIGN_WIDTH = 1280;
-  function getMeta() {
-    var meta = document.getElementById('cardro-desktop-viewport');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.id = 'cardro-desktop-viewport';
-      meta.name = 'viewport';
-      (document.head || document.documentElement).appendChild(meta);
-    }
-    return meta;
-  }
-  function viewportScale() {
-    var width = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
-    return Math.min(1, Math.max(0.1, width / DESIGN_WIDTH));
-  }
-  function applyDesktopViewport(unlocked) {
-    var meta = getMeta();
-    var scale = viewportScale();
-    meta.setAttribute('content', 'width=' + DESIGN_WIDTH + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.1, maximum-scale=5, user-scalable=yes, viewport-fit=cover');
-    var root = document.documentElement;
-    root.classList.add('cardro-desktop-mode');
-    if (unlocked) root.classList.add('account-session-valid');
-    else root.classList.remove('account-session-valid');
-  }
-  function sessionIsUnlocked() {
-    try {
-      var t = Number(sessionStorage.getItem('accountOverviewUnlockedAt'));
-      return Number.isFinite(t) && t > 0 && (Date.now() - t) < 600000;
-    } catch (e) { return false; }
-  }
-  window.applyAccountDesktopFit = function () { applyDesktopViewport(true); };
-  window.clearAccountDesktopFit = function () { applyDesktopViewport(false); };
-  applyDesktopViewport(sessionIsUnlocked());
-  window.addEventListener('orientationchange', function () {
-    window.setTimeout(function () { applyDesktopViewport(sessionIsUnlocked()); }, 250);
-  }, { passive: true });
-})();
-</script>
-<style id="cardro-force-desktop-layout">
-html.cardro-desktop-mode { min-width: 1280px !important; }
-body { min-width: 1280px !important; }
-</style>
+<meta name="viewport" content="width=1024, user-scalable=yes">
 
 <style id="account-login-prepaint-visibility">
   /* Prevent the login panel from appearing during initial page rendering. */
@@ -14844,24 +14800,3 @@ body.dark-mode #super-overlay-container .profile-card .profile-details-launcher 
  document.addEventListener('click',function(e){var p=document.getElementById('walletCardPopup');if(p&&e.target===p)window.closeWalletCardPopup();},true);
 })();
 </script>
-
-<style id="cardro-authenticated-desktop-canvas-final">
-/* Authenticated content always uses the 1280px desktop design canvas.
-   The viewport meta fits that canvas once; there is no CSS zoom/transform.
-   User pinch-zoom remains enabled by the viewport declaration above. */
-html.cardro-desktop-mode.account-session-valid {
-  width:1280px !important; min-width:1280px !important; max-width:none !important;
-  overflow-x:visible !important;
-}
-html.cardro-desktop-mode.account-session-valid body {
-  width:1280px !important; min-width:1280px !important; max-width:none !important;
-  overflow-x:visible !important;
-}
-html.cardro-desktop-mode.account-session-valid #main-content {
-  display:block !important; width:1280px !important; min-width:1280px !important;
-  max-width:none !important; margin-left:0 !important; margin-right:0 !important;
-}
-html.cardro-desktop-mode.account-session-valid .web3-header {
-  max-width:1280px !important;
-}
-</style>
