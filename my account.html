@@ -24,6 +24,8 @@
     } catch (e) {}
 
     if (unlocked) {
+      /* Authenticated page: use the same fixed desktop viewport as my account.html.
+         Do not apply an automatic scale; keep browser zoom under user control. */
       meta.setAttribute('content', 'width=1024, user-scalable=yes');
       document.documentElement.classList.remove('cardro-desktop-mode');
     } else {
@@ -769,6 +771,8 @@ form input,
 })();
 </script>
 
+
+
 </body>
 
 <style id="three-action-controls-container-alignment">
@@ -1124,8 +1128,8 @@ form input,
             if (overlay) overlay.style.display = "none";
             if (mainContent) mainContent.style.display = "block";
 
-            /* Match the second-page viewport used by my account.html.
-               The login screen keeps its original 1280px viewport. */
+            /* Fixed desktop viewport for the authenticated page.
+               No automatic zoom: only the user's browser zoom can change scale. */
             const viewport = document.getElementById("cardro-desktop-viewport");
             if (viewport) viewport.setAttribute("content", "width=1024, user-scalable=yes");
             document.documentElement.classList.remove("cardro-desktop-mode");
