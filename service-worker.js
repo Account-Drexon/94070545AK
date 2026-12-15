@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cardro-pwa-unified-v4-local-lock';
+const CACHE_NAME = 'cardro-pwa-unified-v5-device-webauthn';
 const APP_FILES = ["./", "./index.html", "./terms.html", "./indexx.html", "./home.html", "./my account.html", "./my wallet.html", "./icons/icon-maskable-512.png", "./icons/icon-512.png", "./icons/icon-192.png"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));

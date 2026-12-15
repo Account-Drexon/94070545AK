@@ -1181,10 +1181,10 @@ body.login-card-open #login-card-toggle {
             <path d="M12 27C13 15 21 8 32 8s19 7 20 19M18 28c.5-8 6-14 14-14s13.5 6 14 14M24 28c0-4.5 3.2-8 8-8s8 3.5 8 8c0 13-1.5 20-5 27M30 29c0-1.4.7-2.3 2-2.3s2 .9 2 2.3c0 11-1 17-3 22M18 34c-.2 7-1.2 12-3.5 17M46 34c-.2 5-1 9-2.5 12M24 38c-.3 5-1 8-2.2 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <h1 id="cardroLocalLockTitle">Welcome back</h1>
-        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Tap below to pass the local access screen before opening your Cardro login.</p>
-        <button type="button" id="cardroLocalUnlock">TAP TO UNLOCK</button>
-        <p class="local-lock-note">Local visual lock only. This does not scan or verify your fingerprint or face and is not a secure authentication method.</p>
+        <h1 id="cardroLocalLockTitle">Device biometric lock</h1>
+        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Register this device once. After setup, Cardro will request this device’s built-in biometric or screen-lock verification before showing your login.</p>
+        <button type="button" id="cardroLocalUnlock">REGISTER THIS DEVICE</button>
+        <p class="local-lock-note">Each browser/device must be registered separately. Your fingerprint or face data stays with the device. Depending on your device settings, it may ask for a fingerprint, Face ID, or device PIN. This local lock is not server-verified security.</p>
       </div>
     </section>
 
@@ -1525,34 +1525,222 @@ function validateAndRedirect(inputId, inputPassword) {
 
 <script id="cardro-local-lock-behavior">
 (() => {
+  'use strict';
+
   const overlay = document.getElementById('cardroLocalLock');
   const unlockButton = document.getElementById('cardroLocalUnlock');
   const status = document.getElementById('cardroLocalLockStatus');
-  if (!overlay || !unlockButton) return;
+  const title = document.getElementById('cardroLocalLockTitle');
+  if (!overlay || !unlockButton || !status || !title) return;
 
-  // This only remembers the local screen dismissal for the current tab session.
+  const STORAGE_KEY = 'cardro_local_webauthn_device_credential_v1';
+  const SESSION_KEY = 'cardro_local_gate_passed';
+  const rpId = window.location.hostname;
+  let busy = false;
+
+  const toBase64Url = (buffer) => {
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  };
+
+  const fromBase64Url = (value) => {
+    const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((value.length + 3) % 4);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  };
+
+  const randomBytes = (length = 32) => {
+    const bytes = new Uint8Array(length);
+    crypto.getRandomValues(bytes);
+    return bytes;
+  };
+
+  const readCredential = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const saved = JSON.parse(raw);
+      if (!saved || saved.rpId !== rpId || !saved.credentialId || !saved.userId) return null;
+      return saved;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const setBusy = (value, message) => {
+    busy = value;
+    unlockButton.disabled = value;
+    overlay.classList.toggle('scanning', value);
+    if (message) status.textContent = message;
+    unlockButton.textContent = value ? 'VERIFYING…' : (readCredential() ? 'UNLOCK WITH BIOMETRICS' : 'REGISTER THIS DEVICE');
+  };
+
+  const showError = (message) => {
+    setBusy(false);
+    status.textContent = message;
+    title.textContent = 'Biometric setup required';
+  };
+
+  const passGate = () => {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+    overlay.hidden = true;
+    overlay.classList.remove('scanning');
+    unlockButton.disabled = false;
+  };
+
+  const checkSupport = () => {
+    if (!window.isSecureContext) {
+      throw new Error('Biometric access requires HTTPS. Open your Cardro website using its secure https:// address.');
+    }
+    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create || !navigator.credentials.get) {
+      throw new Error('This browser does not support device passkey authentication. Please use an up-to-date Chrome, Edge, or Safari browser.');
+    }
+  };
+
+  const registerThisDevice = async () => {
+    const userId = randomBytes(32);
+    const challenge = randomBytes(32);
+    const deviceLabel = 'cardro-device-' + toBase64Url(randomBytes(8));
+
+    const credential = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: 'Cardro', id: rpId },
+        user: {
+          id: userId,
+          name: deviceLabel,
+          displayName: 'Cardro on this device'
+        },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          residentKey: 'required',
+          requireResidentKey: true,
+          userVerification: 'required'
+        },
+        attestation: 'none',
+        timeout: 60000
+      }
+    });
+
+    if (!credential || !credential.rawId) {
+      throw new Error('Your device did not complete biometric registration. Please try again.');
+    }
+
+    const saved = {
+      credentialId: toBase64Url(credential.rawId),
+      userId: toBase64Url(userId),
+      rpId,
+      createdAt: new Date().toISOString(),
+      method: 'platform-webauthn'
+    };
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch (_) {
+      throw new Error('This browser cannot save the device registration. Enable site storage and try again.');
+    }
+
+    // Registration itself required user verification from the device authenticator.
+    passGate();
+  };
+
+  const unlockThisDevice = async (saved) => {
+    const challenge = randomBytes(32);
+    const assertion = await navigator.credentials.get({
+      publicKey: {
+        challenge,
+        rpId,
+        allowCredentials: [{
+          type: 'public-key',
+          id: fromBase64Url(saved.credentialId)
+        }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+
+    if (!assertion || !assertion.response || !assertion.response.clientDataJSON) {
+      throw new Error('Your device did not complete biometric verification. Please try again.');
+    }
+
+    // Check the browser-returned ceremony metadata and the device-specific credential.
+    // The authenticator performs its local user-verification step before returning an assertion.
+    const clientData = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
+    const expectedChallenge = toBase64Url(challenge);
+    const actualChallenge = String(clientData.challenge || '').replace(/=+$/g, '');
+    const actualCredentialId = toBase64Url(assertion.rawId);
+
+    if (clientData.type !== 'webauthn.get' ||
+        clientData.origin !== window.location.origin ||
+        actualChallenge !== expectedChallenge ||
+        actualCredentialId !== saved.credentialId) {
+      throw new Error('The device verification could not be confirmed. Please try again.');
+    }
+
+    if (assertion.response.userHandle) {
+      const returnedUserId = toBase64Url(assertion.response.userHandle);
+      if (returnedUserId !== saved.userId) {
+        throw new Error('This passkey does not match the registration saved on this device.');
+      }
+    }
+
+    passGate();
+  };
+
+  const start = async () => {
+    if (busy) return;
+    try {
+      checkSupport();
+      const saved = readCredential();
+      setBusy(true, saved
+        ? 'Confirm your identity using your device’s biometric or screen-lock prompt…'
+        : 'Follow your device prompt to register its built-in biometric authenticator…');
+
+      if (saved) {
+        await unlockThisDevice(saved);
+      } else {
+        await registerThisDevice();
+      }
+    } catch (error) {
+      let message = 'Biometric authentication was not completed. Please try again.';
+      if (error && error.name === 'NotAllowedError') {
+        message = 'Verification was cancelled or timed out. Tap the button and try again.';
+      } else if (error && error.name === 'InvalidStateError') {
+        message = 'This device already has a matching authenticator. Clear this site’s Cardro registration and register again, or use the original browser profile.';
+      } else if (error && error.message) {
+        message = error.message;
+      }
+      showError(message);
+    }
+  };
+
   try {
-    if (sessionStorage.getItem('cardro_local_gate_passed') === '1') {
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
       overlay.hidden = true;
       return;
     }
   } catch (_) {}
 
-  unlockButton.addEventListener('click', () => {
-    if (unlockButton.disabled) return;
-    unlockButton.disabled = true;
-    overlay.classList.add('scanning');
-    status.textContent = 'Opening your Cardro login…';
-    unlockButton.textContent = 'PLEASE WAIT';
+  const existing = readCredential();
+  if (existing) {
+    title.textContent = 'Welcome back';
+    status.textContent = 'Use this device’s registered biometric or screen-lock verification to open your Cardro login.';
+    unlockButton.textContent = 'UNLOCK WITH BIOMETRICS';
+  } else {
+    title.textContent = 'Register this device';
+    status.textContent = 'Set up this device once. Your existing TAG ID and password login will appear after successful device verification.';
+    unlockButton.textContent = 'REGISTER THIS DEVICE';
+  }
 
-    window.setTimeout(() => {
-      try { sessionStorage.setItem('cardro_local_gate_passed', '1'); } catch (_) {}
-      overlay.hidden = true;
-      overlay.classList.remove('scanning');
-      unlockButton.disabled = false;
-      unlockButton.textContent = 'TAP TO UNLOCK';
-    }, 1100);
-  });
+  unlockButton.addEventListener('click', start);
 })();
 </script>
 
