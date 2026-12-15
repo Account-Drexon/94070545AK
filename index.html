@@ -239,7 +239,7 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
 #cardroLocalLock input{width:100%;min-height:48px;border:1px solid #7daad34d;border-radius:12px;background:#030911;color:#f4f8ff;text-align:center;font:600 14px/1.4 system-ui;outline:none;margin:0 0 10px;padding:12px}#cardroLocalLock input:focus{border-color:#42aaff;box-shadow:0 0 0 3px #2d9df221}#cardroLocalLock input::placeholder{color:#718399}
 #cardroLocalUnlock,#cardroLocalSecondary,#cardroBiometric{width:100%;min-height:48px;border:1px solid #53b1ffb0;border-radius:12px;background:linear-gradient(120deg,#1478c8,#15539b);color:white;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:7px}#cardroLocalSecondary,#cardroBiometric{background:#101d2d;border-color:#5a76944d;color:#c5d6e9}#cardroLocalUnlock:disabled{opacity:.55;cursor:wait}
 #cardroPatternArea{width:270px;height:270px;max-width:100%;margin:5px auto 13px;position:relative;touch-action:none;user-select:none}#cardroPatternSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#cardroPatternSvg polyline{fill:none;stroke:#43b5ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #229eff)}#cardroPatternGrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}#cardroPatternGrid button{width:48px;height:48px;border-radius:50%;border:1px solid #5c8db7;background:radial-gradient(circle,#193b58,#0a1828 70%);box-shadow:0 0 0 5px #1b395226;pointer-events:none;display:grid;place-items:center;padding:0}#cardroPatternGrid button:after{content:"";width:10px;height:10px;border-radius:50%;background:#8db9da}#cardroPatternGrid button.selected{border-color:#52bcff;background:#0c72b5;box-shadow:0 0 0 6px #229eff30,0 0 20px #229eff80}#cardroPatternGrid button.selected:after{background:white;width:13px;height:13px}
-#cardroPhraseBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;padding:12px;border:1px solid #6686a333;border-radius:13px;background:#030911}#cardroPhraseBox span{padding:8px 4px;border-radius:7px;background:#13243a;color:#dceeff;font-size:11px;font-weight:700;overflow-wrap:anywhere}#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:12px auto 0;max-width:340px}#cardroLocalLock .local-lock-error{color:#ff9aa4;font-size:11px;min-height:18px;margin:7px 0}#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:12px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
+#cardroPhraseBox[hidden]{display:none!important}#cardroPhraseBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;padding:12px;border:1px solid #6686a333;border-radius:13px;background:#030911}#cardroPhraseBox span{padding:8px 4px;border-radius:7px;background:#13243a;color:#dceeff;font-size:11px;font-weight:700;overflow-wrap:anywhere}#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:12px auto 0;max-width:340px}#cardroLocalLock .local-lock-error{color:#ff9aa4;font-size:11px;min-height:18px;margin:7px 0}#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:12px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
 @media(max-height:650px){#cardroPatternArea{width:220px;height:220px}#cardroLocalLock .local-lock-panel{padding:18px}}
 </style>
 </head>
@@ -526,39 +526,114 @@ const r=record();if(!r){showPattern('setup')}else if(r.passcodeSalt&&r.passcodeH
     return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,256));
   }
   function equal(a,b){if(a.length!==b.length)return false;let x=0;for(let i=0;i<a.length;i++)x|=a[i]^b[i];return x===0}
+
+  const style=document.createElement('style');
+  style.textContent=`
+  #cardro-change-passcode{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;padding:11px 15px;border:1px solid #58b9ff66;border-radius:12px;background:linear-gradient(135deg,#102c3d,#101b2c);color:#dff7ff;font:700 10px/1.2 Arial,sans-serif;letter-spacing:1px;box-shadow:0 8px 24px #0006;cursor:pointer}
+  #cardro-change-passcode:disabled{opacity:.55;cursor:wait}
+  #cardro-passcode-modal{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,8,15,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:Arial,sans-serif}
+  #cardro-passcode-modal.open{display:flex}
+  #cardro-passcode-modal *{box-sizing:border-box}
+  #cardro-passcode-modal .cp-card{width:min(100%,440px);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid rgba(106,190,220,.22);border-radius:23px;background:linear-gradient(155deg,#101f2d 0%,#0a1420 58%,#0b1723 100%);color:#e9f4fa;box-shadow:0 28px 90px #000a;padding:25px}
+  #cardro-passcode-modal .cp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+  #cardro-passcode-modal .cp-brand{display:flex;align-items:center;gap:10px;color:#8bd9d2;font-size:10px;font-weight:800;letter-spacing:1.7px}
+  #cardro-passcode-modal .cp-shield{width:34px;height:34px;border:1px solid #52c7bd55;border-radius:11px;display:grid;place-items:center;background:#12343a;color:#77ded2;font-size:17px}
+  #cardro-passcode-modal .cp-close{width:34px;height:34px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08;color:#b8cbd5;font-size:20px;cursor:pointer}
+  #cardro-passcode-modal h2{margin:0 0 8px;font-size:23px;letter-spacing:-.5px;font-weight:700}
+  #cardro-passcode-modal .cp-sub{margin:0 0 23px;color:#8da4b3;font-size:13px;line-height:1.55}
+  #cardro-passcode-modal .cp-label{display:block;margin:15px 0 8px;color:#b9cbd5;font-size:11px;font-weight:700;letter-spacing:.7px}
+  #cardro-passcode-modal .cp-input-wrap{position:relative}
+  #cardro-passcode-modal input{display:block;width:100%;height:49px;padding:0 48px 0 15px;border:1px solid #2c4658;border-radius:12px;outline:none;background:#08131e;color:#f4fbff;font-size:16px;letter-spacing:5px;transition:border-color .18s,box-shadow .18s}
+  #cardro-passcode-modal input:focus{border-color:#55c5bd;box-shadow:0 0 0 3px #55c5bd1c}
+  #cardro-passcode-modal input::placeholder{color:#536b7b;letter-spacing:1px;font-size:12px}
+  #cardro-passcode-modal .cp-eye{position:absolute;right:9px;top:8px;width:34px;height:33px;border:0;border-radius:8px;background:#ffffff0a;color:#8ca9b8;cursor:pointer}
+  #cardro-passcode-modal .cp-hint{margin:8px 0 0;color:#617b8c;font-size:10px;line-height:1.4}
+  #cardro-passcode-modal .cp-status{display:none;margin-top:16px;padding:11px 12px;border:1px solid #d46b6b55;border-radius:10px;background:#5c20251f;color:#ffb6b6;font-size:12px;line-height:1.45}
+  #cardro-passcode-modal .cp-status.show{display:block}
+  #cardro-passcode-modal .cp-status.ok{border-color:#55c5bd55;background:#123c382b;color:#8ce2d4}
+  #cardro-passcode-modal .cp-actions{display:flex;gap:10px;margin-top:23px}
+  #cardro-passcode-modal .cp-actions button{min-height:46px;border-radius:12px;padding:0 16px;font-size:11px;font-weight:800;letter-spacing:.8px;cursor:pointer}
+  #cardro-passcode-modal .cp-cancel{flex:1;border:1px solid #314858;background:#ffffff08;color:#a9bdc9}
+  #cardro-passcode-modal .cp-save{flex:1.35;border:1px solid #53c7bb;background:linear-gradient(110deg,#237f7b,#245d80);color:#fff;box-shadow:0 8px 20px #1b8e8730}
+  #cardro-passcode-modal button:disabled{opacity:.55;cursor:wait}
+  #cardro-passcode-modal .cp-foot{margin:16px 0 0;text-align:center;color:#587182;font-size:10px;letter-spacing:.2px}
+  @media(max-width:420px){#cardro-passcode-modal{padding:13px}#cardro-passcode-modal .cp-card{padding:21px 18px;border-radius:20px}}
+  `;
+  document.head.appendChild(style);
+
   const button=document.createElement('button');
-  button.type='button';button.id='cardro-change-passcode';
-  button.textContent='CHANGE PASSCODE';
+  button.type='button';button.id='cardro-change-passcode';button.textContent='CHANGE PASSCODE';
   button.setAttribute('aria-label','Change Cardro launch passcode');
-  button.style.cssText='position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;padding:11px 15px;border:1px solid #58b9ff88;border-radius:12px;background:#10243a;color:#dff3ff;font:700 10px/1.2 Arial,sans-serif;letter-spacing:1px;box-shadow:0 8px 24px #0006;cursor:pointer;display:none';
   document.body.appendChild(button);
+
+  const modal=document.createElement('div');
+  modal.id='cardro-passcode-modal';
+  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','cp-title');
+  modal.innerHTML=`
+    <section class="cp-card">
+      <div class="cp-top"><div class="cp-brand"><span class="cp-shield">◇</span><span>CARDRO SECURITY</span></div><button class="cp-close" type="button" aria-label="Close">×</button></div>
+      <h2 id="cp-title">Change Passcode</h2>
+      <p class="cp-sub">Update your six-digit launch passcode. Verify your current passcode before setting a new one.</p>
+      <form novalidate>
+        <label class="cp-label" for="cp-current">CURRENT PASSCODE</label>
+        <div class="cp-input-wrap"><input id="cp-current" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Enter current six-digit code" required><button class="cp-eye" type="button" data-eye="cp-current" aria-label="Show passcode">◉</button></div>
+        <label class="cp-label" for="cp-new">NEW PASSCODE</label>
+        <div class="cp-input-wrap"><input id="cp-new" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="Create a new six-digit code" required><button class="cp-eye" type="button" data-eye="cp-new" aria-label="Show passcode">◉</button></div>
+        <p class="cp-hint">Use six digits that are difficult for others to guess.</p>
+        <label class="cp-label" for="cp-confirm">CONFIRM NEW PASSCODE</label>
+        <div class="cp-input-wrap"><input id="cp-confirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="Re-enter your new code" required><button class="cp-eye" type="button" data-eye="cp-confirm" aria-label="Show passcode">◉</button></div>
+        <div class="cp-status" role="status" aria-live="polite"></div>
+        <div class="cp-actions"><button class="cp-cancel" type="button">CANCEL</button><button class="cp-save" type="submit">UPDATE PASSCODE</button></div>
+      </form>
+      <p class="cp-foot">DEVICE-LOCAL SECURITY · YOUR PATTERN AND RECOVERY PHRASE ARE NOT CHANGED</p>
+    </section>`;
+  document.body.appendChild(modal);
+  const form=modal.querySelector('form'), status=modal.querySelector('.cp-status');
+  const current=modal.querySelector('#cp-current'), next=modal.querySelector('#cp-new'), confirm=modal.querySelector('#cp-confirm');
+  const closeButtons=[modal.querySelector('.cp-close'),modal.querySelector('.cp-cancel')];
+  function message(text,ok){status.textContent=text;status.className='cp-status show'+(ok?' ok':'')}
+  function close(){modal.classList.remove('open');form.reset();status.className='cp-status';button.disabled=false}
+  function open(){
+    try{
+      if(sessionStorage.getItem(SESSION)!=='1'){message('Unlock Cardro before changing your passcode.',false);return}
+      const r=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(!r||!r.passcodeSalt||!r.passcodeHash){message('A launch passcode is not registered on this device.',false);return}
+      modal.classList.add('open');status.className='cp-status';setTimeout(()=>current.focus(),80);
+    }catch(_){modal.classList.add('open');message('Unable to access this device security record.',false)}
+  }
   function sync(){try{button.style.display=sessionStorage.getItem(SESSION)==='1'?'block':'none'}catch(_){button.style.display='none'}}
   sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);
   const observer=new MutationObserver(sync);observer.observe(document.documentElement,{childList:true,subtree:true});
-  button.addEventListener('click',async function(){
-    button.disabled=true;
+  button.addEventListener('click',open);
+  closeButtons.forEach(b=>b.addEventListener('click',close));
+  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  modal.querySelectorAll('[data-eye]').forEach(b=>b.addEventListener('click',()=>{
+    const input=modal.querySelector('#'+b.dataset.eye);input.type=input.type==='password'?'text':'password';
+    b.setAttribute('aria-label',input.type==='password'?'Show passcode':'Hide passcode');
+  }));
+  [current,next,confirm].forEach(input=>input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,6);if(status.classList.contains('show'))status.className='cp-status'}));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const save=form.querySelector('.cp-save'),cancel=form.querySelector('.cp-cancel');
+    if(!/^\d{6}$/.test(current.value)){message('Enter your current six-digit passcode.',false);current.focus();return}
+    if(!/^\d{6}$/.test(next.value)){message('Your new passcode must contain exactly six digits.',false);next.focus();return}
+    if(next.value!==confirm.value){message('The new passcodes do not match. Please check and try again.',false);confirm.focus();return}
+    if(next.value===current.value){message('Choose a different passcode from your current one.',false);next.focus();return}
+    save.disabled=true;cancel.disabled=true;save.textContent='VERIFYING…';
     try{
-      if(sessionStorage.getItem(SESSION)!=='1')throw Error('Unlock Cardro first.');
+      if(sessionStorage.getItem(SESSION)!=='1')throw Error('Your Cardro session has expired. Unlock the app and try again.');
       const r=JSON.parse(localStorage.getItem(KEY)||'null');
       if(!r||!r.passcodeSalt||!r.passcodeHash)throw Error('A launch passcode is not registered on this device.');
-      const current=prompt('Enter your CURRENT six-digit launch passcode:');
-      if(current===null)return;
-      if(!/^\d{6}$/.test(current))throw Error('Enter exactly six digits.');
-      const verified=await derive(current,un64(r.passcodeSalt));
-      if(!equal(verified,un64(r.passcodeHash)))throw Error('Current passcode is incorrect. No changes were made.');
-      const next=prompt('Enter your NEW six-digit launch passcode:');
-      if(next===null)return;
-      if(!/^\d{6}$/.test(next))throw Error('Your new passcode must contain exactly six digits.');
-      const confirm=prompt('Confirm your NEW six-digit launch passcode:');
-      if(confirm===null)return;
-      if(next!==confirm)throw Error('The new passcodes do not match. No changes were made.');
-      if(next===current)throw Error('Choose a different passcode.');
-      const salt=bytes(16),hash=await derive(next,salt);
+      const verified=await derive(current.value,un64(r.passcodeSalt));
+      if(!equal(verified,un64(r.passcodeHash)))throw Error('The current passcode is incorrect. No changes were made.');
+      const salt=bytes(16),hash=await derive(next.value,salt);
       r.version=4;r.passcodeSalt=b64(salt);r.passcodeHash=b64(hash);r.passcodeUpdatedAt=new Date().toISOString();
       localStorage.setItem(KEY,JSON.stringify(r));
-      alert('Your Cardro launch passcode has been changed successfully on this device.');
-    }catch(e){alert(e&&e.message?e.message:'Unable to change the passcode. Please try again.')}
-    finally{button.disabled=false}
+      form.reset();message('Your Cardro launch passcode has been updated successfully on this device.',true);
+      save.textContent='UPDATED';
+      setTimeout(close,1800);
+    }catch(err){message(err&&err.message?err.message:'Unable to update the passcode. Please try again.',false)}
+    finally{save.disabled=false;cancel.disabled=false;if(save.textContent!=='UPDATED')save.textContent='UPDATE PASSCODE'}
   });
 })();
 </script>
