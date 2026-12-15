@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
+  <meta name="application-version" content="12.1.3"> 
 <meta name="viewport" content="width=1280, initial-scale=1, minimum-scale=0.1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
 <script id="cardro-force-desktop-mode">
 (function () {
@@ -236,7 +237,7 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
 #cardroLocalLock .local-lock-brand{font-size:18px;font-weight:850;letter-spacing:1.1px;margin-bottom:15px}#cardroLocalLock .local-lock-brand span{color:#39a9ff}#cardroLocalLock .local-lock-seal{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid #39a9ff80;background:radial-gradient(circle,#2397ef2e,#0d233a33 65%);box-shadow:0 0 28px #1b8be226}#cardroLocalLock .local-lock-seal svg{width:36px;height:36px;color:#69c5ff}
 #cardroLocalLock h1{font-size:21px;letter-spacing:-.4px;margin:0 0 8px}#cardroLocalLock .local-lock-subtitle{font-size:12px;line-height:1.6;color:#aab9ca;margin:0 auto 15px;max-width:330px}
 #cardroLocalLock input{width:100%;min-height:48px;border:1px solid #7daad34d;border-radius:12px;background:#030911;color:#f4f8ff;text-align:center;font:600 14px/1.4 system-ui;outline:none;margin:0 0 10px;padding:12px}#cardroLocalLock input:focus{border-color:#42aaff;box-shadow:0 0 0 3px #2d9df221}#cardroLocalLock input::placeholder{color:#718399}
-#cardroLocalUnlock,#cardroLocalSecondary{width:100%;min-height:48px;border:1px solid #53b1ffb0;border-radius:12px;background:linear-gradient(120deg,#1478c8,#15539b);color:white;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:7px}#cardroLocalSecondary{background:#101d2d;border-color:#5a76944d;color:#c5d6e9}#cardroLocalUnlock:disabled{opacity:.55;cursor:wait}
+#cardroLocalUnlock,#cardroLocalSecondary,#cardroBiometric{width:100%;min-height:48px;border:1px solid #53b1ffb0;border-radius:12px;background:linear-gradient(120deg,#1478c8,#15539b);color:white;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:7px}#cardroLocalSecondary,#cardroBiometric{background:#101d2d;border-color:#5a76944d;color:#c5d6e9}#cardroLocalUnlock:disabled{opacity:.55;cursor:wait}
 #cardroPatternArea{width:270px;height:270px;max-width:100%;margin:5px auto 13px;position:relative;touch-action:none;user-select:none}#cardroPatternSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#cardroPatternSvg polyline{fill:none;stroke:#43b5ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #229eff)}#cardroPatternGrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}#cardroPatternGrid button{width:48px;height:48px;border-radius:50%;border:1px solid #5c8db7;background:radial-gradient(circle,#193b58,#0a1828 70%);box-shadow:0 0 0 5px #1b395226;pointer-events:none;display:grid;place-items:center;padding:0}#cardroPatternGrid button:after{content:"";width:10px;height:10px;border-radius:50%;background:#8db9da}#cardroPatternGrid button.selected{border-color:#52bcff;background:#0c72b5;box-shadow:0 0 0 6px #229eff30,0 0 20px #229eff80}#cardroPatternGrid button.selected:after{background:white;width:13px;height:13px}
 #cardroPhraseBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;padding:12px;border:1px solid #6686a333;border-radius:13px;background:#030911}#cardroPhraseBox span{padding:8px 4px;border-radius:7px;background:#13243a;color:#dceeff;font-size:11px;font-weight:700;overflow-wrap:anywhere}#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:12px auto 0;max-width:340px}#cardroLocalLock .local-lock-error{color:#ff9aa4;font-size:11px;min-height:18px;margin:7px 0}#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:12px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
 @media(max-height:650px){#cardroPatternArea{width:220px;height:220px}#cardroLocalLock .local-lock-panel{padding:18px}}
@@ -247,8 +248,8 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
       <div class="local-lock-panel">
         <div class="local-lock-brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
         <div class="local-lock-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 6 52 14v15c0 13-8 23-20 29C20 52 12 42 12 29V14L32 6Z" stroke="currentColor" stroke-width="2.2"/><path d="m22 32 7 7 14-15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h1 id="cardroLocalLockTitle">Register this device</h1>
-        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Draw a private pattern on the 3×3 grid. You will create a recovery phrase before registration is complete.</p>
+        <h1 id="cardroLocalLockTitle">Authentication Required</h1>
+        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Verify your identity to continue to Cardro.</p>
         <div id="cardroPatternArea" aria-label="3 by 3 pattern lock">
           <svg id="cardroPatternSvg" viewBox="0 0 270 270" aria-hidden="true"><polyline id="cardroPatternLine" points=""/></svg>
           <div id="cardroPatternGrid"><button type="button" data-dot="0" aria-label="Pattern point 1"></button><button type="button" data-dot="1" aria-label="Pattern point 2"></button><button type="button" data-dot="2" aria-label="Pattern point 3"></button><button type="button" data-dot="3" aria-label="Pattern point 4"></button><button type="button" data-dot="4" aria-label="Pattern point 5"></button><button type="button" data-dot="5" aria-label="Pattern point 6"></button><button type="button" data-dot="6" aria-label="Pattern point 7"></button><button type="button" data-dot="7" aria-label="Pattern point 8"></button><button type="button" data-dot="8" aria-label="Pattern point 9"></button></div>
@@ -259,6 +260,7 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
         <input id="cardroPasscodeInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Enter 6-digit passcode" aria-label="Six digit app passcode" hidden>
         <div class="local-lock-error" id="cardroLockError" role="status" aria-live="polite"></div>
         <button type="button" id="cardroLocalUnlock">REGISTER PATTERN</button>
+        <button type="button" id="cardroBiometric" hidden>USE BIOMETRICS</button>
         <button type="button" id="cardroLocalSecondary" hidden>RECOVER WITH SEED PHRASE</button>
         <div class="local-lock-meta"><span class="local-lock-dot"></span><span>DEVICE ACCESS CONTROL</span></div>
         <p class="local-lock-note"> Keep your TAG NUMBER, SEED PHRASE and session credentials confidential at all times.</p>
@@ -425,7 +427,7 @@ if(reauthRequired){
 
 <script id="cardro-local-lock-behavior">
 (()=>{'use strict';
-const $=id=>document.getElementById(id),overlay=$('cardroLocalLock'),grid=$('cardroPatternGrid'),area=$('cardroPatternArea'),line=$('cardroPatternLine'),button=$('cardroLocalUnlock'),secondary=$('cardroLocalSecondary'),status=$('cardroLocalLockStatus'),title=$('cardroLocalLockTitle'),phraseBox=$('cardroPhraseBox'),phraseConfirm=$('cardroPhraseConfirm'),phraseRecovery=$('cardroPhraseRecovery'),passInput=$('cardroPasscodeInput'),error=$('cardroLockError');
+const $=id=>document.getElementById(id),overlay=$('cardroLocalLock'),grid=$('cardroPatternGrid'),area=$('cardroPatternArea'),line=$('cardroPatternLine'),button=$('cardroLocalUnlock'),secondary=$('cardroLocalSecondary'),biometric=$('cardroBiometric'),status=$('cardroLocalLockStatus'),title=$('cardroLocalLockTitle'),phraseBox=$('cardroPhraseBox'),phraseConfirm=$('cardroPhraseConfirm'),phraseRecovery=$('cardroPhraseRecovery'),passInput=$('cardroPasscodeInput'),error=$('cardroLockError');
 if(!overlay||!grid||!button||!passInput)return;
 const KEY='cardro_device_pattern_seed_v3',SESSION='cardro_device_passcode_session_v4',enc=new TextEncoder();let mode='setup',firstPattern=[],active=[],drawing=false,busy=false,pendingPhrase='',firstPasscode='';
 const bytes=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a},b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -444,9 +446,9 @@ function dotAt(e){const x=e.clientX,y=e.clientY;for(const el of grid.querySelect
 area.addEventListener('pointerdown',e=>{if(busy||mode==='phrase'||mode==='recover'||mode.startsWith('pass'))return;e.preventDefault();resetDraw();drawing=true;area.setPointerCapture?.(e.pointerId);const i=dotAt(e);if(i>=0)addDot(i)});
 area.addEventListener('pointermove',e=>{if(!drawing)return;const i=dotAt(e);if(i>=0)addDot(i)});
 area.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;if(active.length<4){setError('Connect at least 4 dots. Try again.');resetDraw()}else setError('Pattern captured. Press the button to continue.')});
-function hideAll(){area.hidden=true;phraseBox.hidden=true;phraseConfirm.hidden=true;phraseRecovery.hidden=true;passInput.hidden=true;}
+function hideAll(){if(biometric)biometric.hidden=true;area.hidden=true;phraseBox.hidden=true;phraseConfirm.hidden=true;phraseRecovery.hidden=true;passInput.hidden=true;}
 function showPattern(which){mode=which|| (record()?'patternUnlock':'setup');hideAll();area.hidden=false;secondary.hidden=false;button.hidden=false;button.textContent=mode==='patternUnlock'?'UNLOCK WITH PATTERN':'CONTINUE';title.textContent=mode==='patternUnlock'?'Unlock with pattern':'Register this device';status.textContent=mode==='patternUnlock'?'Draw your saved 3×3 pattern, then tap UNLOCK.':'Draw a pattern using at least 4 dots. You will confirm it and save a recovery phrase.';secondary.textContent=mode==='patternUnlock'?'BACK TO PASSCODE':'RECOVER WITH SEED PHRASE';resetDraw();setError('')}
-function showPass(which){mode=which;hideAll();passInput.hidden=false;passInput.value='';passInput.maxLength=6;passInput.inputMode='numeric';passInput.placeholder='Enter 6-digit passcode';secondary.hidden=which!=='passUnlock';secondary.textContent='USE PATTERN INSTEAD';button.hidden=false;button.textContent=which==='passUnlock'?'UNLOCK CARDRO':'CONTINUE';title.textContent=which==='passUnlock'?'Welcome back':'Create your app passcode';status.textContent=which==='passUnlock'?'Enter your six-digit passcode to open Cardro.':'Create a six-digit passcode. You will enter it again to confirm.';setError('');setTimeout(()=>passInput.focus(),80)}
+function showPass(which){mode=which;hideAll();if(biometric&&window.PublicKeyCredential&&navigator.credentials){biometric.hidden=false;biometric.textContent=localStorage.getItem('cardro_webauthn_credential')?'UNLOCK WITH BIOMETRICS':'ENABLE BIOMETRICS';}passInput.hidden=false;passInput.value='';passInput.maxLength=6;passInput.inputMode='numeric';passInput.placeholder='Enter 6-digit passcode';secondary.hidden=which!=='passUnlock';secondary.textContent='USE PATTERN INSTEAD';button.hidden=false;button.textContent=which==='passUnlock'?'UNLOCK CARDRO':'CONTINUE';title.textContent=which==='passUnlock'?'Authentication Required':'Create your app passcode';status.textContent=which==='passUnlock'?'Verify your identity to continue to Cardro.':'Create a six-digit passcode. You will enter it again to confirm.';setError('');setTimeout(()=>passInput.focus(),80)}
 function showPhrase(){mode='phrase';hideAll();phraseBox.hidden=false;phraseConfirm.hidden=false;secondary.hidden=true;button.hidden=false;button.textContent='CONFIRM & SAVE RECOVERY';title.textContent='Save your recovery phrase';status.textContent='Write down your 12-word Cardro recovery phrase in order. Then type all 12 words below to confirm you saved them.';phraseBox.innerHTML='';pendingPhrase.split(' ').forEach((w,i)=>{const s=document.createElement('span');s.textContent=(i+1)+'. '+w;phraseBox.appendChild(s)});phraseConfirm.value='';setError('')}
 function showRecovery(){mode='recover';hideAll();phraseRecovery.hidden=false;secondary.hidden=false;secondary.textContent='BACK TO PASSCODE';button.hidden=false;button.textContent='VERIFY RECOVERY PHRASE';title.textContent='Recover Cardro access';status.textContent='Enter your 12-word recovery phrase in the original order. A valid phrase lets you create a new six-digit passcode.';phraseRecovery.value='';setError('')}
 function busySet(v){busy=v;button.disabled=v;secondary.disabled=v;passInput.disabled=v;button.textContent=v?'VERIFYING…':({setup:'CONTINUE',setupConfirm:'CONFIRM PATTERN',phrase:'CONFIRM & SAVE RECOVERY',passSetup:'CONTINUE',passConfirm:'SAVE PASSCODE',passUnlock:'UNLOCK CARDRO',patternUnlock:'UNLOCK WITH PATTERN',recover:'VERIFY RECOVERY PHRASE'}[mode]||'CONTINUE')}
@@ -461,10 +463,124 @@ async function handleMain(){if(busy)return;setError('');try{busySet(true);
  if(mode==='patternUnlock'){if(active.length<4)throw Error('Draw your saved pattern first.');const r=record();if(!r)throw Error('No registered pattern was found.');const got=await derive(active.join('-'),un64(r.patternSalt));if(!constantTime(got,un64(r.patternHash)))throw Error('Pattern incorrect. Try again or use recovery.');showPass('passSetup');status.textContent='Pattern verified. Create a new six-digit launch passcode to restore app access.';return}
  if(mode==='recover'){const r=record();if(!r)throw Error('No recovery record exists on this browser.');const entered=normalizePhrase(phraseRecovery.value);if(entered.split(' ').length!==12)throw Error('Enter all 12 recovery words.');const got=await derive(entered,un64(r.phraseSalt));if(!constantTime(got,un64(r.phraseHash)))throw Error('Recovery phrase incorrect. Check all 12 words and their order.');showPass('passSetup');status.textContent='Recovery verified. Create and confirm a new six-digit passcode.';return}
  }catch(e){setError(e.message||'Unable to complete this step. Please try again.');if(mode==='patternUnlock'||mode==='setup'||mode==='setupConfirm')resetDraw()}finally{if(!overlay.hidden)busySet(false)}}
+
+async function cardroBiometricAction(){
+ if(!biometric||busy)return;
+ const saved=localStorage.getItem('cardro_webauthn_credential');
+ const supported=window.isSecureContext&&window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create&&navigator.credentials.get;
+ if(!supported){setError('Biometric authentication requires HTTPS and a device/browser with a platform authenticator.');return;}
+ try{
+  busy=true;biometric.disabled=true;button.disabled=true;secondary.disabled=true;
+  if(!saved){
+   const p=passInput.value;
+   if(!/^\d{6}$/.test(p))throw Error('Enter your current six-digit passcode first to enable biometrics.');
+   const r=record();if(!r||!r.passcodeSalt||!r.passcodeHash)throw Error('Set up a passcode before enabling biometrics.');
+   const got=await derive(p,un64(r.passcodeSalt));
+   if(!constantTime(got,un64(r.passcodeHash)))throw Error('Incorrect passcode. Biometrics were not enabled.');
+   const challenge=bytes(32),userId=bytes(16);
+   const credential=await navigator.credentials.create({publicKey:{
+    challenge, rp:{name:'Cardro',id:location.hostname},
+    user:{id:userId,name:'cardro-local-user',displayName:'Cardro user'},
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},
+    timeout:60000,attestation:'none'
+   }});
+   if(!credential)throw Error('Biometric registration was cancelled.');
+   localStorage.setItem('cardro_webauthn_credential',b64(credential.rawId));
+   setError('Biometrics enabled on this device. You can now use them to unlock Cardro.');
+   biometric.textContent='UNLOCK WITH BIOMETRICS';
+  }else{
+   const id=un64(saved);
+   const assertion=await navigator.credentials.get({publicKey:{
+    challenge:bytes(32),rpId:location.hostname,
+    allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000
+   }});
+   if(!assertion||b64(assertion.rawId)!==saved)throw Error('Biometric verification failed.');
+   pass();
+  }
+ }catch(e){setError(e&&e.name==='NotAllowedError'?'Biometric authentication was cancelled or not completed.':(e.message||'Biometric authentication is unavailable.'))}
+ finally{busy=false;biometric.disabled=false;button.disabled=false;secondary.disabled=false;}
+}
+if(biometric)biometric.addEventListener('click',cardroBiometricAction);
+
 button.addEventListener('click',handleMain);secondary.addEventListener('click',()=>{if(mode==='passUnlock'){showPattern('patternUnlock');return}if(mode==='patternUnlock'){showPass('passUnlock');return}if(mode==='recover'){showPass('passUnlock');return}showRecovery()});
 passInput.addEventListener('input',()=>{passInput.value=passInput.value.replace(/\D/g,'').slice(0,6)});
 try{if(sessionStorage.getItem(SESSION)==='1'){overlay.hidden=true;return}}catch(_){}
 const r=record();if(!r){showPattern('setup')}else if(r.passcodeSalt&&r.passcodeHash){showPass('passUnlock')}else{showPattern('patternUnlock');status.textContent='Legacy device lock detected. Draw your saved pattern once, then register a six-digit launch passcode.'}
+})();
+</script>
+
+
+<script id="cardro-change-passcode-v1213">
+(function(){
+  if(window.__cardroChangePasscodeInstalled)return;
+  window.__cardroChangePasscodeInstalled=true;
+  const KEY='cardro_device_pattern_seed_v3', SESSION='cardro_device_passcode_session_v4';
+  const enc=new TextEncoder();
+  const bytes=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a};
+  const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+  async function derive(value,salt){
+    if(!crypto.subtle)throw Error('Secure cryptography is unavailable. Open Cardro using HTTPS.');
+    const k=await crypto.subtle.importKey('raw',enc.encode(value.normalize('NFKD')),'PBKDF2',false,['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,256));
+  }
+  function equal(a,b){if(a.length!==b.length)return false;let x=0;for(let i=0;i<a.length;i++)x|=a[i]^b[i];return x===0}
+  const button=document.createElement('button');
+  button.type='button';button.id='cardro-change-passcode';
+  button.textContent='CHANGE PASSCODE';
+  button.setAttribute('aria-label','Change Cardro launch passcode');
+  button.style.cssText='position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147483000;padding:11px 15px;border:1px solid #58b9ff88;border-radius:12px;background:#10243a;color:#dff3ff;font:700 10px/1.2 Arial,sans-serif;letter-spacing:1px;box-shadow:0 8px 24px #0006;cursor:pointer;display:none';
+  document.body.appendChild(button);
+  function sync(){try{button.style.display=sessionStorage.getItem(SESSION)==='1'?'block':'none'}catch(_){button.style.display='none'}}
+  sync();window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);
+  const observer=new MutationObserver(sync);observer.observe(document.documentElement,{childList:true,subtree:true});
+  button.addEventListener('click',async function(){
+    button.disabled=true;
+    try{
+      if(sessionStorage.getItem(SESSION)!=='1')throw Error('Unlock Cardro first.');
+      const r=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(!r||!r.passcodeSalt||!r.passcodeHash)throw Error('A launch passcode is not registered on this device.');
+      const current=prompt('Enter your CURRENT six-digit launch passcode:');
+      if(current===null)return;
+      if(!/^\d{6}$/.test(current))throw Error('Enter exactly six digits.');
+      const verified=await derive(current,un64(r.passcodeSalt));
+      if(!equal(verified,un64(r.passcodeHash)))throw Error('Current passcode is incorrect. No changes were made.');
+      const next=prompt('Enter your NEW six-digit launch passcode:');
+      if(next===null)return;
+      if(!/^\d{6}$/.test(next))throw Error('Your new passcode must contain exactly six digits.');
+      const confirm=prompt('Confirm your NEW six-digit launch passcode:');
+      if(confirm===null)return;
+      if(next!==confirm)throw Error('The new passcodes do not match. No changes were made.');
+      if(next===current)throw Error('Choose a different passcode.');
+      const salt=bytes(16),hash=await derive(next,salt);
+      r.version=4;r.passcodeSalt=b64(salt);r.passcodeHash=b64(hash);r.passcodeUpdatedAt=new Date().toISOString();
+      localStorage.setItem(KEY,JSON.stringify(r));
+      alert('Your Cardro launch passcode has been changed successfully on this device.');
+    }catch(e){alert(e&&e.message?e.message:'Unable to change the passcode. Please try again.')}
+    finally{button.disabled=false}
+  });
+})();
+</script>
+
+<script id="cardro-v1213-offline-link-guard">
+(function(){
+  if(window.__cardroOfflineLinkGuardInstalled) return;
+  window.__cardroOfflineLinkGuardInstalled = true;
+  document.addEventListener('click', function(event){
+    if(navigator.onLine !== false) return;
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if(!link) return;
+    var raw = link.getAttribute('href');
+    if(!raw || raw.charAt(0)==='#' || /^(mailto:|tel:|javascript:|data:)/i.test(raw)) return;
+    try {
+      var destination = new URL(raw, document.baseURI);
+      if(destination.origin !== window.location.origin) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    } catch (_) {}
+  }, true);
 })();
 </script>
 </body>
