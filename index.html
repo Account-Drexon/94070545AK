@@ -229,6 +229,7 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101114">
+
 <style id="cardro-local-lock-styles">
 #cardroLocalLock{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:radial-gradient(ellipse at 50% 18%,rgba(21,145,234,.18),transparent 42%),linear-gradient(145deg,#050a13,#080e19 55%,#03060c);color:#f4f8ff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
 #cardroLocalLock[hidden]{display:none!important}#cardroLocalLock *{box-sizing:border-box}#cardroLocalLock .local-lock-panel{width:min(100%,430px);max-height:calc(100dvh - 36px);overflow:auto;padding:25px 22px 20px;border:1px solid rgba(132,185,232,.2);border-radius:25px;background:linear-gradient(160deg,rgba(20,33,51,.97),rgba(8,15,26,.99));box-shadow:0 28px 90px #0009,inset 0 1px #ffffff10;backdrop-filter:blur(18px)}
@@ -242,7 +243,6 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
 </style>
 </head>
 <body>
-
     <section id="cardroLocalLock" role="dialog" aria-modal="true" aria-labelledby="cardroLocalLockTitle">
       <div class="local-lock-panel">
         <div class="local-lock-brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
@@ -421,6 +421,8 @@ if(reauthRequired){
 }
 </script>
 
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+
 <script id="cardro-local-lock-behavior">
 (()=>{'use strict';
 const $=id=>document.getElementById(id),overlay=$('cardroLocalLock'),grid=$('cardroPatternGrid'),area=$('cardroPatternArea'),line=$('cardroPatternLine'),button=$('cardroLocalUnlock'),secondary=$('cardroLocalSecondary'),status=$('cardroLocalLockStatus'),title=$('cardroLocalLockTitle'),phraseBox=$('cardroPhraseBox'),phraseConfirm=$('cardroPhraseConfirm'),phraseRecovery=$('cardroPhraseRecovery'),passInput=$('cardroPasscodeInput'),error=$('cardroLockError');
@@ -465,7 +467,5 @@ try{if(sessionStorage.getItem(SESSION)==='1'){overlay.hidden=true;return}}catch(
 const r=record();if(!r){showPattern('setup')}else if(r.passcodeSalt&&r.passcodeHash){showPass('passUnlock')}else{showPattern('patternUnlock');status.textContent='Legacy device lock detected. Draw your saved pattern once, then register a six-digit launch passcode.'}
 })();
 </script>
-
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>
