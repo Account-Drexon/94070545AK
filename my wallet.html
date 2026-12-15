@@ -1,38 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=1280, initial-scale=1, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
-<script id="cardro-force-desktop-mode">
-(function () {
-  var DESIGN_WIDTH = 1280;
-  function applyDesktopViewport() {
-    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
-    var scale = Math.min(1, Math.max(0.1, screenWidth / DESIGN_WIDTH));
-    var meta = document.getElementById('cardro-desktop-viewport');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.id = 'cardro-desktop-viewport';
-      meta.name = 'viewport';
-      (document.head || document.documentElement).appendChild(meta);
-    }
-    meta.setAttribute('content',
-      'width=' + DESIGN_WIDTH +
-      ', initial-scale=' + scale.toFixed(4) +
-      ', user-scalable=yes, viewport-fit=cover');
-    document.documentElement.classList.add('cardro-desktop-mode');
-  }
-  applyDesktopViewport();
-  window.addEventListener('orientationchange', function () {
-    window.setTimeout(applyDesktopViewport, 180);
-  }, { passive: true });
-})();
-</script>
-<style id="cardro-force-desktop-layout">
-html.cardro-desktop-mode { min-width: 1280px !important; }
-body { min-width: 1280px !important; }
-</style>
     <meta charset="UTF-8">
-<title>Account | My Wallet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | My Wallet</title>
     <style>
         :root {
             --bg-color: #0b0e11;
@@ -232,7 +203,8 @@ body { min-width: 1280px !important; }
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
     <style>
         :root {
             --bg-color: #0b0e11;
@@ -441,31 +413,8 @@ html, body { background-color:#061329 !important; }
 html { min-height:100%; }
 </style>
 
-<style id="password-no-auto-zoom">
-/* Keep password entry at a stable size so focusing/typing never triggers mobile auto-zoom. */
-input[type="password"], input[type="password"]:focus {
-  font-size: 16px !important;
-  -webkit-text-size-adjust: 100%;
-  touch-action: manipulation;
-  transform: none;
-}
-</style>
-
-<style id="login-input-no-auto-zoom">
-/* Prevent automatic mobile zoom when entering login credentials; manual zoom remains available. */
-input[type="password"],
-form input,
-.auth-input-group input,
-.auth-input input,
-.input-wrap input,
-.field input,
-.login-card input,
-.login-form input {
-  font-size: 16px !important;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#101114">
 </head>
 <body>
 
@@ -673,6 +622,8 @@ form input,
 }
 </style>
 
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>
 
@@ -757,7 +708,8 @@ form input,
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<title>Fallback Copy Text</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fallback Copy Text</title>
     <style>
         .copy-container {
             display: flex;
@@ -891,7 +843,8 @@ form input,
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<title>Cardro X Pro Showcase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardro X Pro Showcase</title>
     <style>
         :root {
             --bg-color: #0a0a0c;
@@ -972,7 +925,8 @@ form input,
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<title>Tiny Persistent Digital Clock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiny Persistent Digital Clock</title>
   <style>
     * {
       box-sizing: border-box;
@@ -1078,7 +1032,8 @@ form input,
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<title>Session Code Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Code Verification</title>
     <style>
         :root {
             --primary: #0b0e11;
@@ -1415,7 +1370,8 @@ form input,
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<title>Web3 Header Component</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Header Component</title>
     <style>
         :root {
             --bg-glass: rgba(18, 20, 32, 0.65);
@@ -1742,7 +1698,8 @@ form input,
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<title>Movable Black Theme FAB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movable Black Theme FAB</title>
   <style>
     /* FAB Container */
     .fab-container {
@@ -2109,103 +2066,15 @@ form input,
 @keyframes receiptPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.receipt-access-button,.receipt-access-button:before,.receipt-details-panel{transition:none;animation:none}}
 </style>
-<style id="receipt-press-hold-verification-styles">
-#receiptAccessButton{position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#receiptAccessButton .receipt-hold-track{display:block!important;visibility:visible!important;opacity:1!important;box-sizing:border-box;height:5px;width:100%;min-width:100%;margin-top:8px;border-radius:99px;background:rgba(190,220,255,.22);overflow:hidden;flex:0 0 5px}
-#receiptAccessButton .receipt-hold-progress{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55b5ff 0%,#65d6ee 55%,#83f0c0 100%);transform:scaleX(0);transform-origin:left center;will-change:transform}
-#receiptAccessButton.is-holding .receipt-hold-progress{transform:scaleX(1)}
-#receiptAccessButton.is-verified .receipt-hold-progress{transform:scaleX(1)}
-#receiptAccessButton.is-verified{border-color:rgba(67,220,153,.85);box-shadow:0 0 0 2px rgba(67,220,153,.12),0 0 24px rgba(67,220,153,.18)}
-#receiptAccessButton .receipt-hold-status{display:block;font-size:10px;color:#a9c4e4;margin-top:5px;letter-spacing:.1px}
-#receiptAccessButton.is-verified .receipt-hold-status{color:#8ce9bd}
-#receiptAccessButton:disabled{cursor:default;opacity:.9}
-@media(prefers-reduced-motion:reduce){#receiptAccessButton .receipt-hold-progress{transition:none!important}}
-</style>
 <script id="receipt-access-button-script">
 (function(){
  const panel=document.getElementById('receiptDetailsPanel');
  const open=document.getElementById('receiptAccessButton');
  const close=document.getElementById('receiptCloseButton');
  if(!panel||!open||!close)return;
- const HOLD_MS=1600;
- let holdTimer=null, holding=false, completed=false, keyboardHolding=false;
- const copy=open.querySelector('.receipt-access-copy');
- if(copy && !copy.querySelector('.receipt-hold-track')){
-   const track=document.createElement('span');
-   track.className='receipt-hold-track';
-   track.setAttribute('aria-hidden','true');
-   track.innerHTML='<span class="receipt-hold-progress"></span>';
-   const status=document.createElement('span');
-   status.className='receipt-hold-status';
-   status.textContent='Press and hold to verify';
-   copy.append(track,status);
- }
- const status=open.querySelector('.receipt-hold-status');
- const progress=open.querySelector('.receipt-hold-progress');
- function setOpen(value){
-   panel.hidden=!value;
-   open.setAttribute('aria-expanded',String(value));
-   open.querySelector('strong').textContent=value?'Receipt Verified':'View Receipt';
-   if(value){
-     open.classList.add('is-verified');
-     status.textContent='Verification complete';
-     panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-   }
- }
- function resetHold(){
-   if(holdTimer!==null)clearTimeout(holdTimer);
-   holdTimer=null;holding=false;keyboardHolding=false;
-   open.classList.remove('is-holding');
-   if(progress){
-     progress.style.transition='none';
-     progress.style.transform='scaleX(0)';
-     void progress.offsetWidth;
-     progress.style.transition='';
-   }
-   if(status)status.textContent='Press and hold to verify';
- }
- function startHold(){
-   if(completed||!panel.hidden||holding)return;
-   holding=true;
-   if(progress){
-     progress.style.transition='none';
-     progress.style.transform='scaleX(0)';
-     void progress.offsetWidth;
-   }
-   open.classList.add('is-holding');
-   if(progress){
-     void progress.offsetWidth;
-     progress.style.transition='transform '+HOLD_MS+'ms linear';
-     requestAnimationFrame(function(){ if(holding) progress.style.transform='scaleX(1)'; });
-   }
-   status.textContent='Keep holding…';
-   holdTimer=setTimeout(function(){
-     completed=true;holding=false;holdTimer=null;
-     open.classList.remove('is-holding');
-     open.classList.add('is-verified');
-     if(progress){progress.style.transition='none';progress.style.transform='scaleX(1)';}
-     setOpen(true);
-   },HOLD_MS);
- }
- open.addEventListener('pointerdown',function(e){if(e.button!==undefined&&e.button!==0)return;startHold();});
- ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(function(name){
-   open.addEventListener(name,function(){if(holding)resetHold();});
- });
- open.addEventListener('keydown',function(e){
-   if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();keyboardHolding=true;startHold();}
- });
- open.addEventListener('keyup',function(e){
-   if((e.key===' '||e.key==='Enter')&&keyboardHolding&&holding)resetHold();
- });
- open.addEventListener('contextmenu',function(e){e.preventDefault();});
- close.addEventListener('click',function(){
-   setOpen(false);
-   // A new hold is required every time the receipt is reopened.
-   completed=false;
-   open.classList.remove('is-verified');
-   resetHold();
-   open.focus();
- });
+ function setOpen(value){panel.hidden=!value;open.setAttribute('aria-expanded',String(value));open.querySelector('strong').textContent=value?'Hide Receipt':'View Receipt';if(value){panel.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+ open.addEventListener('click',function(){setOpen(panel.hidden)});
+ close.addEventListener('click',function(){setOpen(false);open.focus();});
 })();
 </script>
 </body>
@@ -2409,7 +2278,7 @@ body {
     <div class="wallet-pref-row"><div><strong>Mask sensitive information</strong><small>Blur the address and seed phrase when the wallet opens.</small></div><label class="wallet-pref-switch"><input id="prefMaskSensitive" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Auto-hide revealed details</strong><small>Hide sensitive details again after the selected time.</small></div><select id="prefAutoHide"><option value="0">Never (until closed)</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></div>
     <div class="wallet-pref-row"><div><strong>Confirm before copying</strong><small>Ask before copying address or seed phrase.</small></div><label class="wallet-pref-switch"><input id="prefConfirmCopy" type="checkbox"><span></span></label></div>
-    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option><option>Ethereum Sepolia (testnet)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Ethereum Sepolia (testnet)</option><option>Tether (TRC-20)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
     <div class="wallet-pref-row"><div><strong>Currency display</strong><small>Preferred currency label (no live conversion).</small></div><select id="prefCurrency"><option value="USDT">USDT (₮)</option><option value="USD">USD ($)</option></select></div>
     <div class="wallet-pref-row"><div><strong>Reduce animations</strong><small>Use less motion for transitions.</small></div><label class="wallet-pref-switch"><input id="prefReduceMotion" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Copy feedback</strong><small>Show a brief copied confirmation.</small></div><label class="wallet-pref-switch"><input id="prefCopyFeedback" type="checkbox"><span></span></label></div>

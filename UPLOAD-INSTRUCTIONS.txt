@@ -1,0 +1,1 @@
+Upload ALL contents of this ZIP to the ROOT of the matching GitHub repository, replacing the existing HTML files. Keep the icons folder, manifest.webmanifest and service-worker.js at the repository root. Do not upload the enclosing folder itself. GitHub Pages must be enabled and served over HTTPS.

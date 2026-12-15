@@ -1103,6 +1103,9 @@ body.login-card-open #login-card-toggle {
 }
 </style>
 
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#101114">
 </head>
 <body class="login-card-closed">
 
@@ -1437,5 +1440,7 @@ function validateAndRedirect(inputId, inputPassword) {
 })();
 </script>
 
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>

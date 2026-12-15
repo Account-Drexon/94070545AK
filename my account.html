@@ -287,6 +287,9 @@ form input,
   text-size-adjust: 100%;
 }
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#101114">
 </head>
 <body>
 
@@ -725,6 +728,8 @@ form input,
 })();
 </script>
 
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 
 <style id="three-action-controls-container-alignment">
