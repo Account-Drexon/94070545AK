@@ -9,7 +9,7 @@
   try { startedAt = Number(sessionStorage.getItem(key) || 0); } catch (e) {}
   if (!startedAt || !Number.isFinite(startedAt) || Date.now() - startedAt >= 3 * 60 * 1000) {
     try { sessionStorage.removeItem(key); } catch (e) {}
-    window.location.replace('index.html');
+    window.location.replace('indexx.html');
   }
 })();
 </script>

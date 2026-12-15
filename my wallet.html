@@ -2066,15 +2066,73 @@ html { min-height:100%; }
 @keyframes receiptPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.receipt-access-button,.receipt-access-button:before,.receipt-details-panel{transition:none;animation:none}}
 </style>
+<style id="receipt-loading-state-styles">
+.receipt-access-button.is-loading{cursor:wait;opacity:.94;transform:none!important}
+.receipt-loading-track{display:block;width:100%;height:4px;margin-top:9px;overflow:hidden;border-radius:999px;background:rgba(169,217,255,.18)}
+.receipt-loading-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#62b7ff,#c0e5ff);transition:width 1.2s linear;box-shadow:0 0 8px rgba(98,183,255,.45)}
+@media(prefers-reduced-motion:reduce){.receipt-loading-fill{transition:none}}
+</style>
 <script id="receipt-access-button-script">
 (function(){
  const panel=document.getElementById('receiptDetailsPanel');
  const open=document.getElementById('receiptAccessButton');
  const close=document.getElementById('receiptCloseButton');
  if(!panel||!open||!close)return;
- function setOpen(value){panel.hidden=!value;open.setAttribute('aria-expanded',String(value));open.querySelector('strong').textContent=value?'Hide Receipt':'View Receipt';if(value){panel.scrollIntoView({behavior:'smooth',block:'nearest'});}}
- open.addEventListener('click',function(){setOpen(panel.hidden)});
- close.addEventListener('click',function(){setOpen(false);open.focus();});
+ const title=open.querySelector('strong');
+ const subtitle=open.querySelector('small');
+ const originalTitle=title?title.textContent:'View Receipt';
+ const originalSubtitle=subtitle?subtitle.textContent:'Open transaction details';
+ const icon=open.querySelector('.receipt-access-icon');
+ const arrow=open.querySelector('.receipt-access-arrow');
+ let loadingTimer=null;
+ let track=null;
+ function clearLoading(){
+   if(loadingTimer!==null){window.clearTimeout(loadingTimer);loadingTimer=null;}
+   if(track){track.remove();track=null;}
+   open.disabled=false;
+   open.classList.remove('is-loading');
+   open.removeAttribute('aria-busy');
+   if(icon)icon.textContent='▤';
+   if(arrow)arrow.style.visibility='';
+ }
+ function setOpen(value){
+   panel.hidden=!value;
+   open.setAttribute('aria-expanded',String(value));
+   if(title)title.textContent=value?'Hide Receipt':originalTitle;
+   if(subtitle)subtitle.textContent=value?'Transaction details loaded':originalSubtitle;
+   if(value)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ open.addEventListener('click',function(){
+   if(open.disabled)return;
+   if(!panel.hidden){setOpen(false);return;}
+   open.disabled=true;
+   open.classList.add('is-loading');
+   open.setAttribute('aria-busy','true');
+   if(title)title.textContent='Loading Receipt...';
+   if(subtitle)subtitle.textContent='Please wait';
+   track=document.createElement('span');
+   track.className='receipt-loading-track';
+   track.setAttribute('role','progressbar');
+   track.setAttribute('aria-label','Loading receipt');
+   track.setAttribute('aria-valuemin','0');
+   track.setAttribute('aria-valuemax','100');
+   const fill=document.createElement('span');
+   fill.className='receipt-loading-fill';
+   track.appendChild(fill);
+   const copy=open.querySelector('.receipt-access-copy');
+   if(copy)copy.appendChild(track);
+   if(arrow)arrow.style.visibility='hidden';
+   requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width='100%';track.setAttribute('aria-valuenow','100');});});
+   loadingTimer=window.setTimeout(function(){
+     clearLoading();
+     setOpen(true);
+   },1250);
+ });
+ close.addEventListener('click',function(){
+   clearLoading();
+   setOpen(false);
+   open.focus();
+ });
 })();
 </script>
 </body>
