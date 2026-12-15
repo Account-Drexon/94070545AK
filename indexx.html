@@ -1106,8 +1106,88 @@ body.login-card-open #login-card-toggle {
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101114">
+
+<style id="cardro-local-lock-styles">
+  #cardroLocalLock {
+    position: fixed; inset: 0; z-index: 20000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; background:
+      radial-gradient(circle at 50% 42%, rgba(0,255,204,.10), transparent 34%),
+      rgba(3, 5, 12, .97);
+    color: #fff; font-family: Inter, system-ui, -apple-system, sans-serif;
+    text-align: center;
+  }
+  #cardroLocalLock[hidden] { display: none !important; }
+  #cardroLocalLock .local-lock-panel { width: min(100%, 390px); }
+  #cardroLocalLock .local-lock-brand {
+    color: #fff; font-size: 20px; font-weight: 800; letter-spacing: .5px;
+    margin-bottom: 42px;
+  }
+  #cardroLocalLock .local-lock-brand span { color: #1591EA; }
+  #cardroLocalLock .local-lock-ring {
+    width: 142px; height: 142px; margin: 0 auto 28px;
+    border: 1px solid rgba(0,255,204,.35); border-radius: 50%;
+    display: grid; place-items: center; position: relative;
+    box-shadow: 0 0 38px rgba(0,255,204,.08), inset 0 0 28px rgba(0,255,204,.04);
+  }
+  #cardroLocalLock .local-lock-ring:before {
+    content: ""; position: absolute; inset: 9px; border: 1px dashed rgba(0,255,204,.28);
+    border-radius: 50%;
+  }
+  #cardroLocalLock .local-lock-fingerprint {
+    width: 76px; height: 76px; color: #00ffcc;
+    filter: drop-shadow(0 0 10px rgba(0,255,204,.28));
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  #cardroLocalLock h1 { font-size: 23px; margin: 0 0 10px; letter-spacing: -.4px; }
+  #cardroLocalLock .local-lock-subtitle {
+    color: #9aa3b2; font-size: 13px; line-height: 1.6; margin: 0 auto 27px;
+    max-width: 310px;
+  }
+  #cardroLocalUnlock {
+    width: 100%; min-height: 50px; border: 1px solid rgba(0,255,204,.48);
+    border-radius: 13px; background: rgba(0,255,204,.10); color: #00ffcc;
+    font-weight: 700; font-size: 13px; letter-spacing: 1px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: background .2s, transform .2s;
+  }
+  #cardroLocalUnlock:active { transform: scale(.985); background: rgba(0,255,204,.18); }
+  #cardroLocalLock .local-lock-note {
+    color: #737d8d; font-size: 10px; line-height: 1.55; margin: 18px auto 0;
+    max-width: 320px;
+  }
+  #cardroLocalLock.scanning .local-lock-ring {
+    animation: cardroLockPulse 1s ease-in-out infinite;
+    border-color: #00ffcc;
+  }
+  #cardroLocalLock.scanning .local-lock-fingerprint { transform: scale(1.08); opacity: .72; }
+  #cardroLocalLock.scanning #cardroLocalUnlock { opacity: .7; cursor: wait; }
+  @keyframes cardroLockPulse {
+    0%,100% { box-shadow: 0 0 18px rgba(0,255,204,.10), inset 0 0 18px rgba(0,255,204,.03); }
+    50% { box-shadow: 0 0 42px rgba(0,255,204,.26), inset 0 0 28px rgba(0,255,204,.10); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cardroLocalLock *, #cardroLocalLock *:before { animation: none !important; transition: none !important; }
+  }
+</style>
+
 </head>
 <body class="login-card-closed">
+
+    <section id="cardroLocalLock" role="dialog" aria-modal="true" aria-labelledby="cardroLocalLockTitle">
+      <div class="local-lock-panel">
+        <div class="local-lock-brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
+        <div class="local-lock-ring" aria-hidden="true">
+          <svg class="local-lock-fingerprint" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 27C13 15 21 8 32 8s19 7 20 19M18 28c.5-8 6-14 14-14s13.5 6 14 14M24 28c0-4.5 3.2-8 8-8s8 3.5 8 8c0 13-1.5 20-5 27M30 29c0-1.4.7-2.3 2-2.3s2 .9 2 2.3c0 11-1 17-3 22M18 34c-.2 7-1.2 12-3.5 17M46 34c-.2 5-1 9-2.5 12M24 38c-.3 5-1 8-2.2 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="cardroLocalLockTitle">Welcome back</h1>
+        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Tap below to pass the local access screen before opening your Cardro login.</p>
+        <button type="button" id="cardroLocalUnlock">TAP TO UNLOCK</button>
+        <p class="local-lock-note">Local visual lock only. This does not scan or verify your fingerprint or face and is not a secure authentication method.</p>
+      </div>
+    </section>
+
 
     <button type="button" id="login-card-toggle" aria-controls="loginCard" aria-expanded="false">OPEN LOGIN</button>
     <div class="matrix-bg"></div>
@@ -1442,5 +1522,39 @@ function validateAndRedirect(inputId, inputPassword) {
 
 
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+
+<script id="cardro-local-lock-behavior">
+(() => {
+  const overlay = document.getElementById('cardroLocalLock');
+  const unlockButton = document.getElementById('cardroLocalUnlock');
+  const status = document.getElementById('cardroLocalLockStatus');
+  if (!overlay || !unlockButton) return;
+
+  // This only remembers the local screen dismissal for the current tab session.
+  try {
+    if (sessionStorage.getItem('cardro_local_gate_passed') === '1') {
+      overlay.hidden = true;
+      return;
+    }
+  } catch (_) {}
+
+  unlockButton.addEventListener('click', () => {
+    if (unlockButton.disabled) return;
+    unlockButton.disabled = true;
+    overlay.classList.add('scanning');
+    status.textContent = 'Opening your Cardro login…';
+    unlockButton.textContent = 'PLEASE WAIT';
+
+    window.setTimeout(() => {
+      try { sessionStorage.setItem('cardro_local_gate_passed', '1'); } catch (_) {}
+      overlay.hidden = true;
+      overlay.classList.remove('scanning');
+      unlockButton.disabled = false;
+      unlockButton.textContent = 'TAP TO UNLOCK';
+    }, 1100);
+  });
+})();
+</script>
+
 </body>
 </html>
