@@ -1108,66 +1108,17 @@ body.login-card-open #login-card-toggle {
 <meta name="theme-color" content="#101114">
 
 <style id="cardro-local-lock-styles">
-  #cardroLocalLock {
-    position: fixed; inset: 0; z-index: 20000;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; background:
-      radial-gradient(circle at 50% 42%, rgba(0,255,204,.10), transparent 34%),
-      rgba(3, 5, 12, .97);
-    color: #fff; font-family: Inter, system-ui, -apple-system, sans-serif;
-    text-align: center;
-  }
-  #cardroLocalLock[hidden] { display: none !important; }
-  #cardroLocalLock .local-lock-panel { width: min(100%, 390px); }
-  #cardroLocalLock .local-lock-brand {
-    color: #fff; font-size: 20px; font-weight: 800; letter-spacing: .5px;
-    margin-bottom: 42px;
-  }
-  #cardroLocalLock .local-lock-brand span { color: #1591EA; }
-  #cardroLocalLock .local-lock-ring {
-    width: 142px; height: 142px; margin: 0 auto 28px;
-    border: 1px solid rgba(0,255,204,.35); border-radius: 50%;
-    display: grid; place-items: center; position: relative;
-    box-shadow: 0 0 38px rgba(0,255,204,.08), inset 0 0 28px rgba(0,255,204,.04);
-  }
-  #cardroLocalLock .local-lock-ring:before {
-    content: ""; position: absolute; inset: 9px; border: 1px dashed rgba(0,255,204,.28);
-    border-radius: 50%;
-  }
-  #cardroLocalLock .local-lock-fingerprint {
-    width: 76px; height: 76px; color: #00ffcc;
-    filter: drop-shadow(0 0 10px rgba(0,255,204,.28));
-    transition: transform .2s ease, opacity .2s ease;
-  }
-  #cardroLocalLock h1 { font-size: 23px; margin: 0 0 10px; letter-spacing: -.4px; }
-  #cardroLocalLock .local-lock-subtitle {
-    color: #9aa3b2; font-size: 13px; line-height: 1.6; margin: 0 auto 27px;
-    max-width: 310px;
-  }
-  #cardroLocalUnlock {
-    width: 100%; min-height: 50px; border: 1px solid rgba(0,255,204,.48);
-    border-radius: 13px; background: rgba(0,255,204,.10); color: #00ffcc;
-    font-weight: 700; font-size: 13px; letter-spacing: 1px; cursor: pointer;
-    -webkit-tap-highlight-color: transparent; transition: background .2s, transform .2s;
-  }
-  #cardroLocalUnlock:active { transform: scale(.985); background: rgba(0,255,204,.18); }
-  #cardroLocalLock .local-lock-note {
-    color: #737d8d; font-size: 10px; line-height: 1.55; margin: 18px auto 0;
-    max-width: 320px;
-  }
-  #cardroLocalLock.scanning .local-lock-ring {
-    animation: cardroLockPulse 1s ease-in-out infinite;
-    border-color: #00ffcc;
-  }
-  #cardroLocalLock.scanning .local-lock-fingerprint { transform: scale(1.08); opacity: .72; }
-  #cardroLocalLock.scanning #cardroLocalUnlock { opacity: .7; cursor: wait; }
-  @keyframes cardroLockPulse {
-    0%,100% { box-shadow: 0 0 18px rgba(0,255,204,.10), inset 0 0 18px rgba(0,255,204,.03); }
-    50% { box-shadow: 0 0 42px rgba(0,255,204,.26), inset 0 0 28px rgba(0,255,204,.10); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #cardroLocalLock *, #cardroLocalLock *:before { animation: none !important; transition: none !important; }
-  }
+#cardroLocalLock{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 20%,rgba(21,145,234,.18),transparent 42%),linear-gradient(145deg,#050a13,#080e19 55%,#03060c);color:#f4f8ff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
+#cardroLocalLock[hidden]{display:none!important}#cardroLocalLock .local-lock-panel{width:min(100%,410px);padding:30px 25px 24px;border:1px solid rgba(132,185,232,.2);border-radius:25px;background:linear-gradient(160deg,rgba(20,33,51,.96),rgba(8,15,26,.98));box-shadow:0 28px 90px #0009,inset 0 1px #ffffff10;backdrop-filter:blur(18px)}
+#cardroLocalLock .local-lock-brand{font-size:19px;font-weight:850;letter-spacing:1.1px;margin-bottom:25px}#cardroLocalLock .local-lock-brand span{color:#39a9ff}
+#cardroLocalLock .local-lock-seal{width:112px;height:112px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;position:relative;border:1px solid #39a9ff80;background:radial-gradient(circle,#2397ef2e,#0d233a33 65%);box-shadow:0 0 38px #1b8be226,inset 0 0 25px #39a9ff1a}
+#cardroLocalLock .local-lock-seal:before{content:"";position:absolute;inset:8px;border:1px dashed #73c1ff59;border-radius:50%}#cardroLocalLock .local-lock-seal svg{width:54px;height:54px;color:#69c5ff;filter:drop-shadow(0 0 9px #39a9ff59)}
+#cardroLocalLock h1{font-size:22px;letter-spacing:-.4px;margin:0 0 9px}#cardroLocalLock .local-lock-subtitle{font-size:12.5px;line-height:1.65;color:#aab9ca;margin:0 auto 19px;max-width:315px}
+#cardroLocalLock input{width:100%;height:53px;box-sizing:border-box;border:1px solid #7daad34d;border-radius:13px;background:#030911b8;color:#f4f8ff;text-align:center;letter-spacing:10px;font:700 21px/1 system-ui;outline:none;margin:0 0 12px}#cardroLocalLock input:focus{border-color:#42aaff;box-shadow:0 0 0 3px #2d9df221}#cardroLocalLock input::placeholder{color:#63768a;letter-spacing:5px;font-size:13px}
+#cardroLocalUnlock{width:100%;min-height:51px;border:1px solid #53b1ffb0;border-radius:13px;background:linear-gradient(120deg,#1478c8,#15539b);color:white;font-size:12px;font-weight:800;letter-spacing:1.1px;cursor:pointer;box-shadow:0 8px 24px #0d69b83b}#cardroLocalUnlock:active{transform:scale(.985);filter:brightness(1.12)}#cardroLocalUnlock:disabled{opacity:.55;cursor:wait}
+#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:16px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
+#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:15px auto 0;max-width:330px}#cardroLocalLock.scanning .local-lock-seal{animation:cardroLockPulse 1.05s ease-in-out infinite}#cardroLocalLock.error #cardroLocalPin{border-color:#e46e78;animation:cardroLockShake .28s linear}
+@keyframes cardroLockPulse{50%{box-shadow:0 0 42px #2d9df261,inset 0 0 30px #39a9ff29;transform:scale(1.035)}}@keyframes cardroLockShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){#cardroLocalLock *{animation:none!important;transition:none!important}}
 </style>
 
 </head>
@@ -1176,15 +1127,14 @@ body.login-card-open #login-card-toggle {
     <section id="cardroLocalLock" role="dialog" aria-modal="true" aria-labelledby="cardroLocalLockTitle">
       <div class="local-lock-panel">
         <div class="local-lock-brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
-        <div class="local-lock-ring" aria-hidden="true">
-          <svg class="local-lock-fingerprint" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 27C13 15 21 8 32 8s19 7 20 19M18 28c.5-8 6-14 14-14s13.5 6 14 14M24 28c0-4.5 3.2-8 8-8s8 3.5 8 8c0 13-1.5 20-5 27M30 29c0-1.4.7-2.3 2-2.3s2 .9 2 2.3c0 11-1 17-3 22M18 34c-.2 7-1.2 12-3.5 17M46 34c-.2 5-1 9-2.5 12M24 38c-.3 5-1 8-2.2 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h1 id="cardroLocalLockTitle">Device biometric lock</h1>
-        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Register this device once. After setup, Cardro will request this device’s built-in biometric or screen-lock verification before showing your login.</p>
+        <div class="local-lock-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 6 52 14v15c0 13-8 23-20 29C20 52 12 42 12 29V14L32 6Z" stroke="currentColor" stroke-width="2.2"/><path d="m22 32 7 7 14-15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h1 id="cardroLocalLockTitle">Secure this device</h1>
+        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Create a private 6-digit Cardro access code for this browser. Your existing TAG ID and password login will appear after this device is unlocked.</p>
+        <input id="cardroLocalPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="6-DIGIT CODE" aria-label="Six digit Cardro access code">
+        <input id="cardroLocalPinConfirm" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="CONFIRM CODE" aria-label="Confirm six digit Cardro access code" style="display:none">
         <button type="button" id="cardroLocalUnlock">REGISTER THIS DEVICE</button>
-        <p class="local-lock-note">Each browser/device must be registered separately. Your fingerprint or face data stays with the device. Depending on your device settings, it may ask for a fingerprint, Face ID, or device PIN. This local lock is not server-verified security.</p>
+        <div class="local-lock-meta"><span class="local-lock-dot"></span><span>DEVICE-LOCAL ACCESS CONTROL</span></div>
+        <p class="local-lock-note">Each browser/device registers separately. The code is stored locally as a salted cryptographic hash; it is not sent to a server. This custom lock is an access gate, not genuine fingerprint or face recognition, and does not replace your account password.</p>
       </div>
     </section>
 
@@ -1524,223 +1474,26 @@ function validateAndRedirect(inputId, inputPassword) {
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 
 <script id="cardro-local-lock-behavior">
-(() => {
-  'use strict';
-
-  const overlay = document.getElementById('cardroLocalLock');
-  const unlockButton = document.getElementById('cardroLocalUnlock');
-  const status = document.getElementById('cardroLocalLockStatus');
-  const title = document.getElementById('cardroLocalLockTitle');
-  if (!overlay || !unlockButton || !status || !title) return;
-
-  const STORAGE_KEY = 'cardro_local_webauthn_device_credential_v1';
-  const SESSION_KEY = 'cardro_local_gate_passed';
-  const rpId = window.location.hostname;
-  let busy = false;
-
-  const toBase64Url = (buffer) => {
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-  };
-
-  const fromBase64Url = (value) => {
-    const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((value.length + 3) % 4);
-    const binary = atob(padded);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    return bytes;
-  };
-
-  const randomBytes = (length = 32) => {
-    const bytes = new Uint8Array(length);
-    crypto.getRandomValues(bytes);
-    return bytes;
-  };
-
-  const readCredential = () => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const saved = JSON.parse(raw);
-      if (!saved || saved.rpId !== rpId || !saved.credentialId || !saved.userId) return null;
-      return saved;
-    } catch (_) {
-      return null;
-    }
-  };
-
-  const setBusy = (value, message) => {
-    busy = value;
-    unlockButton.disabled = value;
-    overlay.classList.toggle('scanning', value);
-    if (message) status.textContent = message;
-    unlockButton.textContent = value ? 'VERIFYING…' : (readCredential() ? 'UNLOCK WITH BIOMETRICS' : 'REGISTER THIS DEVICE');
-  };
-
-  const showError = (message) => {
-    setBusy(false);
-    status.textContent = message;
-    title.textContent = 'Biometric setup required';
-  };
-
-  const passGate = () => {
-    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-    overlay.hidden = true;
-    overlay.classList.remove('scanning');
-    unlockButton.disabled = false;
-  };
-
-  const checkSupport = () => {
-    if (!window.isSecureContext) {
-      throw new Error('Biometric access requires HTTPS. Open your Cardro website using its secure https:// address.');
-    }
-    if (!window.PublicKeyCredential || !navigator.credentials || !navigator.credentials.create || !navigator.credentials.get) {
-      throw new Error('This browser does not support device passkey authentication. Please use an up-to-date Chrome, Edge, or Safari browser.');
-    }
-  };
-
-  const registerThisDevice = async () => {
-    const userId = randomBytes(32);
-    const challenge = randomBytes(32);
-    const deviceLabel = 'cardro-device-' + toBase64Url(randomBytes(8));
-
-    const credential = await navigator.credentials.create({
-      publicKey: {
-        challenge,
-        rp: { name: 'Cardro', id: rpId },
-        user: {
-          id: userId,
-          name: deviceLabel,
-          displayName: 'Cardro on this device'
-        },
-        pubKeyCredParams: [
-          { type: 'public-key', alg: -7 },
-          { type: 'public-key', alg: -257 }
-        ],
-        authenticatorSelection: {
-          authenticatorAttachment: 'platform',
-          residentKey: 'required',
-          requireResidentKey: true,
-          userVerification: 'required'
-        },
-        attestation: 'none',
-        timeout: 60000
-      }
-    });
-
-    if (!credential || !credential.rawId) {
-      throw new Error('Your device did not complete biometric registration. Please try again.');
-    }
-
-    const saved = {
-      credentialId: toBase64Url(credential.rawId),
-      userId: toBase64Url(userId),
-      rpId,
-      createdAt: new Date().toISOString(),
-      method: 'platform-webauthn'
-    };
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    } catch (_) {
-      throw new Error('This browser cannot save the device registration. Enable site storage and try again.');
-    }
-
-    // Registration itself required user verification from the device authenticator.
-    passGate();
-  };
-
-  const unlockThisDevice = async (saved) => {
-    const challenge = randomBytes(32);
-    const assertion = await navigator.credentials.get({
-      publicKey: {
-        challenge,
-        rpId,
-        allowCredentials: [{
-          type: 'public-key',
-          id: fromBase64Url(saved.credentialId)
-        }],
-        userVerification: 'required',
-        timeout: 60000
-      }
-    });
-
-    if (!assertion || !assertion.response || !assertion.response.clientDataJSON) {
-      throw new Error('Your device did not complete biometric verification. Please try again.');
-    }
-
-    // Check the browser-returned ceremony metadata and the device-specific credential.
-    // The authenticator performs its local user-verification step before returning an assertion.
-    const clientData = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
-    const expectedChallenge = toBase64Url(challenge);
-    const actualChallenge = String(clientData.challenge || '').replace(/=+$/g, '');
-    const actualCredentialId = toBase64Url(assertion.rawId);
-
-    if (clientData.type !== 'webauthn.get' ||
-        clientData.origin !== window.location.origin ||
-        actualChallenge !== expectedChallenge ||
-        actualCredentialId !== saved.credentialId) {
-      throw new Error('The device verification could not be confirmed. Please try again.');
-    }
-
-    if (assertion.response.userHandle) {
-      const returnedUserId = toBase64Url(assertion.response.userHandle);
-      if (returnedUserId !== saved.userId) {
-        throw new Error('This passkey does not match the registration saved on this device.');
-      }
-    }
-
-    passGate();
-  };
-
-  const start = async () => {
-    if (busy) return;
-    try {
-      checkSupport();
-      const saved = readCredential();
-      setBusy(true, saved
-        ? 'Confirm your identity using your device’s biometric or screen-lock prompt…'
-        : 'Follow your device prompt to register its built-in biometric authenticator…');
-
-      if (saved) {
-        await unlockThisDevice(saved);
-      } else {
-        await registerThisDevice();
-      }
-    } catch (error) {
-      let message = 'Biometric authentication was not completed. Please try again.';
-      if (error && error.name === 'NotAllowedError') {
-        message = 'Verification was cancelled or timed out. Tap the button and try again.';
-      } else if (error && error.name === 'InvalidStateError') {
-        message = 'This device already has a matching authenticator. Clear this site’s Cardro registration and register again, or use the original browser profile.';
-      } else if (error && error.message) {
-        message = error.message;
-      }
-      showError(message);
-    }
-  };
-
-  try {
-    if (sessionStorage.getItem(SESSION_KEY) === '1') {
-      overlay.hidden = true;
-      return;
-    }
-  } catch (_) {}
-
-  const existing = readCredential();
-  if (existing) {
-    title.textContent = 'Welcome back';
-    status.textContent = 'Use this device’s registered biometric or screen-lock verification to open your Cardro login.';
-    unlockButton.textContent = 'UNLOCK WITH BIOMETRICS';
-  } else {
-    title.textContent = 'Register this device';
-    status.textContent = 'Set up this device once. Your existing TAG ID and password login will appear after successful device verification.';
-    unlockButton.textContent = 'REGISTER THIS DEVICE';
-  }
-
-  unlockButton.addEventListener('click', start);
+(()=>{'use strict';
+const overlay=document.getElementById('cardroLocalLock'),button=document.getElementById('cardroLocalUnlock'),pin=document.getElementById('cardroLocalPin'),confirmPin=document.getElementById('cardroLocalPinConfirm'),status=document.getElementById('cardroLocalLockStatus'),title=document.getElementById('cardroLocalLockTitle');
+if(!overlay||!button||!pin||!confirmPin||!status||!title)return;
+const KEY='cardro_local_pin_gate_v2',SESSION='cardro_local_gate_passed_v2',enc=new TextEncoder();let busy=false;
+const bytes=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return a;},b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const record=()=>{try{const r=JSON.parse(localStorage.getItem(KEY)||'null');return r&&r.salt&&r.hash&&r.iterations===310000?r:null}catch(_){return null}};
+async function derive(v,salt){if(!crypto.subtle)throw Error('Secure local cryptography is unavailable. Open Cardro using its HTTPS website address.');const k=await crypto.subtle.importKey('raw',enc.encode(v),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,256)}
+function busySet(v,msg){busy=v;button.disabled=v;pin.disabled=v;confirmPin.disabled=v;overlay.classList.toggle('scanning',v);if(msg)status.textContent=msg;button.textContent=v?'SECURING…':(record()?'UNLOCK CARDRO':'REGISTER THIS DEVICE')}
+function pass(){try{sessionStorage.setItem(SESSION,'1')}catch(_){}overlay.hidden=true;overlay.classList.remove('scanning','error')}
+function fail(msg){overlay.classList.add('error');busySet(false,msg);pin.value='';confirmPin.value='';pin.focus()}
+async function submit(){if(busy)return;const value=pin.value.trim();if(!/^[0-9]{6}$/.test(value)){fail('Enter exactly 6 digits to continue.');return}busySet(true,'Applying device-local security checks…');
+try{const saved=record();if(!saved){if(!/^[0-9]{6}$/.test(confirmPin.value.trim()))throw Error('Enter the 6-digit code again to confirm registration.');if(value!==confirmPin.value.trim())throw Error('The two access codes do not match. Please enter them again.');const salt=bytes(16),hash=await derive(value,salt);localStorage.setItem(KEY,JSON.stringify({salt:b64(salt),hash:b64(hash),iterations:310000,createdAt:new Date().toISOString(),version:2}));title.textContent='Device registered';status.textContent='This browser is now registered. Your Cardro login is ready.';pass()
+}else{const attemptsKey=KEY+'_attempts';let attempts=0;try{attempts=Number(localStorage.getItem(attemptsKey)||0)||0}catch(_){}const last=Number(sessionStorage.getItem(attemptsKey+'_time')||0),wait=Math.min(300,Math.max(0,Math.pow(2,Math.max(0,attempts-4))*5)),remaining=wait-Math.floor((Date.now()-last)/1000);if(remaining>0)throw Error('Security pause active. Try again in '+remaining+' seconds.');
+const actual=new Uint8Array(await derive(value,Uint8Array.from(atob(saved.salt),c=>c.charCodeAt(0)))),expected=Uint8Array.from(atob(saved.hash),c=>c.charCodeAt(0));let diff=actual.length^expected.length;for(let i=0;i<Math.min(actual.length,expected.length);i++)diff|=actual[i]^expected[i];
+if(diff!==0){attempts++;try{localStorage.setItem(attemptsKey,String(attempts));sessionStorage.setItem(attemptsKey+'_time',String(Date.now()))}catch(_){}throw Error(attempts>=5?'Access code incorrect. A short security pause is now active.':'Access code incorrect. Please try again.')}
+try{localStorage.removeItem(attemptsKey);sessionStorage.removeItem(attemptsKey+'_time')}catch(_){}title.textContent='Access verified';status.textContent='This device has been unlocked successfully.';pass()}}
+catch(e){fail(e&&e.message?e.message:'Unable to complete local device verification. Please try again.')}finally{if(!overlay.hidden)busySet(false)}}
+try{if(sessionStorage.getItem(SESSION)==='1'){overlay.hidden=true;return}}catch(_){}
+if(record()){confirmPin.style.display='none';title.textContent='Welcome back';status.textContent='Enter the 6-digit access code registered on this browser to open your Cardro login.';button.textContent='UNLOCK CARDRO';pin.autocomplete='current-password'}else{confirmPin.style.display='block';title.textContent='Register this device';status.textContent='Create a private 6-digit Cardro access code for this browser. Your existing TAG ID and password login will appear after this device is unlocked.';button.textContent='REGISTER THIS DEVICE'}
+button.addEventListener('click',submit);pin.addEventListener('keydown',e=>{if(e.key==='Enter'){if(confirmPin.style.display!=='none')confirmPin.focus();else submit()}});confirmPin.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
 })();
 </script>
 
