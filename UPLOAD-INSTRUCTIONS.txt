@@ -50,3 +50,14 @@ SCHEDULED PUSH NOTIFICATION CONTROL FILE:
 
 APP VERSION DISPLAY:
 - CARDRO app version remains 12.1.3. The scheduled notification feature does not change the displayed app version.
+
+
+PROFESSIONAL NOTIFICATION / INSTALL UPDATE:
+- CARDRO continues to display app version 12.1.3.
+- The notification center no longer displays the test-alert button or local reminder
+  scheduling form. Scheduled entries remain controlled in push-notifications.js.
+- Notification sound is enabled by default. Actual sound is controlled by browser
+  and device notification settings; ensure CARDRO notifications are not muted.
+- install-prompt.js provides the browser's native install prompt where supported,
+  and installation instructions where the browser requires manual installation.
+- Upload all files to the repository root and refresh/update the installed PWA.

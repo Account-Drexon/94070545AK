@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cardro-pwa-v12.1.3-scheduled-push-2';
-const APP_FILES = ["./", "./index.html", "./cardro-pro.html", "./terms.html", "./indexx.html", "./home.html", "./my account.html", "./my wallet.html", "./icons/icon-maskable-512.png", "./icons/icon-512.png", "./icons/icon-192.png", "./local-notifications.js", "./push-notifications.js"];
+const CACHE_NAME = 'cardro-pwa-v12.1.3-professional-notifications-3';
+const APP_FILES = ["./", "./index.html", "./cardro-pro.html", "./terms.html", "./indexx.html", "./home.html", "./my account.html", "./my wallet.html", "./icons/icon-maskable-512.png", "./icons/icon-512.png", "./icons/icon-192.png", "./local-notifications.js", "./push-notifications.js", "./install-prompt.js"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });

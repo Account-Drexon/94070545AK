@@ -8,7 +8,7 @@
 
   const STORE = 'cardro_local_notifications_v1';
   const SETTINGS = 'cardro_local_notification_settings_v1';
-  const defaults = { enabled: true, sound: false };
+  const defaults = { enabled: true, sound: true };
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
   let history = read(STORE, []);
@@ -65,24 +65,15 @@
       <div class="cn-body">
         <div class="cn-permission" id="cn-permission"></div>
         <div class="cn-actions">
-          <button class="cn-btn primary" id="cn-test" type="button">SEND TEST ALERT</button>
+          
           <button class="cn-btn" id="cn-read" type="button">MARK ALL READ</button>
           <button class="cn-btn" id="cn-clear" type="button">CLEAR HISTORY</button>
         </div>
         <div class="cn-section">PREFERENCES</div>
-        <div class="cn-item"><strong>Local alerts</strong><p>Control whether CARDRO displays device notifications.</p><label style="display:flex;align-items:center;gap:8px;font-size:10px;color:#b7c9d9"><input id="cn-enabled" type="checkbox" checked> Enable notifications</label><label style="display:flex;align-items:center;gap:8px;font-size:10px;color:#b7c9d9;margin-top:9px"><input id="cn-sound" type="checkbox"> Allow notification sound</label></div>
-        <div class="cn-section">SCHEDULE A LOCAL REMINDER</div>
-        <form class="cn-form" id="cn-schedule">
-          <label for="cn-rem-title">Reminder title</label><input id="cn-rem-title" maxlength="70" required placeholder="e.g. Review account activity">
-          <label for="cn-rem-body">Message</label><textarea id="cn-rem-body" maxlength="180" placeholder="Add a short reminder"></textarea>
-          <label for="cn-rem-time">Date and time</label><input id="cn-rem-time" type="datetime-local" required>
-          <label for="cn-rem-repeat">Repeat</label><select id="cn-rem-repeat"><option value="once">Once</option><option value="daily">Every day</option><option value="weekly">Every week</option></select>
-          <div class="cn-actions"><button class="cn-btn primary" type="submit">SAVE REMINDER</button></div>
-        </form>
-        <div class="cn-section">SCHEDULED REMINDERS</div><div id="cn-scheduled"></div>
+        <div class="cn-item"><strong>Local alerts</strong><p>Control whether CARDRO displays device notifications.</p><label style="display:flex;align-items:center;gap:8px;font-size:10px;color:#b7c9d9"><input id="cn-enabled" type="checkbox" checked> Enable notifications</label><label style="display:flex;align-items:center;gap:8px;font-size:10px;color:#b7c9d9;margin-top:9px"><input id="cn-sound" type="checkbox" checked> Allow notification sound</label></div>
         <div class="cn-section">RECENT NOTIFICATIONS</div><div id="cn-history"></div>
       </div>
-      <footer class="cn-footer">Local reminders are delivered while CARDRO is open or active in the background. Browser and operating-system policies may pause delivery when the app is fully closed.</footer>
+      <footer class="cn-footer">CARDRO device notifications. Sound and delivery are subject to browser, device and operating-system notification settings.</footer>
     </section>
     <button id="cardro-notify-bell" type="button" aria-label="Open notification center" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="cardro-notify-count" hidden>0</span>
@@ -119,9 +110,7 @@
     box.innerHTML = history.length ? history.slice(0,30).map(x=>`<article class="cn-item ${x.read?'':'unread'}"><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p><div class="cn-meta"><span>${esc(x.type||'alert')}</span><span>${fmt(x.time)}</span></div></article>`).join('') : '<div class="cn-empty">No notifications yet. Your alerts will appear here.</div>';
   }
   function renderScheduled(){
-    const box=root.querySelector('#cn-scheduled'), items=scheduled();
-    box.innerHTML=items.length?items.map(x=>`<article class="cn-item"><strong>${esc(x.title)}</strong><p>${esc(x.body||'')}</p><div class="cn-meta"><span>${esc(x.repeat)} · ${fmt(x.nextAt)}</span><button class="cn-btn" data-remove="${esc(x.id)}" type="button">REMOVE</button></div></article>`).join(''):'<div class="cn-empty">No scheduled reminders.</div>';
-    box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{saveSchedules(scheduled().filter(x=>x.id!==b.dataset.remove));renderScheduled()}));
+    return;
   }
   function renderPermission(){
     const box=root.querySelector('#cn-permission');
@@ -178,20 +167,11 @@
   root.querySelector('#cardro-notify-bell').addEventListener('click',()=>{
     drawerOpen=!drawerOpen;panel.classList.toggle('open',drawerOpen);panel.setAttribute('aria-hidden',String(!drawerOpen));
     root.querySelector('#cardro-notify-bell').setAttribute('aria-expanded',String(drawerOpen));
-    if(drawerOpen){renderPermission();renderHistory();renderScheduled();}
+    if(drawerOpen){renderPermission();renderHistory();}
   });
   root.querySelector('.cn-close').addEventListener('click',()=>{drawerOpen=false;panel.classList.remove('open');panel.setAttribute('aria-hidden','true')});
-  root.querySelector('#cn-test').addEventListener('click',()=>notify('CARDRO test notification','Your local notification system is working on this device.',{type:'system'}).then(()=>toast('Test alert created.')));
   root.querySelector('#cn-read').addEventListener('click',()=>{history=history.map(x=>({...x,read:true}));saveHistory()});
   root.querySelector('#cn-clear').addEventListener('click',()=>{history=[];saveHistory()});
-  root.querySelector('#cn-schedule').addEventListener('submit',e=>{
-    e.preventDefault();
-    const title=root.querySelector('#cn-rem-title').value.trim(), body=root.querySelector('#cn-rem-body').value.trim();
-    const when=new Date(root.querySelector('#cn-rem-time').value).getTime(), repeat=root.querySelector('#cn-rem-repeat').value;
-    if(!title||!Number.isFinite(when)||when<=Date.now()){toast('Choose a future date and time.');return;}
-    const list=scheduled();list.push({id:'r'+Date.now()+Math.random().toString(36).slice(2,7),title,body,repeat,nextAt:when});
-    saveSchedules(list);e.target.reset();renderScheduled();toast('Local reminder saved.');
-  });
   syncConfiguredSchedules();
   renderHistory();
   if ('serviceWorker' in navigator) getRegistration();
@@ -205,11 +185,11 @@
     schedule(title, body, date, repeat='once'){
       const at = date instanceof Date ? date.getTime() : new Date(date).getTime();
       if(!title || !Number.isFinite(at) || at<=Date.now()) throw new Error('A title and future date are required.');
-      const list=scheduled();list.push({id:'r'+Date.now()+Math.random().toString(36).slice(2,7),title:String(title),body:String(body||''),repeat,nextAt:at});saveSchedules(list);renderScheduled();
+      const list=scheduled();list.push({id:'r'+Date.now()+Math.random().toString(36).slice(2,7),title:String(title),body:String(body||''),repeat,nextAt:at});saveSchedules(list);
     },
     getHistory(){return history.slice();},
     markAllRead(){history=history.map(x=>({...x,read:true}));saveHistory();},
-    open(){drawerOpen=true;panel.classList.add('open');panel.setAttribute('aria-hidden','false');renderPermission();renderHistory();renderScheduled();}
+    open(){drawerOpen=true;panel.classList.add('open');panel.setAttribute('aria-hidden','false');renderPermission();renderHistory();}
   };
   window.addEventListener('cardro:notification',e=>{const d=e.detail||{};if(d.title)notify(d.title,d.body,d)});
 })();

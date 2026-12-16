@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ᴄᴀʀᴅʀ๏",
-  "short_name": "ᴄᴀʀᴅʀ๏",
-  "description": "Cardro X Pro web app",
+  "name": "\u1d04\u1d00\u0280\u1d05\u0280\u0e4f",
+  "short_name": "\u1d04\u1d00\u0280\u1d05\u0280\u0e4f",
+  "description": "CARDRO v12.1.3 \u2014 Cardro X Pro web app",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -25,5 +25,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "version": "12.1.3"
 }
