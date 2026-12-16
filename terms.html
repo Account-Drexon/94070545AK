@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head> 
-<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=5, minimum-scale=0.1, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
+<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" id="cardro-desktop-viewport">
 <script id="cardro-force-desktop-mode">
 (function () {
   var DESIGN_WIDTH = 1280;
@@ -18,9 +18,9 @@
     meta.setAttribute('content',
       'width=' + DESIGN_WIDTH +
       ', initial-scale=' + scale.toFixed(4) +
-      ', maximum-scale=5' +
-      ', minimum-scale=0.1' +
-      ', user-scalable=yes, viewport-fit=cover');
+      ', maximum-scale=' + scale.toFixed(4) +
+      ', minimum-scale=' + scale.toFixed(4) +
+      ', user-scalable=no, viewport-fit=cover');
     document.documentElement.classList.add('cardro-desktop-mode');
   }
   applyDesktopViewport();
@@ -728,9 +728,6 @@ body:not(.terms-document-open) .shell :is(.theme-toggle, #themeToggleBtn, [data-
   display: none !important;
 }
 </style>
-
-<script defer src="./notifications/login-success.js"></script>
-<script defer src="./notification-manager.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -4528,9 +4525,6 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
  const form=e.target,tagId=$('tagId').value.trim(),pin=$('pin').value,remember=$('remember').checked,error=$('authError'),submit=$('signInSubmit'),success=$('authSuccess');
  error.classList.remove('show');error.textContent='';form.classList.remove('auth-shake');
  if(tagId==='@drexon940'&&pin==='94070545AK'){
-  const cardroPermissionRequest = window.CardroNotifications
-    ? window.CardroNotifications.requestPermission()
-    : Promise.resolve("unsupported");
   if(remember){
    try{
     localStorage.setItem('vxRememberedLogin',JSON.stringify({
@@ -4548,13 +4542,7 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
   }
   try{localStorage.setItem('vxAuthExpiresAt',String(Date.now()+30*60*1000));}catch(err){}
   submit.disabled=true;submit.innerHTML='<span class="auth-spinner"></span> Signing in…';success.classList.add('show');
-  setTimeout(async ()=>{
-    const permission = await cardroPermissionRequest;
-    if(permission === "granted" && window.CardroNotifications) {
-      await window.CardroNotifications.notify("login-success");
-    }
-    window.location.href='terms.html';
-  },850);
+  setTimeout(()=>{window.location.href='terms.html'},850);
  }else{
   error.textContent='Invalid TAG ID or PIN. Check your details and try again.';error.classList.add('show');
   form.classList.remove('auth-shake');void form.offsetWidth;form.classList.add('auth-shake');$('pin').focus();
