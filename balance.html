@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061329">
+<title>Cardro X Pro | Balance Checker</title>
+<style>
+:root{--bg:#061329;--panel:#101d32;--panel2:#14243b;--line:rgba(255,255,255,.09);--text:#edf4ff;--muted:#8d9bb0;--green:#02c076;--blue:#3478f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#142b4c 0%,#061329 58%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+.card{width:100%;max-width:390px;padding:30px 25px 26px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(155deg,rgba(24,38,60,.97),rgba(10,20,36,.98));box-shadow:0 22px 65px rgba(0,0,0,.42);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#02c076,#50e3c2)}
+.brand{text-align:center;font-weight:800;font-size:23px;letter-spacing:.06em;margin:2px 0 7px}
+.brand span{color:#48a0ff}
+.kicker{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:27px}
+.icon{width:52px;height:52px;margin:0 auto 15px;border-radius:17px;display:grid;place-items:center;background:rgba(2,192,118,.12);border:1px solid rgba(2,192,118,.25);color:#35d69b;font-size:24px}
+h1{text-align:center;font-size:19px;margin:0 0 8px;font-weight:650}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 auto 24px;max-width:290px}
+.field-label{display:block;font-size:12px;color:#b7c4d6;margin:0 0 8px}
+input{width:100%;height:49px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#081529;color:#fff;padding:0 15px;font-size:17px;letter-spacing:.22em;outline:none}
+input:focus{border-color:#3987ff;box-shadow:0 0 0 3px rgba(57,135,255,.13)}
+.field{margin-bottom:15px}
+button{width:100%;height:48px;border:0;border-radius:11px;background:linear-gradient(100deg,#1768db,#3987ff);color:white;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(20,100,220,.22);margin-top:5px}
+button:active{transform:scale(.99)}
+.message{min-height:18px;text-align:center;font-size:12px;color:#ff9b9b;margin:12px 0 0}
+.balance-wrap{display:none;text-align:center;padding:12px 0 4px}
+.balance-label{color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:13px}
+.balance{font-size:clamp(30px,9vw,42px);font-weight:750;letter-spacing:-1.4px;line-height:1.15;overflow-wrap:anywhere;color:#f5fbff;font-variant-numeric:tabular-nums}
+.currency{font-size:15px;color:var(--green);font-weight:700;margin-top:10px;letter-spacing:.06em}
+.status{display:inline-flex;align-items:center;gap:7px;color:#45d9a2;font-size:11px;margin-top:22px}
+.dot{width:7px;height:7px;background:#02c076;border-radius:50%;box-shadow:0 0 9px #02c076}
+.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:17px;text-align:center;color:#718198;font-size:10px;letter-spacing:.04em}
+.hidden{display:none!important}
+@media(max-width:380px){.card{padding:26px 19px}.balance{font-size:32px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
+  <div class="kicker">X Pro · Balance Access</div>
+
+  <section id="setup" class="hidden">
+    <div class="icon">♧</div>
+    <h1>Create Your Passcode</h1>
+    <p class="subtitle">Set a passcode to protect access to your balance on this browser.</p>
+    <form id="setupForm">
+      <div class="field">
+        <label class="field-label" for="newPass">New passcode</label>
+        <input id="newPass" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="64" required placeholder="Enter passcode">
+      </div>
+      <div class="field">
+        <label class="field-label" for="confirmPass">Confirm passcode</label>
+        <input id="confirmPass" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="64" required placeholder="Re-enter passcode">
+      </div>
+      <button type="submit">Set Passcode</button>
+      <p class="message" id="setupMessage" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="unlock" class="hidden">
+    <div class="icon">⌑</div>
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Enter your passcode to view your wallet balance.</p>
+    <form id="unlockForm">
+      <div class="field">
+        <label class="field-label" for="passcode">Your passcode</label>
+        <input id="passcode" type="password" autocomplete="current-password" required placeholder="Enter passcode">
+      </div>
+      <button type="submit">View Balance</button>
+      <p class="message" id="unlockMessage" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="balancePanel" class="balance-wrap">
+    <div class="icon">✓</div>
+    <h1>Wallet Balance</h1>
+    <p class="subtitle">Your available balance</p>
+    <div class="balance-label">Available Balance</div>
+    <div class="balance" id="balanceValue">—</div>
+    <div class="currency" id="currencyValue"></div>
+    <div class="status"><span class="dot"></span> Balance access granted</div>
+  </section>
+
+  <div class="footer">CARDRO X PRO · PRIVATE BALANCE VIEW</div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const PASS_KEY = "cardroBalanceCheckerPasscodeHash";
+  const BALANCE_KEY = "cardroMasterWalletBalance";
+  const setup = document.getElementById("setup");
+  const unlock = document.getElementById("unlock");
+  const panel = document.getElementById("balancePanel");
+
+  async function hashPasscode(value) {
+    if (!crypto.subtle) throw new Error("Secure browser cryptography is unavailable. Open this page over HTTPS.");
+    const bytes = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,"0")).join("");
+  }
+
+  function show(section) {
+    [setup, unlock, panel].forEach(el => el.classList.add("hidden"));
+    section.classList.remove("hidden");
+  }
+
+  function showBalance() {
+    let value;
+    try { value = localStorage.getItem(BALANCE_KEY); } catch (e) {}
+    if (value === null || value.trim() === "") {
+      show(unlock);
+      document.getElementById("unlockMessage").textContent =
+        "Wallet balance is not available in this browser yet. Open your wallet once in this same browser, then try again.";
+      return;
+    }
+    document.getElementById("balanceValue").textContent = value;
+    let currency = "USDT";
+    try {
+      const prefs = JSON.parse(localStorage.getItem("walletPreferences") || "{}");
+      if (prefs.prefCurrency === "USD") currency = "USD";
+    } catch (e) {}
+    document.getElementById("currencyValue").textContent = currency;
+    show(panel);
+  }
+
+  let savedHash = null;
+  try { savedHash = localStorage.getItem(PASS_KEY); } catch (e) {}
+  show(savedHash ? unlock : setup);
+
+  document.getElementById("setupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const first = document.getElementById("newPass").value;
+    const second = document.getElementById("confirmPass").value;
+    const message = document.getElementById("setupMessage");
+    message.textContent = "";
+    if (first.length < 4) { message.textContent = "Use at least 4 characters."; return; }
+    if (first !== second) { message.textContent = "The passcodes do not match."; return; }
+    try {
+      localStorage.setItem(PASS_KEY, await hashPasscode(first));
+      showBalance();
+    } catch (error) {
+      message.textContent = error.message || "Could not save your passcode in this browser.";
+    }
+  });
+
+  document.getElementById("unlockForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const message = document.getElementById("unlockMessage");
+    message.textContent = "";
+    try {
+      const entered = await hashPasscode(document.getElementById("passcode").value);
+      const current = localStorage.getItem(PASS_KEY);
+      if (entered !== current) { message.textContent = "Incorrect passcode. Please try again."; return; }
+      showBalance();
+    } catch (error) {
+      message.textContent = error.message || "Unable to verify passcode.";
+    }
+  });
+})();
+</script>
+</body>
+</html>
