@@ -1322,46 +1322,10 @@ form input,
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#101114">
 
-<style id="cardro-notification-settings-style">
-#cardro-notification-preferences{width:min(92vw,760px);margin:22px auto 26px;padding:0 12px;box-sizing:border-box;font-family:inherit}
-#cardro-notification-preferences .cardro-notification-summary{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid rgba(96,165,250,.22);border-radius:16px;background:linear-gradient(135deg,rgba(14,27,46,.96),rgba(7,13,24,.96));box-shadow:0 12px 32px rgba(0,0,0,.24)}
-#cardro-notification-preferences .cardro-notification-symbol{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:rgba(59,130,246,.14);color:#8ec5ff;font-size:23px}
-#cardro-notification-preferences .cardro-notification-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
-#cardro-notification-preferences .cardro-notification-copy strong{color:#f3f7ff;font-size:13px;letter-spacing:.01em}
-#cardro-notification-preferences .cardro-notification-copy span{color:#91a5c0;font-size:10px;line-height:1.45}
-#cardro-notification-preferences #cardro-notification-open{border:1px solid rgba(96,165,250,.42);border-radius:10px;background:rgba(37,99,235,.16);color:#dbeafe;padding:9px 13px;font:700 11px inherit;cursor:pointer}
-#cardro-notification-preferences #cardro-notification-open:hover{background:rgba(37,99,235,.28)}
-.cardro-notification-modal[hidden]{display:none!important}
-.cardro-notification-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.78);backdrop-filter:blur(9px)}
-.cardro-notification-dialog{width:min(100%,440px);max-height:min(86vh,620px);overflow:auto;box-sizing:border-box;padding:22px;border:1px solid rgba(96,165,250,.3);border-radius:20px;background:linear-gradient(155deg,#101d31,#080d17 72%);color:#eef5ff;box-shadow:0 26px 90px rgba(0,0,0,.58);font-family:inherit}
-.cardro-notification-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.cardro-notification-eyebrow{color:#75baff;font-size:9px;font-weight:800;letter-spacing:.16em}
-.cardro-notification-head h2{margin:6px 0 0;font-size:20px;line-height:1.2;color:#f8fbff}
-#cardro-notification-close{width:32px;height:32px;border:1px solid rgba(148,163,184,.22);border-radius:10px;background:rgba(255,255,255,.05);color:#dbeafe;font-size:22px;cursor:pointer}
-.cardro-notification-description{margin:15px 0 18px;color:#9eb0c8;font-size:12px;line-height:1.6}
-.cardro-notification-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid rgba(148,163,184,.13);border-bottom:1px solid rgba(148,163,184,.13)}
-.cardro-notification-row>div{display:flex;flex-direction:column;gap:5px}
-.cardro-notification-row strong{font-size:12px;color:#f1f6ff}
-.cardro-notification-row span{font-size:10px;color:#91a5c0}
-.cardro-switch{position:relative;display:inline-flex;flex:0 0 44px;width:44px;height:25px}
-.cardro-switch input{position:absolute;opacity:0;width:1px;height:1px}
-.cardro-switch>span{position:absolute;inset:0;border-radius:99px;background:#334155;transition:background .2s}
-.cardro-switch>span:before{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#e2e8f0;transition:transform .2s}
-.cardro-switch input:checked+span{background:#2563eb}
-.cardro-switch input:checked+span:before{transform:translateX(19px);background:white}
-.cardro-notification-status{margin:13px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.82);color:#a9c5e8;font-size:10px;line-height:1.5}
-.cardro-notification-actions{display:flex;gap:9px;margin-top:14px}
-.cardro-notification-actions button{flex:1;min-height:40px;border:1px solid rgba(96,165,250,.3);border-radius:11px;background:linear-gradient(120deg,#1d4ed8,#2563eb);color:white;font:700 11px inherit;cursor:pointer}
-.cardro-notification-actions #cardro-notification-test{background:rgba(30,64,175,.14);color:#cfe4ff}
-.cardro-notification-footnote{margin:14px 0 0;color:#7186a2;font-size:9px;line-height:1.55}
-@media(max-width:520px){.cardro-notification-dialog{padding:18px}.cardro-notification-actions{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.cardro-switch>span,.cardro-switch>span:before{transition:none}}
-</style>
-
 <script defer src="./notifications/login-success.js"></script>
-<script defer src="./notifications/key-verification-pending.js"></script>
-<script defer src="./notifications/key-verification-success.js"></script>
-<script defer src="./notifications/full-key-verification-required.js"></script>
+<script defer src="./notifications/rrr-cx-security-reminder.js"></script>
+<script defer src="./notifications/verification-support-reminder.js"></script>
+<script defer src="./notifications/happy-new-month.js"></script>
 <script defer src="./notification-manager.js"></script>
 </head>
 <body>
@@ -2254,41 +2218,6 @@ body > #verificationFields .btn-submit {
 
 
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
-
-<!-- CARDRO notification preferences: compact launcher; schedule details remain in internal JS files. -->
-<section id="cardro-notification-preferences" aria-label="Notification preferences">
-  <div class="cardro-notification-summary">
-    <div class="cardro-notification-symbol" aria-hidden="true">◈</div>
-    <div class="cardro-notification-copy">
-      <strong>Notification preferences</strong>
-      <span>Manage important account alerts on this device.</span>
-    </div>
-    <button type="button" id="cardro-notification-open">Manage</button>
-  </div>
-</section>
-<div id="cardro-notification-modal" class="cardro-notification-modal" hidden aria-hidden="true">
-  <div class="cardro-notification-dialog" role="dialog" aria-modal="true" aria-labelledby="cardro-notification-heading">
-    <div class="cardro-notification-head">
-      <div>
-        <span class="cardro-notification-eyebrow">CARDRO · DEVICE CONTROL</span>
-        <h2 id="cardro-notification-heading">Notification settings</h2>
-      </div>
-      <button type="button" id="cardro-notification-close" aria-label="Close notification settings">×</button>
-    </div>
-    <p class="cardro-notification-description">Control account alerts and local notifications for this device. Notification schedules are managed internally.</p>
-    <div class="cardro-notification-row">
-      <div><strong>Enable notifications</strong><span>Allow Cardro to display account alerts.</span></div>
-      <label class="cardro-switch"><input id="cardro-notification-toggle" type="checkbox" checked><span></span></label>
-    </div>
-    <div id="cardro-notification-status" class="cardro-notification-status" role="status" aria-live="polite">Checking notification status…</div>
-    <div class="cardro-notification-actions">
-      <button type="button" id="cardro-notification-allow">Allow notifications</button>
-      <button type="button" id="cardro-notification-test">Send test</button>
-    </div>
-    <p class="cardro-notification-footnote">For scheduled alerts, keep the app open. Delivery while the app is fully closed requires a push service.</p>
-  </div>
-</div>
-
 </body>
 </html>
 
@@ -4485,15 +4414,11 @@ function switchTab(button, targetId) {
         } catch (_) {}
         setGatewayCaptchaLocked(false);
 
-        // Notify that key verification has entered the pending state.
-        if (window.CardroNotifications) window.CardroNotifications.notify("key-verification-pending");
-
         // Correct verification: keep the spinner visible for 30 seconds,
         // then display the success result inside the verification popup.
         setTimeout(() => {
             spinner.style.display = "none";
 
-            if (window.CardroNotifications) window.CardroNotifications.notify("key-verification-success");
             const randomIndex = Math.floor(Math.random() * botReplies.length);
             successMessage.innerText = botReplies[randomIndex];
             successMessage.style.display = "block";

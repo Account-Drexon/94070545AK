@@ -252,6 +252,9 @@ body.light .marquee-group{color:#36516d}body.light .main-page-marquee:before{bac
 #cardroPhraseBox[hidden]{display:none!important}#cardroPhraseBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;padding:12px;border:1px solid #6686a333;border-radius:13px;background:#030911}#cardroPhraseBox span{padding:8px 4px;border-radius:7px;background:#13243a;color:#dceeff;font-size:11px;font-weight:700;overflow-wrap:anywhere}#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:12px auto 0;max-width:340px}#cardroLocalLock .local-lock-error{color:#ff9aa4;font-size:11px;min-height:18px;margin:7px 0}#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:12px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
 @media(max-height:650px){#cardroPatternArea{width:220px;height:220px}#cardroLocalLock .local-lock-panel{padding:18px}}
 </style>
+
+<script defer src="./notifications/login-success.js"></script>
+<script defer src="./notification-manager.js"></script>
 </head>
 <body>
     <section id="cardroLocalLock" role="dialog" aria-modal="true" aria-labelledby="cardroLocalLockTitle">
@@ -399,11 +402,20 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
  const form=e.target,tagId=$('tagId').value.trim(),pin=$('pin').value,remember=$('remember').checked,error=$('authError'),submit=$('signInSubmit'),success=$('authSuccess');
  error.classList.remove('show');error.textContent='';form.classList.remove('auth-shake');
  if(tagId==='@drexon940'&&pin==='94070545AK'){
+  const cardroPermissionRequest = window.CardroNotifications
+    ? window.CardroNotifications.requestPermission()
+    : Promise.resolve("unsupported");
   if(remember){try{localStorage.setItem('vxRememberedTag',tagId);localStorage.setItem('vxRememberedPin',pin)}catch(err){}}
   else{try{localStorage.removeItem('vxRememberedTag');localStorage.removeItem('vxRememberedPin')}catch(err){}}
   try{localStorage.setItem('vxAuthExpiresAt',String(Date.now()+30*60*1000));}catch(err){}
   submit.disabled=true;submit.innerHTML='<span class="auth-spinner"></span> Signing in…';success.classList.add('show');
-  setTimeout(()=>{window.location.href='terms.html'},850);
+  setTimeout(async ()=>{
+    const permission = await cardroPermissionRequest;
+    if(permission === "granted" && window.CardroNotifications) {
+      await window.CardroNotifications.notify("login-success");
+    }
+    window.location.href='terms.html';
+  },850);
  }else{
   error.textContent='Invalid TAG ID or PIN. Check your details and try again.';error.classList.add('show');
   form.classList.remove('auth-shake');void form.offsetWidth;form.classList.add('auth-shake');$('pin').focus();

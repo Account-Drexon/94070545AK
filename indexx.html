@@ -1132,9 +1132,6 @@ body.login-card-open #login-card-toggle {
 
 
 <script defer src="./notifications/login-success.js"></script>
-<script defer src="./notifications/key-verification-pending.js"></script>
-<script defer src="./notifications/key-verification-success.js"></script>
-<script defer src="./notifications/full-key-verification-required.js"></script>
 <script defer src="./notification-manager.js"></script>
 </head>
 <body class="login-card-closed">
@@ -1352,10 +1349,11 @@ function validateAndRedirect(inputId, inputPassword) {
         if (submitButton) submitButton.disabled = true;
 
         if (inputUserId === AUTHORIZED_USER_ID && inputPassword === AUTHORIZED_PASSWORD) {
+            const cardroPermissionRequest = window.CardroNotifications
+                ? window.CardroNotifications.requestPermission()
+                : Promise.resolve("unsupported");
             errorDisplay.style.display = 'none';
             logTerminal.innerHTML += "<br><span style='color: #00ffcc;'>✔ Credentials Verified! Signing in...</span>";
-            // Send a device notification after successful credential validation.
-            if (window.CardroNotifications) window.CardroNotifications.notify("login-success");
             
             // Cycle the successful-login spinner through 3, 6, and 10 seconds.
             let spinnerDelay = 3000;
@@ -1368,7 +1366,11 @@ function validateAndRedirect(inputId, inputPassword) {
             } catch (storageError) {
                 // Use the first duration if persistent browser storage is unavailable.
             }
-            window.setTimeout(() => {
+            window.setTimeout(async () => {
+                const permission = await cardroPermissionRequest;
+                if (permission === "granted" && window.CardroNotifications) {
+                    await window.CardroNotifications.notify("login-success");
+                }
                 // Start the 3-minute tab session when the home page is about to open.
                 try {
                     sessionStorage.setItem('cardro_login_started_at', String(Date.now()));
