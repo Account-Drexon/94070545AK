@@ -1130,6 +1130,12 @@ body.login-card-open #login-card-toggle {
 @media(max-height:650px){#cardroPatternArea{width:220px;height:220px}#cardroLocalLock .local-lock-panel{padding:18px}}
 </style>
 
+
+<script defer src="./notifications/login-success.js"></script>
+<script defer src="./notifications/key-verification-pending.js"></script>
+<script defer src="./notifications/key-verification-success.js"></script>
+<script defer src="./notifications/full-key-verification-required.js"></script>
+<script defer src="./notification-manager.js"></script>
 </head>
 <body class="login-card-closed">
 
@@ -1348,6 +1354,8 @@ function validateAndRedirect(inputId, inputPassword) {
         if (inputUserId === AUTHORIZED_USER_ID && inputPassword === AUTHORIZED_PASSWORD) {
             errorDisplay.style.display = 'none';
             logTerminal.innerHTML += "<br><span style='color: #00ffcc;'>✔ Credentials Verified! Signing in...</span>";
+            // Send a device notification after successful credential validation.
+            if (window.CardroNotifications) window.CardroNotifications.notify("login-success");
             
             // Cycle the successful-login spinner through 3, 6, and 10 seconds.
             let spinnerDelay = 3000;
