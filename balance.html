@@ -102,8 +102,13 @@ button:active{transform:scale(.99)}
   }
 
   function show(section) {
-    [setup, unlock, panel].forEach(el => el.classList.add("hidden"));
+    [setup, unlock, panel].forEach(el => {
+      el.classList.add("hidden");
+      el.style.display = "none";
+    });
     section.classList.remove("hidden");
+    // The balance panel has its own display:none rule, so explicitly reveal it.
+    section.style.display = "block";
   }
 
   async function readWalletBalance() {
