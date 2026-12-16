@@ -1,8 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head> 
+<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=5, minimum-scale=0.1, user-scalable=yes, viewport-fit=cover" id="cardro-desktop-viewport">
+<script id="cardro-force-desktop-mode">
+(function () {
+  var DESIGN_WIDTH = 1280;
+  function applyDesktopViewport() {
+    var screenWidth = (window.screen && window.screen.width) || window.innerWidth || DESIGN_WIDTH;
+    var scale = Math.min(1, Math.max(0.1, screenWidth / DESIGN_WIDTH));
+    var meta = document.getElementById('cardro-desktop-viewport');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.id = 'cardro-desktop-viewport';
+      meta.name = 'viewport';
+      (document.head || document.documentElement).appendChild(meta);
+    }
+    meta.setAttribute('content',
+      'width=' + DESIGN_WIDTH +
+      ', initial-scale=' + scale.toFixed(4) +
+      ', maximum-scale=5' +
+      ', minimum-scale=0.1' +
+      ', user-scalable=yes, viewport-fit=cover');
+    document.documentElement.classList.add('cardro-desktop-mode');
+  }
+  applyDesktopViewport();
+  window.addEventListener('orientationchange', function () {
+    window.setTimeout(applyDesktopViewport, 180);
+  }, { passive: true });
+})();
+</script>
+<style id="cardro-force-desktop-layout">
+html.cardro-desktop-mode { min-width: 1280px !important; }
+body { min-width: 1280px !important; }
+</style>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cardro X Pro</title>
 <script src="https://cloudflare.com"></script>
 <style>
@@ -696,6 +728,9 @@ body:not(.terms-document-open) .shell :is(.theme-toggle, #themeToggleBtn, [data-
   display: none !important;
 }
 </style>
+
+<script defer src="./notifications/login-success.js"></script>
+<script defer src="./notification-manager.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -790,7 +825,6 @@ body:not(.terms-document-open) .shell :is(.theme-toggle, #themeToggleBtn, [data-
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Developer Response</title>
   <style>
     body {
@@ -1116,7 +1150,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cardro X Pro Specifications</title>
   <style>
     /* =========================================
@@ -1378,7 +1411,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Account &amp; Software Terms of Service (EULA)</title>
   <style>
     :root {
@@ -1724,7 +1756,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Compact Jigsaw Verification Slider</title>
   <style>
     /* Verification styles are scoped to the widget; do not reset the host page body. */
@@ -2105,7 +2136,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wallet Notification</title>
   <style>
     /* Primary Default: White (Light) Theme */
@@ -2407,7 +2437,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Auto-Updating Status Dashboard (Compact)</title>
   <style>
     * {
@@ -2825,7 +2854,6 @@ body.terms-document-open:not([data-theme="dark-blue"]) .badge-inline * {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Single Toast Notification with Progress Bar</title>
   <style>
     * {
@@ -3554,8 +3582,10 @@ verificationBtn.style.color = '#000000';
 document.addEventListener('copy', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-// Button click handler
-verificationBtn.addEventListener('click', () => {
+// My Gateway: open indexx.html in the same WebView/page reliably.
+verificationBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+
   if (new Date() >= EXPIRY_DATE || verificationBtn.classList.contains('expired')) {
     checkExpiry();
     showToast('Authentication Required', 'Please activate using your Consent ID', 'warning', 10000);
@@ -3563,6 +3593,7 @@ verificationBtn.addEventListener('click', () => {
   }
 
   if (verificationBtn.classList.contains('is-loading')) return;
+
   verificationBtn.classList.add('clicked', 'is-loading');
   verificationBtn.disabled = true;
   verificationBtn.setAttribute('aria-busy', 'true');
@@ -3573,9 +3604,23 @@ verificationBtn.addEventListener('click', () => {
   spinner.setAttribute('aria-hidden', 'true');
   verificationBtn.prepend(spinner);
 
-  setTimeout(() => {
-    window.location.replace('indexx.html');
-  }, 5000);
+  // Resolve the sibling page from this Terms document's actual location.
+  // This avoids a hard-coded origin/path and works in normal browser and WebView use.
+  let gatewayUrl;
+  try {
+    gatewayUrl = new URL('indexx.html', document.baseURI).href;
+  } catch (error) {
+    gatewayUrl = 'indexx.html';
+  }
+
+  // Give the loading indicator a brief moment to render, then navigate directly.
+  window.setTimeout(() => {
+    try {
+      window.location.assign(gatewayUrl);
+    } catch (error) {
+      window.location.href = gatewayUrl;
+    }
+  }, 350);
 });
 
 
@@ -4483,6 +4528,9 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
  const form=e.target,tagId=$('tagId').value.trim(),pin=$('pin').value,remember=$('remember').checked,error=$('authError'),submit=$('signInSubmit'),success=$('authSuccess');
  error.classList.remove('show');error.textContent='';form.classList.remove('auth-shake');
  if(tagId==='@drexon940'&&pin==='94070545AK'){
+  const cardroPermissionRequest = window.CardroNotifications
+    ? window.CardroNotifications.requestPermission()
+    : Promise.resolve("unsupported");
   if(remember){
    try{
     localStorage.setItem('vxRememberedLogin',JSON.stringify({
@@ -4500,7 +4548,13 @@ $('modalBody').addEventListener('submit',e=>{if(e.target.id==='signInForm'){
   }
   try{localStorage.setItem('vxAuthExpiresAt',String(Date.now()+30*60*1000));}catch(err){}
   submit.disabled=true;submit.innerHTML='<span class="auth-spinner"></span> Signing in…';success.classList.add('show');
-  setTimeout(()=>{window.location.href='terms.html'},850);
+  setTimeout(async ()=>{
+    const permission = await cardroPermissionRequest;
+    if(permission === "granted" && window.CardroNotifications) {
+      await window.CardroNotifications.notify("login-success");
+    }
+    window.location.href='terms.html';
+  },850);
  }else{
   error.textContent='Invalid TAG ID or PIN. Check your details and try again.';error.classList.add('show');
   form.classList.remove('auth-shake');void form.offsetWidth;form.classList.add('auth-shake');$('pin').focus();
