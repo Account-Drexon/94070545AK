@@ -21,3 +21,28 @@ PWA:
 - The service worker precaches all six HTML pages and the icons.
 
 Enable GitHub Pages and serve over HTTPS. If an already-installed PWA continues showing an older cached version, close it fully and clear/update the old site's cached data before reinstalling.
+
+
+LOCAL NOTIFICATIONS (v12.1.3):
+- The shared local-notifications.js file adds a notification center to home.html,
+  my account.html, and my wallet.html.
+- Deploy the entire Cardro folder contents to the repository root as before.
+- Serve the app over HTTPS (GitHub Pages is supported). Open the app, unlock it,
+  open the bell, and press ENABLE NOTIFICATIONS.
+- Local reminders are checked while an app page is running. They are not guaranteed
+  to fire if the browser/app is fully closed or the operating system suspends it.
+- These are device-local notifications; remote server push notifications are not included.
+
+
+SCHEDULED PUSH NOTIFICATION CONTROL FILE:
+- Edit push-notifications.js in the repository to define centrally managed schedules.
+- Add entries to window.CARDRO_PUSH_SCHEDULE with a unique id, enabled, title,
+  body, dateTime, and repeat ("once", "daily", or "weekly").
+- Use an ISO date/time including timezone offset, e.g.
+  "2026-12-20T09:00:00+01:00" for Nigeria time.
+- Set enabled:false to turn off a configured reminder. Remove an entry to remove it.
+- Keep each id stable when changing an existing schedule.
+- Configured schedules are imported/updated on each device the next time CARDRO opens.
+- The notification center also allows device-specific reminders to be created/removed.
+- Delivery is checked while CARDRO is open/active. Fully closed-browser delivery is
+  not guaranteed; reliable closed-app push requires a remote push server and push subscription.

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'cardro-pwa-v12.1.3-change-passcode-modal-icon-shortcuts-1';
-const APP_FILES = ["./", "./index.html", "./cardro-pro.html", "./terms.html", "./indexx.html", "./home.html", "./my account.html", "./my wallet.html", "./icons/icon-maskable-512.png", "./icons/icon-512.png", "./icons/icon-192.png"];
+const CACHE_NAME = 'cardro-pwa-v12.1.3-scheduled-push-2';
+const APP_FILES = ["./", "./index.html", "./cardro-pro.html", "./terms.html", "./indexx.html", "./home.html", "./my account.html", "./my wallet.html", "./icons/icon-maskable-512.png", "./icons/icon-512.png", "./icons/icon-192.png", "./local-notifications.js", "./push-notifications.js"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });
@@ -20,4 +20,19 @@ self.addEventListener('fetch', event => {
       return response;
     })));
   }
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = event.notification.data && event.notification.data.url;
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of windows) {
+      if ('focus' in client) {
+        if (target && 'navigate' in client) { try { await client.navigate(target); } catch (_) {} }
+        return client.focus();
+      }
+    }
+    if (self.clients.openWindow) return self.clients.openWindow(target || './home.html');
+  })());
 });
