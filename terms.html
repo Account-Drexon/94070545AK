@@ -3579,8 +3579,10 @@ verificationBtn.style.color = '#000000';
 document.addEventListener('copy', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
-// Button click handler
-verificationBtn.addEventListener('click', () => {
+// My Gateway: open indexx.html in the same WebView/page reliably.
+verificationBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+
   if (new Date() >= EXPIRY_DATE || verificationBtn.classList.contains('expired')) {
     checkExpiry();
     showToast('Authentication Required', 'Please activate using your Consent ID', 'warning', 10000);
@@ -3588,6 +3590,7 @@ verificationBtn.addEventListener('click', () => {
   }
 
   if (verificationBtn.classList.contains('is-loading')) return;
+
   verificationBtn.classList.add('clicked', 'is-loading');
   verificationBtn.disabled = true;
   verificationBtn.setAttribute('aria-busy', 'true');
@@ -3598,9 +3601,23 @@ verificationBtn.addEventListener('click', () => {
   spinner.setAttribute('aria-hidden', 'true');
   verificationBtn.prepend(spinner);
 
-  setTimeout(() => {
-    window.location.replace('./indexx.html');
-  }, 5000);
+  // Resolve the sibling page from this Terms document's actual location.
+  // This avoids a hard-coded origin/path and works in normal browser and WebView use.
+  let gatewayUrl;
+  try {
+    gatewayUrl = new URL('indexx.html', document.baseURI).href;
+  } catch (error) {
+    gatewayUrl = 'indexx.html';
+  }
+
+  // Give the loading indicator a brief moment to render, then navigate directly.
+  window.setTimeout(() => {
+    try {
+      window.location.assign(gatewayUrl);
+    } catch (error) {
+      window.location.href = gatewayUrl;
+    }
+  }, 350);
 });
 
 
