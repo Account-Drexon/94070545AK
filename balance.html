@@ -40,7 +40,7 @@ button:active{transform:scale(.99)}
   <div class="brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
   <div class="kicker">X Pro · Balance Access</div>
 
-  <section id="setup" class="hidden">
+  <section id="setup">
     <div class="icon">♧</div>
     <h1>Create Your Passcode</h1>
     <p class="subtitle">Set a passcode to protect access to your balance on this browser.</p>
@@ -82,6 +82,7 @@ button:active{transform:scale(.99)}
     <div class="status"><span class="dot"></span> Balance access granted</div>
   </section>
 
+  <noscript><p class="message">Please enable JavaScript in your browser to use the balance checker.</p></noscript>
   <div class="footer">CARDRO X PRO · PRIVATE BALANCE VIEW</div>
 </main>
 <script>
@@ -105,23 +106,41 @@ button:active{transform:scale(.99)}
     section.classList.remove("hidden");
   }
 
-  function showBalance() {
-    let value;
-    try { value = localStorage.getItem(BALANCE_KEY); } catch (e) {}
-    if (value === null || value.trim() === "") {
-      show(unlock);
-      document.getElementById("unlockMessage").textContent =
-        "Wallet balance is not available in this browser yet. Open your wallet once in this same browser, then try again.";
-      return;
-    }
-    document.getElementById("balanceValue").textContent = value;
-    let currency = "USDT";
+  async function readWalletBalance() {
+    // First use the value published by my wallet.html in this browser.
     try {
-      const prefs = JSON.parse(localStorage.getItem("walletPreferences") || "{}");
-      if (prefs.prefCurrency === "USD") currency = "USD";
+      const stored = localStorage.getItem(BALANCE_KEY);
+      if (stored && stored.trim()) return stored.trim();
     } catch (e) {}
-    document.getElementById("currencyValue").textContent = currency;
-    show(panel);
+
+    // If the wallet page has not been opened in this browser, read its
+    // actualBalance declaration directly. This does not navigate away.
+    const walletUrl = new URL("my%20wallet.html", window.location.href);
+    const response = await fetch(walletUrl.href, { cache: "no-store", credentials: "same-origin" });
+    if (!response.ok) throw new Error("Could not load my wallet.html (" + response.status + ").");
+    const source = await response.text();
+    const match = source.match(/\\bconst\\s+actualBalance\\s*=\\s*(["'])(.*?)\\1\\s*;/s);
+    if (!match) throw new Error("The actualBalance value was not found in my wallet.html.");
+    return match[2];
+  }
+
+  async function showBalance() {
+    const message = document.getElementById("unlockMessage");
+    message.textContent = "";
+    try {
+      const value = await readWalletBalance();
+      document.getElementById("balanceValue").textContent = value;
+      let currency = "ᴜsᴅᴛ";
+      try {
+        const prefs = JSON.parse(localStorage.getItem("walletPreferences") || "{}");
+        if (prefs.prefCurrency === "USD") currency = "$";
+      } catch (e) {}
+      document.getElementById("currencyValue").textContent = currency;
+      show(panel);
+    } catch (error) {
+      show(unlock);
+      message.textContent = error.message || "Unable to read the wallet balance.";
+    }
   }
 
   let savedHash = null;
