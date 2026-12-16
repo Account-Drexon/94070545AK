@@ -4647,3 +4647,48 @@ body.terms-document-open[data-theme="dark-blue"] .doc-scroll .clause:not(:last-o
   border-bottom: 1px solid #64748b !important;
 }
 </style>
+
+
+<style id="cardro-terms-dynamic-viewport-fix">
+/*
+  Keep the agreement screen fitted to the live mobile viewport.
+  Some embedded panels define global body flex/height rules; these scoped
+  overrides prevent those rules from shrinking the main document surface.
+*/
+html {
+  min-height: 100%;
+  background-color: #080d18;
+}
+html:has(body.terms-document-open) {
+  min-height: 100dvh;
+}
+body.terms-document-open {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 1280px !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+body.terms-document-open #protected-content {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+body.terms-document-open .doc-container {
+  height: auto !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+}
+@supports not (height: 100dvh) {
+  body.terms-document-open { min-height: 100vh !important; }
+}
+</style>
