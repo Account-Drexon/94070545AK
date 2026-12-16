@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="application-version" content="12.1.3">
+<meta name="viewport" content="width=1024, user-scalable=yes">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account | My Wallet</title>
+<title>Account | My Wallet</title>
     <style>
         :root {
             --bg-color: #0b0e11;
@@ -204,8 +203,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+<title>Dashboard</title>
     <style>
         :root {
             --bg-color: #0b0e11;
@@ -413,9 +411,6 @@
 html, body { background-color:#061329 !important; }
 html { min-height:100%; }
 </style>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#101114">
 </head>
 <body>
 
@@ -623,8 +618,6 @@ html { min-height:100%; }
 }
 </style>
 
-
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>
 
@@ -709,8 +702,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fallback Copy Text</title>
+<title>Fallback Copy Text</title>
     <style>
         .copy-container {
             display: flex;
@@ -844,8 +836,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardro X Pro Showcase</title>
+<title>Cardro X Pro Showcase</title>
     <style>
         :root {
             --bg-color: #0a0a0c;
@@ -926,8 +917,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tiny Persistent Digital Clock</title>
+<title>Tiny Persistent Digital Clock</title>
   <style>
     * {
       box-sizing: border-box;
@@ -1033,8 +1023,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Session Code Verification</title>
+<title>Session Code Verification</title>
     <style>
         :root {
             --primary: #0b0e11;
@@ -1371,8 +1360,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web3 Header Component</title>
+<title>Web3 Header Component</title>
     <style>
         :root {
             --bg-glass: rgba(18, 20, 32, 0.65);
@@ -1699,8 +1687,7 @@ html { min-height:100%; }
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movable Black Theme FAB</title>
+<title>Movable Black Theme FAB</title>
   <style>
     /* FAB Container */
     .fab-container {
@@ -2067,11 +2054,17 @@ html { min-height:100%; }
 @keyframes receiptPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.receipt-access-button,.receipt-access-button:before,.receipt-details-panel{transition:none;animation:none}}
 </style>
-<style id="receipt-loading-state-styles">
-.receipt-access-button.is-loading{cursor:wait;opacity:.94;transform:none!important}
-.receipt-loading-track{display:block;width:100%;height:4px;margin-top:9px;overflow:hidden;border-radius:999px;background:rgba(169,217,255,.18)}
-.receipt-loading-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#62b7ff,#c0e5ff);transition:width 1.2s linear;box-shadow:0 0 8px rgba(98,183,255,.45)}
-@media(prefers-reduced-motion:reduce){.receipt-loading-fill{transition:none}}
+<style id="receipt-press-hold-verification-styles">
+#receiptAccessButton{position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#receiptAccessButton .receipt-hold-track{display:block!important;visibility:visible!important;opacity:1!important;box-sizing:border-box;height:5px;width:100%;min-width:100%;margin-top:8px;border-radius:99px;background:rgba(190,220,255,.22);overflow:hidden;flex:0 0 5px}
+#receiptAccessButton .receipt-hold-progress{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#55b5ff 0%,#65d6ee 55%,#83f0c0 100%);transform:scaleX(0);transform-origin:left center;will-change:transform}
+#receiptAccessButton.is-holding .receipt-hold-progress{transform:scaleX(1)}
+#receiptAccessButton.is-verified .receipt-hold-progress{transform:scaleX(1)}
+#receiptAccessButton.is-verified{border-color:rgba(67,220,153,.85);box-shadow:0 0 0 2px rgba(67,220,153,.12),0 0 24px rgba(67,220,153,.18)}
+#receiptAccessButton .receipt-hold-status{display:block;font-size:10px;color:#a9c4e4;margin-top:5px;letter-spacing:.1px}
+#receiptAccessButton.is-verified .receipt-hold-status{color:#8ce9bd}
+#receiptAccessButton:disabled{cursor:default;opacity:.9}
+@media(prefers-reduced-motion:reduce){#receiptAccessButton .receipt-hold-progress{transition:none!important}}
 </style>
 <script id="receipt-access-button-script">
 (function(){
@@ -2079,82 +2072,85 @@ html { min-height:100%; }
  const open=document.getElementById('receiptAccessButton');
  const close=document.getElementById('receiptCloseButton');
  if(!panel||!open||!close)return;
- const title=open.querySelector('strong');
- const subtitle=open.querySelector('small');
- const originalTitle=title?title.textContent:'View Receipt';
- const originalSubtitle=subtitle?subtitle.textContent:'Open transaction details';
- const icon=open.querySelector('.receipt-access-icon');
- const arrow=open.querySelector('.receipt-access-arrow');
- let loadingTimer=null;
- let track=null;
- function clearLoading(){
-   if(loadingTimer!==null){window.clearTimeout(loadingTimer);loadingTimer=null;}
-   if(track){track.remove();track=null;}
-   open.disabled=false;
-   open.classList.remove('is-loading');
-   open.removeAttribute('aria-busy');
-   if(icon)icon.textContent='▤';
-   if(arrow)arrow.style.visibility='';
+ const HOLD_MS=1600;
+ let holdTimer=null, holding=false, completed=false, keyboardHolding=false;
+ const copy=open.querySelector('.receipt-access-copy');
+ if(copy && !copy.querySelector('.receipt-hold-track')){
+   const track=document.createElement('span');
+   track.className='receipt-hold-track';
+   track.setAttribute('aria-hidden','true');
+   track.innerHTML='<span class="receipt-hold-progress"></span>';
+   const status=document.createElement('span');
+   status.className='receipt-hold-status';
+   status.textContent='Press and hold to verify';
+   copy.append(track,status);
  }
+ const status=open.querySelector('.receipt-hold-status');
+ const progress=open.querySelector('.receipt-hold-progress');
  function setOpen(value){
    panel.hidden=!value;
    open.setAttribute('aria-expanded',String(value));
-   if(title)title.textContent=value?'Hide Receipt':originalTitle;
-   if(subtitle)subtitle.textContent=value?'Transaction details loaded':originalSubtitle;
-   if(value)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+   open.querySelector('strong').textContent=value?'Receipt Verified':'View Receipt';
+   if(value){
+     open.classList.add('is-verified');
+     status.textContent='Verification complete';
+     panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+   }
  }
- open.addEventListener('click',function(){
-   if(open.disabled)return;
-   if(!panel.hidden){setOpen(false);return;}
-   open.disabled=true;
-   open.classList.add('is-loading');
-   open.setAttribute('aria-busy','true');
-   if(title)title.textContent='Loading Receipt...';
-   if(subtitle)subtitle.textContent='Please wait';
-   track=document.createElement('span');
-   track.className='receipt-loading-track';
-   track.setAttribute('role','progressbar');
-   track.setAttribute('aria-label','Loading receipt');
-   track.setAttribute('aria-valuemin','0');
-   track.setAttribute('aria-valuemax','100');
-   const fill=document.createElement('span');
-   fill.className='receipt-loading-fill';
-   track.appendChild(fill);
-   const copy=open.querySelector('.receipt-access-copy');
-   if(copy)copy.appendChild(track);
-   if(arrow)arrow.style.visibility='hidden';
-   requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width='100%';track.setAttribute('aria-valuenow','100');});});
-   loadingTimer=window.setTimeout(function(){
-     clearLoading();
+ function resetHold(){
+   if(holdTimer!==null)clearTimeout(holdTimer);
+   holdTimer=null;holding=false;keyboardHolding=false;
+   open.classList.remove('is-holding');
+   if(progress){
+     progress.style.transition='none';
+     progress.style.transform='scaleX(0)';
+     void progress.offsetWidth;
+     progress.style.transition='';
+   }
+   if(status)status.textContent='Press and hold to verify';
+ }
+ function startHold(){
+   if(completed||!panel.hidden||holding)return;
+   holding=true;
+   if(progress){
+     progress.style.transition='none';
+     progress.style.transform='scaleX(0)';
+     void progress.offsetWidth;
+   }
+   open.classList.add('is-holding');
+   if(progress){
+     void progress.offsetWidth;
+     progress.style.transition='transform '+HOLD_MS+'ms linear';
+     requestAnimationFrame(function(){ if(holding) progress.style.transform='scaleX(1)'; });
+   }
+   status.textContent='Keep holding…';
+   holdTimer=setTimeout(function(){
+     completed=true;holding=false;holdTimer=null;
+     open.classList.remove('is-holding');
+     open.classList.add('is-verified');
+     if(progress){progress.style.transition='none';progress.style.transform='scaleX(1)';}
      setOpen(true);
-   },1250);
+   },HOLD_MS);
+ }
+ open.addEventListener('pointerdown',function(e){if(e.button!==undefined&&e.button!==0)return;startHold();});
+ ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(function(name){
+   open.addEventListener(name,function(){if(holding)resetHold();});
  });
+ open.addEventListener('keydown',function(e){
+   if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();keyboardHolding=true;startHold();}
+ });
+ open.addEventListener('keyup',function(e){
+   if((e.key===' '||e.key==='Enter')&&keyboardHolding&&holding)resetHold();
+ });
+ open.addEventListener('contextmenu',function(e){e.preventDefault();});
  close.addEventListener('click',function(){
-   clearLoading();
    setOpen(false);
+   // A new hold is required every time the receipt is reopened.
+   completed=false;
+   open.classList.remove('is-verified');
+   resetHold();
    open.focus();
  });
-})();
-</script>
-
-<script id="cardro-v1213-offline-link-guard">
-(function(){
-  if(window.__cardroOfflineLinkGuardInstalled) return;
-  window.__cardroOfflineLinkGuardInstalled = true;
-  document.addEventListener('click', function(event){
-    if(navigator.onLine !== false) return;
-    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-    if(!link) return;
-    var raw = link.getAttribute('href');
-    if(!raw || raw.charAt(0)==='#' || /^(mailto:|tel:|javascript:|data:)/i.test(raw)) return;
-    try {
-      var destination = new URL(raw, document.baseURI);
-      if(destination.origin !== window.location.origin) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    } catch (_) {}
-  }, true);
 })();
 </script>
 </body>
@@ -2358,7 +2354,7 @@ body {
     <div class="wallet-pref-row"><div><strong>Mask sensitive information</strong><small>Blur the address and seed phrase when the wallet opens.</small></div><label class="wallet-pref-switch"><input id="prefMaskSensitive" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Auto-hide revealed details</strong><small>Hide sensitive details again after the selected time.</small></div><select id="prefAutoHide"><option value="0">Never (until closed)</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></div>
     <div class="wallet-pref-row"><div><strong>Confirm before copying</strong><small>Ask before copying address or seed phrase.</small></div><label class="wallet-pref-switch"><input id="prefConfirmCopy" type="checkbox"><span></span></label></div>
-    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Ethereum Sepolia (testnet)</option><option>Tether (TRC-20)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option><option>Ethereum Sepolia (testnet)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
     <div class="wallet-pref-row"><div><strong>Currency display</strong><small>Preferred currency label (no live conversion).</small></div><select id="prefCurrency"><option value="USDT">USDT (₮)</option><option value="USD">USD ($)</option></select></div>
     <div class="wallet-pref-row"><div><strong>Reduce animations</strong><small>Use less motion for transitions.</small></div><label class="wallet-pref-switch"><input id="prefReduceMotion" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Copy feedback</strong><small>Show a brief copied confirmation.</small></div><label class="wallet-pref-switch"><input id="prefCopyFeedback" type="checkbox"><span></span></label></div>
