@@ -28,6 +28,10 @@ button:active{transform:scale(.99)}
 .balance-label{color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:13px}
 .balance{font-size:clamp(30px,9vw,42px);font-weight:750;letter-spacing:-1.4px;line-height:1.15;overflow-wrap:anywhere;color:#f5fbff;font-variant-numeric:tabular-nums}
 .currency{font-size:15px;color:var(--green);font-weight:700;margin-top:10px;letter-spacing:.06em}
+.balance-value-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+.eye-toggle{width:42px;height:42px;flex:0 0 42px;margin:0;padding:0;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#14243b;color:#c8d6e9;display:grid;place-items:center;box-shadow:none}
+.eye-toggle svg{width:22px;height:22px;display:block}
+.lockout-note{color:#ffbd75;text-align:center;font-size:12px;line-height:1.5;margin:12px 0 0;min-height:18px}
 .status{display:inline-flex;align-items:center;gap:7px;color:#45d9a2;font-size:11px;margin-top:22px}
 .dot{width:7px;height:7px;background:#02c076;border-radius:50%;box-shadow:0 0 9px #02c076}
 .footer{border-top:1px solid var(--line);margin-top:25px;padding-top:17px;text-align:center;color:#718198;font-size:10px;letter-spacing:.04em}
@@ -77,8 +81,18 @@ button:active{transform:scale(.99)}
     <h1>Wallet Balance</h1>
     <p class="subtitle">Your available balance</p>
     <div class="balance-label">Available Balance</div>
-    <div class="balance" id="balanceValue">—</div>
+    <div class="balance-value-row">
+      <div class="balance" id="balanceValue">••••••</div>
+      <button type="button" class="eye-toggle" id="eyeToggle" aria-label="Show balance" aria-pressed="false">
+        <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
     <div class="currency" id="currencyValue"></div>
+    <p class="subtitle" id="autoHideNote" style="margin:10px auto 0;font-size:11px">Balance automatically hides after 10 seconds.</p>
     <div class="status"><span class="dot"></span> Balance access granted</div>
   </section>
 
@@ -90,15 +104,27 @@ button:active{transform:scale(.99)}
   "use strict";
   const PASS_KEY = "cardroBalanceCheckerPasscodeHash";
   const BALANCE_KEY = "cardroMasterWalletBalance";
+  const FAIL_KEY = "cardroBalanceCheckerFailedAttempts";
+  const LOCK_KEY = "cardroBalanceCheckerLockedUntil";
   const setup = document.getElementById("setup");
   const unlock = document.getElementById("unlock");
   const panel = document.getElementById("balancePanel");
+  const balanceEl = document.getElementById("balanceValue");
+  const eyeButton = document.getElementById("eyeToggle");
+  const eyeIcon = document.getElementById("eyeIcon");
+  const lockMessage = document.getElementById("unlockMessage");
+  const LOCKOUTS = [60 * 1000, 5 * 60 * 1000, 2 * 60 * 60 * 1000, 5 * 60 * 60 * 1000];
+  let actualBalanceText = "";
+  let isBalanceVisible = false;
+  let hideTimer = null;
+  let idleTimer = null;
+  let lockoutTimer = null;
+  let remainingTimer = null;
 
   async function hashPasscode(value) {
     if (!crypto.subtle) throw new Error("Secure browser cryptography is unavailable. Open this page over HTTPS.");
-    const bytes = new TextEncoder().encode(value);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,"0")).join("");
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
   }
 
   function show(section) {
@@ -107,34 +133,123 @@ button:active{transform:scale(.99)}
       el.style.display = "none";
     });
     section.classList.remove("hidden");
-    // The balance panel has its own display:none rule, so explicitly reveal it.
     section.style.display = "block";
   }
 
   async function readWalletBalance() {
-    // First use the value published by my wallet.html in this browser.
+    const walletUrl = new URL("my%20wallet.html", window.location.href);
+    try {
+      const response = await fetch(walletUrl.href, { cache: "no-store", credentials: "same-origin" });
+      if (response.ok) {
+        const source = await response.text();
+        // Read the current value from the wallet file so an old cached
+        // localStorage value cannot override a newer wallet balance.
+        const match = source.match(/\bconst\s+actualBalance\s*=\s*(["'])(.*?)\1\s*;/s);
+        if (match) return match[2];
+      }
+    } catch (e) {}
     try {
       const stored = localStorage.getItem(BALANCE_KEY);
       if (stored && stored.trim()) return stored.trim();
     } catch (e) {}
+    throw new Error("Could not read the balance from my wallet.html. Check that both files are in the same GitHub Pages folder.");
+  }
 
-    // If the wallet page has not been opened in this browser, read its
-    // actualBalance declaration directly. This does not navigate away.
-    const walletUrl = new URL("my%20wallet.html", window.location.href);
-    const response = await fetch(walletUrl.href, { cache: "no-store", credentials: "same-origin" });
-    if (!response.ok) throw new Error("Could not load my wallet.html (" + response.status + ").");
-    const source = await response.text();
-    const match = source.match(/\\bconst\\s+actualBalance\\s*=\\s*(["'])(.*?)\\1\\s*;/s);
-    if (!match) throw new Error("The actualBalance value was not found in my wallet.html.");
-    return match[2];
+  function setEyeIcon(visible) {
+    eyeIcon.innerHTML = visible
+      ? '<path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/>'
+      : '<path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+    eyeButton.setAttribute("aria-label", visible ? "Hide balance" : "Show balance");
+    eyeButton.setAttribute("aria-pressed", String(visible));
+  }
+
+  function hideBalance() {
+    clearTimeout(hideTimer);
+    isBalanceVisible = false;
+    balanceEl.textContent = "••••••";
+    setEyeIcon(false);
+  }
+
+  function lockScreen() {
+    clearTimeout(idleTimer);
+    hideBalance();
+    if (panel.style.display !== "none") {
+      show(unlock);
+      lockMessage.textContent = "Your session was locked after 3 minutes of inactivity. Enter your passcode again.";
+    }
+  }
+
+  function startIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(lockScreen, 3 * 60 * 1000);
+  }
+
+  function registerActivity() {
+    if (panel.style.display !== "none") startIdleTimer();
+  }
+
+  ["pointerdown", "pointermove", "keydown", "touchstart", "scroll"].forEach(type =>
+    document.addEventListener(type, registerActivity, { passive: true })
+  );
+
+  function revealBalance() {
+    if (!actualBalanceText) return;
+    clearTimeout(hideTimer);
+    isBalanceVisible = true;
+    balanceEl.textContent = actualBalanceText;
+    setEyeIcon(true);
+    hideTimer = setTimeout(hideBalance, 10 * 1000);
+    startIdleTimer();
+  }
+
+  eyeButton.addEventListener("click", () => {
+    if (isBalanceVisible) hideBalance();
+    else revealBalance();
+  });
+
+  function getLockState() {
+    let until = 0;
+    let fails = 0;
+    try {
+      until = Number(localStorage.getItem(LOCK_KEY) || 0);
+      fails = Number(localStorage.getItem(FAIL_KEY) || 0);
+    } catch (e) {}
+    return { until, fails };
+  }
+
+  function formatRemaining(ms) {
+    const seconds = Math.ceil(ms / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    if (hours) return hours + "h " + minutes + "m " + secs + "s";
+    if (minutes) return minutes + "m " + secs + "s";
+    return secs + "s";
+  }
+
+  function startLockoutCountdown() {
+    clearInterval(remainingTimer);
+    const update = () => {
+      const { until } = getLockState();
+      const left = until - Date.now();
+      if (left <= 0) {
+        clearInterval(remainingTimer);
+        lockMessage.textContent = "";
+        document.getElementById("passcode").disabled = false;
+        document.querySelector('#unlockForm button[type="submit"]').disabled = false;
+        return;
+      }
+      lockMessage.textContent = "Too many incorrect attempts. Try again in " + formatRemaining(left) + ".";
+      document.getElementById("passcode").disabled = true;
+      document.querySelector('#unlockForm button[type="submit"]').disabled = true;
+    };
+    update();
+    remainingTimer = setInterval(update, 1000);
   }
 
   async function showBalance() {
-    const message = document.getElementById("unlockMessage");
-    message.textContent = "";
     try {
-      const value = await readWalletBalance();
-      document.getElementById("balanceValue").textContent = value;
+      actualBalanceText = await readWalletBalance();
       let currency = "ᴜsᴅᴛ";
       try {
         const prefs = JSON.parse(localStorage.getItem("walletPreferences") || "{}");
@@ -142,15 +257,18 @@ button:active{transform:scale(.99)}
       } catch (e) {}
       document.getElementById("currencyValue").textContent = currency;
       show(panel);
+      hideBalance();
+      startIdleTimer();
     } catch (error) {
       show(unlock);
-      message.textContent = error.message || "Unable to read the wallet balance.";
+      lockMessage.textContent = error.message || "Unable to read the wallet balance.";
     }
   }
 
   let savedHash = null;
   try { savedHash = localStorage.getItem(PASS_KEY); } catch (e) {}
   show(savedHash ? unlock : setup);
+  if (savedHash) startLockoutCountdown();
 
   document.getElementById("setupForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -162,7 +280,9 @@ button:active{transform:scale(.99)}
     if (first !== second) { message.textContent = "The passcodes do not match."; return; }
     try {
       localStorage.setItem(PASS_KEY, await hashPasscode(first));
-      showBalance();
+      localStorage.setItem(FAIL_KEY, "0");
+      localStorage.removeItem(LOCK_KEY);
+      await showBalance();
     } catch (error) {
       message.textContent = error.message || "Could not save your passcode in this browser.";
     }
@@ -170,17 +290,34 @@ button:active{transform:scale(.99)}
 
   document.getElementById("unlockForm").addEventListener("submit", async event => {
     event.preventDefault();
-    const message = document.getElementById("unlockMessage");
-    message.textContent = "";
+    const input = document.getElementById("passcode");
+    const { until, fails } = getLockState();
+    if (until > Date.now()) { startLockoutCountdown(); return; }
+    lockMessage.textContent = "";
     try {
-      const entered = await hashPasscode(document.getElementById("passcode").value);
+      const entered = await hashPasscode(input.value);
       const current = localStorage.getItem(PASS_KEY);
-      if (entered !== current) { message.textContent = "Incorrect passcode. Please try again."; return; }
-      showBalance();
+      input.value = "";
+      if (entered !== current) {
+        const nextFails = fails + 1;
+        const delay = LOCKOUTS[Math.min(nextFails - 1, LOCKOUTS.length - 1)];
+        const nextUntil = Date.now() + delay;
+        localStorage.setItem(FAIL_KEY, String(nextFails));
+        localStorage.setItem(LOCK_KEY, String(nextUntil));
+        startLockoutCountdown();
+        return;
+      }
+      localStorage.setItem(FAIL_KEY, "0");
+      localStorage.removeItem(LOCK_KEY);
+      clearInterval(remainingTimer);
+      input.disabled = false;
+      document.querySelector('#unlockForm button[type="submit"]').disabled = false;
+      await showBalance();
     } catch (error) {
-      message.textContent = error.message || "Unable to verify passcode.";
+      lockMessage.textContent = error.message || "Unable to verify passcode.";
     }
   });
+
 })();
 </script>
 </body>
