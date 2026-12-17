@@ -999,42 +999,30 @@ form input,
     }
 </style>
 
-<!-- Password Wrapper: Matches input width and centers itself -->
-<div style="position: relative; width: 100%; max-width: 280px; margin: 10px auto;">
-    <input 
-        type="password" 
-        id="password-input" 
-        placeholder="● ● ● ●" 
-        maxlength="7" 
-        minlength="7" 
-        style="width: 100%; box-sizing: border-box; padding-right: 40px; margin: 0;" 
-    />
-    <span 
-        onclick="togglePassword()" 
-        style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; align-items: center; color: #555; z-index: 2;" 
-        title="Show/Hide Password"
-    >
-        <!-- Eye Open SVG -->
-        <svg id="eye-open" xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <!-- Eye Closed SVG -->
-        <svg id="eye-closed" xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-            <line x1="1" y1="1" x2="23" y2="23"></line>
-        </svg>
-    </span>
+<!-- Seven-box E-Statement PIN entry; wrapper dimensions and position are unchanged. -->
+<style id="statement-seven-box-pin-style">
+  .statement-pin-wrap{position:relative;width:100%;max-width:280px;margin:10px auto}
+  .statement-code-entry{display:flex;justify-content:center;gap:5px;width:100%;padding:0}
+  .statement-code-box{width:calc((100% - 30px)/7);min-width:0;height:48px;flex:1 1 0;padding:0;border-radius:11px;border:1px solid rgba(112,157,220,.34);background:linear-gradient(155deg,#10233e,#071529);color:#f4f8ff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:750;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 7px 18px rgba(0,0,0,.2);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+  .statement-code-box.active{border-color:#55a2ff;box-shadow:0 0 0 3px rgba(57,135,255,.13),0 0 16px rgba(57,135,255,.12)}
+  .statement-code-box.filled{border-color:rgba(83,190,218,.55)}
+  .statement-code-box .pin-mask{font-size:20px;line-height:1}
+  #password-input{position:absolute!important;inset:0;width:100%!important;height:48px!important;opacity:0!important;z-index:3;cursor:text;padding:0!important;border:0!important;margin:0!important}
+  .statement-pin-wrap:focus-within .statement-code-box.active{border-color:#59d8e5}
+</style>
+<div class="statement-pin-wrap">
+  <div class="statement-code-entry" id="statementCodeBoxes" role="group" aria-label="Enter your seven-digit E-Statement PIN">
+    <span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span><span class="statement-code-box" aria-hidden="true"></span>
+  </div>
+  <input type="tel" id="password-input" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" aria-label="Enter seven-digit PIN">
 </div>
-
-<button id="submit-btn" onclick="checkPassword()">View Statement</button>
 
 <div id="loading-container">
     <div class="spinner"></div>
     <span>Verifying...</span>
 </div>
 
-<div id="error-msg" style="display: none;">Incorrect PIN!</div>
+<div id="error-msg" role="alert" aria-live="assertive" style="display: none;">Incorrect PIN. Please try again.</div>
         </div>
     </div>
         </div>
@@ -1124,49 +1112,99 @@ form input,
         // Restore the session only while its 10-minute window is still valid.
         restoreLoginSession();
 
-        function togglePassword() {
-            const passwordInput = document.getElementById("password-input");
-            const eyeOpen = document.getElementById("eye-open");
-            const eyeClosed = document.getElementById("eye-closed");
-
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-                eyeOpen.style.display = "none";
-                eyeClosed.style.display = "block";
-            } else {
-                passwordInput.type = "password";
-                eyeOpen.style.display = "block";
-                eyeClosed.style.display = "none";
-            }
-        }
 
         function checkPassword() {
             const enteredVal = document.getElementById("password-input").value;
             const errorMsg = document.getElementById("error-msg");
             const loadingContainer = document.getElementById("loading-container");
-            const submitBtn = document.getElementById("submit-btn");
-
             errorMsg.style.display = "none";
-            submitBtn.disabled = true;
-            loadingContainer.style.display = "flex";
+            loadingContainer.style.display = "none";
+            if (enteredVal.length !== 7) return;
 
-            setTimeout(() => {
-                loadingContainer.style.display = "none";
-                submitBtn.disabled = false;
-
-                if (enteredVal === correctPassword) {
-                    const unlockedAt = Date.now();
-                    writeLoginTimestamp(unlockedAt);
-                    document.documentElement.classList.add("account-session-valid");
-                    showUnlockedPage();
-                    scheduleLoginExpiry(unlockedAt);
-                } else {
-                    errorMsg.style.display = "block";
-                }
-            }, 1500);
+            if (enteredVal === correctPassword) {
+                const unlockedAt = Date.now();
+                writeLoginTimestamp(unlockedAt);
+                document.documentElement.classList.add("account-session-valid");
+                showUnlockedPage();
+                scheduleLoginExpiry(unlockedAt);
+            } else {
+                errorMsg.style.display = "block";
+                const pinField = document.getElementById("password-input");
+                pinField.value = "";
+                document.querySelectorAll("#statementCodeBoxes .statement-code-box").forEach(cell => {
+                    cell.textContent = "";
+                    cell.classList.remove("filled", "active");
+                });
+                pinField.focus();
+            }
         }
 
-        // Re-check the tab session when the user returns to this tab.
+        (function initStatementPinBoxes() {
+            const wrap = document.getElementById("statementCodeBoxes");
+            const pinInput = document.getElementById("password-input");
+            if (!wrap || !pinInput) return;
+
+            const cells = Array.from(wrap.querySelectorAll(".statement-code-box"));
+            let revealTimer = null;
+            let revealedIndex = -1;
+
+            function renderPin() {
+                const value = pinInput.value.replace(/\D/g, "").slice(0, 7);
+                if (pinInput.value !== value) pinInput.value = value;
+
+                cells.forEach((cell, index) => {
+                    const digit = value[index] || "";
+                    cell.classList.toggle("filled", Boolean(digit));
+                    cell.classList.toggle("active", index === Math.min(value.length, 6) && value.length < 7);
+                    cell.textContent = !digit ? "" : (index === revealedIndex ? digit : "•");
+                });
+            }
+
+            function revealLastDigit() {
+                clearTimeout(revealTimer);
+                revealedIndex = pinInput.value.length ? pinInput.value.length - 1 : -1;
+                renderPin();
+                if (revealedIndex >= 0) {
+                    revealTimer = setTimeout(() => {
+                        revealedIndex = -1;
+                        renderPin();
+                    }, 900);
+                }
+            }
+
+            function validateIfComplete() {
+                if (pinInput.value.length === 7) {
+                    clearTimeout(revealTimer);
+                    revealedIndex = -1;
+                    renderPin();
+                    checkPassword();
+                }
+            }
+
+            pinInput.addEventListener("input", () => {
+                pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 7);
+                revealLastDigit();
+                validateIfComplete();
+            });
+
+            pinInput.addEventListener("paste", event => {
+                event.preventDefault();
+                pinInput.value = (event.clipboardData || window.clipboardData)
+                    .getData("text").replace(/\D/g, "").slice(0, 7);
+                revealLastDigit();
+                validateIfComplete();
+            });
+
+            wrap.addEventListener("click", () => pinInput.focus());
+            pinInput.addEventListener("focus", renderPin);
+            pinInput.addEventListener("blur", () => {
+                clearTimeout(revealTimer);
+                revealedIndex = -1;
+                renderPin();
+            });
+            renderPin();
+        })();
+
         document.addEventListener("visibilitychange", function () {
             if (!document.hidden) restoreLoginSession();
         });
@@ -1174,9 +1212,7 @@ form input,
             restoreLoginSession();
         });
 
-        document.getElementById("password-input").addEventListener("keypress", function (e) {
-            if (e.key === "Enter") checkPassword();
-        });
+
     </script>
 
 <style id="three-action-controls-container-alignment">
