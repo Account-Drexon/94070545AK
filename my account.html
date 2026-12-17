@@ -730,6 +730,7 @@ form input,
 
 
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+<script src="cardro-network-guard.js" defer></script>
 </body>
 
 <style id="three-action-controls-container-alignment">
@@ -10973,6 +10974,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
       <label class="setting-control"><span><strong>Session timeout reminder</strong><small>Reminder preference for inactivity</small></span><input class="setting-switch" data-persist="security.timeoutReminder" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Hide sensitive values by default</strong><small>Privacy-first display preference</small></span><input class="setting-switch" data-persist="security.hideSensitive" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Confirm before copying</strong><small>Extra confirmation preference for sensitive copy actions</small></span><input class="setting-switch" data-persist="security.copyConfirm" type="checkbox"></label>
+      <label class="setting-control"><span><strong>Screenshot protection</strong><small>Best-effort privacy shield when Cardro moves to the background. Browser PWAs cannot block operating-system screenshots.</small></span><input class="setting-switch" data-persist="security.screenshotProtection" type="checkbox" checked></label>
 </div>
 
     <!-- Slide 3: Notifications -->
