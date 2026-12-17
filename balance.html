@@ -53,10 +53,10 @@ button:active{transform:scale(.99)}
   <section id="masterGate">
     <div class="icon" aria-hidden="true">⌁</div>
     <h1>Daily Security Verification</h1>
-    <p class="subtitle" id="masterDayLabel">Enter today's assigned six-digit master code.</p>
+    <p class="subtitle" id="masterDayLabel">Enter your verification code to continue.</p>
     <form id="masterForm">
       <div class="field">
-        <label class="field-label" for="masterCode">Today's master code</label>
+        <label class="field-label" for="masterCode">Verification code</label>
         <input id="masterCode" type="password" inputmode="numeric" autocomplete="one-time-code"
                maxlength="6" minlength="6" pattern="[0-9]{6}" required placeholder="••••••">
       </div>
@@ -645,6 +645,8 @@ button:active{transform:scale(.99)}
   const LOCK_KEY = "cardroBalanceCheckerLockedUntil";
   const MASTER_SESSION_KEY = "cardroBalanceMasterSessionUntil.v1";
   const MASTER_COOLDOWN_KEY = "cardroBalanceMasterCooldownUntil.v1";
+  const MASTER_FAIL_KEY = "cardroBalanceMasterFailedAttempts.v1";
+  const MASTER_MAX_FAILURES = 5;
   const gate = document.getElementById("masterGate");
   const setup = document.getElementById("setup");
   const unlock = document.getElementById("unlock");
@@ -806,19 +808,19 @@ button:active{transform:scale(.99)}
   }
 
 
-  // Weekday-specific master codes. JavaScript weekday numbering: Sunday=0 ... Saturday=6.
+  // Daily verification codes are checked against the device's calendar day.
   // These are local-PWA codes, not server-issued OTPs.
   const MASTER_CODES = {
-    1: "293801", // Monday
-    2: "633964", // Tuesday
-    3: "762697", // Wednesday
-    4: "430694", // Thursday
-    5: "539866", // Friday
-    6: "339501", // Saturday
-    0: "106134"  // Sunday
+    1: "293801",
+    2: "633964",
+    3: "762697",
+    4: "430694",
+    5: "539866",
+    6: "339501",
+    0: "106134"
   };
   const MASTER_SESSION_MS = 30 * 60 * 1000;
-  const MASTER_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+  const MASTER_COOLDOWN_MS = 2 * 60 * 60 * 1000;
   const masterForm = document.getElementById("masterForm");
   const masterInput = document.getElementById("masterCode");
   const masterMessage = document.getElementById("masterMessage");
@@ -833,9 +835,6 @@ button:active{transform:scale(.99)}
     return hash ? unlock : setup;
   }
 
-  function weekdayName(date) {
-    return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][date.getDay()];
-  }
 
   function formatMasterTime(ms) {
     const total = Math.max(0, Math.ceil(ms / 1000));
@@ -853,6 +852,15 @@ button:active{transform:scale(.99)}
     } catch (e) {}
     return { sessionUntil, cooldownUntil };
   }
+ 
+  function getMasterFailures() {
+    try { return Number(localStorage.getItem(MASTER_FAIL_KEY) || 0); }
+    catch (e) { return 0; }
+  }
+
+  function resetMasterFailures() {
+    try { localStorage.removeItem(MASTER_FAIL_KEY); } catch (e) {}
+  }
 
   function beginMasterCooldown() {
     const until = Date.now() + MASTER_COOLDOWN_MS;
@@ -864,6 +872,7 @@ button:active{transform:scale(.99)}
     masterInput.value = "";
     masterInput.disabled = true;
     document.getElementById("masterSubmit").disabled = true;
+    masterMessage.textContent = "Verification failed. Please wait before trying again.";
     updateMasterGate();
   }
 
@@ -880,23 +889,22 @@ button:active{transform:scale(.99)}
       show(gate);
       masterInput.disabled = true;
       document.getElementById("masterSubmit").disabled = true;
-      masterCountdown.textContent = "Verification is paused. You can try again in " +
-        formatMasterTime(cooldownUntil - now) + ".";
-      masterMessage.textContent = "The 30-minute verification window has expired.";
+      masterCountdown.textContent = "Time remaining: " +
+        formatMasterTime(cooldownUntil - now);
+      masterMessage.textContent = "Verification is temporarily locked.";
       return;
     }
 
     if (cooldownUntil && cooldownUntil <= now) {
       try { localStorage.removeItem(MASTER_COOLDOWN_KEY); } catch (e) {}
+      resetMasterFailures();
     }
 
     masterInput.disabled = false;
     document.getElementById("masterSubmit").disabled = false;
     masterCountdown.textContent = "";
     masterMessage.textContent = "";
-    const today = new Date();
-    masterDayLabel.textContent = "Today is " + weekdayName(today) +
-      ". Enter the six-digit code assigned to " + weekdayName(today) + ".";
+    masterDayLabel.textContent = "Enter your verification code to continue.";
   }
 
   function routeAfterMasterVerification() {
@@ -938,13 +946,23 @@ button:active{transform:scale(.99)}
     const expected = MASTER_CODES[day];
     if (masterInput.value !== expected) {
       masterInput.value = "";
-      masterMessage.textContent = "The code is not valid for today. Please check the assigned weekday code.";
+      const failures = getMasterFailures() + 1;
+      try { localStorage.setItem(MASTER_FAIL_KEY, String(failures)); } catch (e) {}
+      if (failures >= MASTER_MAX_FAILURES) {
+        masterMessage.textContent = "Verification failed. Access is paused for 2 hours.";
+        beginMasterCooldown();
+      } else {
+        const remaining = MASTER_MAX_FAILURES - failures;
+        masterMessage.textContent = "Verification failed. " + remaining +
+          (remaining === 1 ? " attempt" : " attempts") + " remaining.";
+      }
       return;
     }
 
     try {
       localStorage.setItem(MASTER_SESSION_KEY, String(now + MASTER_SESSION_MS));
       localStorage.removeItem(MASTER_COOLDOWN_KEY);
+      localStorage.removeItem(MASTER_FAIL_KEY);
     } catch (e) {
       masterMessage.textContent = "Could not save verification state in this browser.";
       return;
