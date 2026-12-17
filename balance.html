@@ -890,22 +890,25 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   }
 
   async function readWalletBalance() {
+    // my wallet.html is the sole source of truth. Always fetch its current
+    // actualBalance declaration; never substitute a value from localStorage.
     const walletUrl = new URL("my%20wallet.html", window.location.href);
+    walletUrl.searchParams.set("_balance_refresh", String(Date.now()));
     try {
-      const response = await fetch(walletUrl.href, { cache: "no-store", credentials: "same-origin" });
-      if (response.ok) {
-        const source = await response.text();
-        // Read the current value from the wallet file so an old cached
-        // localStorage value cannot override a newer wallet balance.
-        const match = source.match(/\bconst\s+actualBalance\s*=\s*(["'])(.*?)\1\s*;/s);
-        if (match) return match[2];
+      const response = await fetch(walletUrl.href, {
+        cache: "no-store",
+        credentials: "same-origin"
+      });
+      if (!response.ok) throw new Error("Wallet page could not be loaded.");
+      const source = await response.text();
+      const match = source.match(/\bconst\s+actualBalance\s*=\s*(["'])(.*?)\1\s*;/s);
+      if (!match || !match[2].trim()) {
+        throw new Error("The actualBalance constant was not found in my wallet.html.");
       }
-    } catch (e) {}
-    try {
-      const stored = localStorage.getItem(BALANCE_KEY);
-      if (stored && stored.trim()) return stored.trim();
-    } catch (e) {}
-    throw new Error("Use your app");
+      return match[2].trim();
+    } catch (error) {
+      throw new Error("Unable to retrieve the current balance from my wallet.html. Please check your connection and try again.");
+    }
   }
 
   function setEyeIcon(visible) {

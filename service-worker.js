@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cardro-pwa-v12.1.3-online-only-r1';
+const CACHE_NAME = 'cardro-pwa-v12.1.3-online-only-r3';
 const APP_FILES = [
   "./", "./index.html", "./cardro-pro.html", "./terms.html", "./indexx.html",
   "./home.html", "./my account.html", "./my wallet.html", "./balance.html",
