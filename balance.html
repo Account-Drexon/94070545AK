@@ -927,12 +927,10 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   }
 
   function lockScreen() {
+    // Inactivity should conceal the balance, not create a passcode lockout
+    // or send the user back through the unlock screen automatically.
     clearTimeout(idleTimer);
     hideBalance();
-    if (panel.style.display !== "none") {
-      show(unlock);
-      lockMessage.textContent = "Your session was locked after 3 minutes of inactivity. Enter your passcode again.";
-    }
   }
 
   function startIdleTimer() {
@@ -967,8 +965,20 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     let until = 0;
     let fails = 0;
     try {
-      until = Number(localStorage.getItem(LOCK_KEY) || 0);
-      fails = Number(localStorage.getItem(FAIL_KEY) || 0);
+      const storedUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
+      const storedFails = Number(localStorage.getItem(FAIL_KEY) || 0);
+      // Ignore malformed/stale storage values; only a valid future timestamp
+      // can impose a temporary passcode lock.
+      until = Number.isFinite(storedUntil) && storedUntil > Date.now() ? storedUntil : 0;
+      fails = Number.isFinite(storedFails) && storedFails >= 0
+        ? Math.floor(storedFails) : 0;
+      if (!until && localStorage.getItem(LOCK_KEY)) {
+        localStorage.removeItem(LOCK_KEY);
+      }
+      if (!Number.isFinite(storedFails)) {
+        localStorage.setItem(FAIL_KEY, "0");
+        fails = 0;
+      }
     } catch (e) {}
     return { until, fails };
   }
@@ -1392,6 +1402,9 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     const { until, fails } = getLockState();
     if (until > Date.now()) { startLockoutCountdown(); return; }
     lockMessage.textContent = "";
+    const submitButton = document.querySelector('#unlockForm button[type="submit"]');
+    if (input.disabled || submitButton.disabled) return;
+    submitButton.disabled = true;
     try {
       const entered = await hashPasscode(input.value);
       const current = localStorage.getItem(PASS_KEY);
@@ -1413,6 +1426,9 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       await showBalance();
     } catch (error) {
       lockMessage.textContent = error.message || "Unable to verify passcode.";
+      if (getLockState().until <= Date.now()) submitButton.disabled = false;
+    } finally {
+      if (getLockState().until <= Date.now()) submitButton.disabled = false;
     }
   });
 
