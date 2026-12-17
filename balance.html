@@ -150,7 +150,7 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   </svg>
 </div>
 
-    <h1>Security Verification</h1>
+    <h1>Daily Security Verification</h1>
     <p class="subtitle" id="masterDayLabel">Authenticate first to get your verification code.</p>
     <form id="masterForm">
       <div class="field">
@@ -165,7 +165,6 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
         </div>
         <input id="masterCode" type="hidden" value="">
       </div>
-      <button type="submit" id="masterSubmit">Verify Identity</button>
       <p class="message" id="masterMessage" role="alert"></p>
       <p class="lockout-note" id="masterCountdown" aria-live="polite"></p>
     </form>
@@ -971,7 +970,10 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     box.addEventListener("input", () => {
       box.value = box.value.replace(/\D/g, "").slice(-1);
       syncMasterCode();
-      if (box.value && index < masterCodeBoxes.length - 1) masterCodeBoxes[index + 1].focus();
+      if (box.value && index < masterCodeBoxes.length - 1) {
+        masterCodeBoxes[index + 1].focus();
+      }
+      if (masterInput.value.length === 6) masterForm.requestSubmit();
     });
     box.addEventListener("keydown", event => {
       if (event.key === "Backspace" && !box.value && index > 0) masterCodeBoxes[index - 1].focus();
@@ -984,7 +986,11 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       event.preventDefault();
       masterCodeBoxes.forEach((item, i) => item.value = pasted[i] || "");
       syncMasterCode();
-      masterCodeBoxes[Math.min(pasted.length, 5)].focus();
+      if (masterInput.value.length === 6) {
+        masterForm.requestSubmit();
+      } else {
+        masterCodeBoxes[Math.min(pasted.length, 5)].focus();
+      }
     });
   });
 
@@ -1032,7 +1038,6 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     clearMasterCodeBoxes();
     masterInput.disabled = true;
     masterCodeBoxes.forEach(box => box.disabled = true);
-    document.getElementById("masterSubmit").disabled = true;
     masterMessage.textContent = "Verification failed. Please wait before trying again.";
     updateMasterGate();
   }
@@ -1051,8 +1056,7 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       show(gate);
       masterInput.disabled = true;
       masterCodeBoxes.forEach(box => box.disabled = true);
-      document.getElementById("masterSubmit").disabled = true;
-      masterCountdown.textContent = "Time remaining: " +
+        masterCountdown.textContent = "Time remaining: " +
         formatMasterTime(cooldownUntil - now);
       masterMessage.textContent = "Verification is temporarily locked.";
       return;
@@ -1066,7 +1070,6 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     setGmailAuthDisabled(false);
     masterInput.disabled = false;
     masterCodeBoxes.forEach(box => box.disabled = false);
-    document.getElementById("masterSubmit").disabled = false;
     masterCountdown.textContent = "";
     masterMessage.textContent = "";
     masterDayLabel.textContent = "Authenticate first to get your verification code.";
