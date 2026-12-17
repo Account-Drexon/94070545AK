@@ -23,6 +23,17 @@ body{margin:0;min-height:100vh;padding:24px 16px;display:flex;align-items:center
 .icon{width:52px;height:52px;margin:0 auto 15px;border-radius:17px;display:grid;place-items:center;background:rgba(2,192,118,.12);border:1px solid rgba(2,192,118,.25);color:#35d69b;font-size:24px}
 h1{text-align:center;font-size:19px;margin:0 0 8px;font-weight:650}
 .subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 auto 24px;max-width:290px}
+.help-trigger{display:flex;align-items:center;justify-content:center;width:max-content;height:23px;padding:0 9px;margin:0 auto 15px;border:1px solid rgba(111,169,235,.28);border-radius:999px;background:rgba(70,133,210,.09);color:#a9ceff;font-size:9px;font-weight:650;letter-spacing:.02em;box-shadow:none}
+.help-trigger:active{transform:scale(.97);border-radius:999px}
+.help-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(1,8,19,.78);backdrop-filter:blur(9px)}
+.help-backdrop.is-open{display:flex}
+.help-panel{width:100%;max-width:370px;padding:22px 20px 18px;border:1px solid rgba(123,173,235,.25);border-radius:19px;background:linear-gradient(155deg,#172943,#0a172a);box-shadow:0 24px 70px rgba(0,0,0,.55);color:var(--text)}
+.help-heading{margin:0 0 16px;text-align:left;font-size:16px;font-weight:750;color:#edf5ff}
+.help-list{margin:0;padding-left:21px;color:#c5d3e6;font-size:13px;line-height:1.65}
+.help-list li{padding-left:3px;margin:0 0 10px}
+.help-list li:last-child{margin-bottom:2px}
+.help-close{display:block;width:100%;height:41px;margin:17px 0 0;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.06);color:#eaf2ff;box-shadow:none;font-size:12px}
+.help-close:active{transform:scale(.985);border-radius:10px}
 .field-label{display:block;font-size:12px;color:#b7c4d6;margin:0 0 8px}
 input{width:100%;height:49px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:#081529;color:#fff;padding:0 15px;font-size:17px;letter-spacing:.22em;outline:none}
 input:focus{border-color:#3987ff;box-shadow:0 0 0 3px rgba(57,135,255,.13)}
@@ -46,112 +57,145 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
 
 #masterCountdown{color:#ffbd75;text-align:center;font-size:12px;line-height:1.5;margin:10px 0 0;min-height:18px}
 #masterCode{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
-.code-entry{display:flex;justify-content:center;gap:9px;margin:8px 0 16px}
-.code-box{width:43px;height:54px;flex:0 1 43px;border-radius:13px;border:1px solid rgba(112,157,220,.34);background:linear-gradient(155deg,#10233e,#071529);color:#f4f8ff;text-align:center;font-size:23px;font-weight:750;letter-spacing:0;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 7px 18px rgba(0,0,0,.2);transition:border-color .18s,box-shadow .18s,transform .18s}
+.code-entry{display:flex;justify-content:center;align-items:center;width:100%;gap:clamp(4px,2vw,9px);margin:8px 0 16px}
+.code-box{display:block;width:43px;min-width:0;max-width:43px;height:54px;flex:1 1 0;padding:0;margin:0;border-radius:13px;border:1px solid rgba(112,157,220,.34);background:linear-gradient(155deg,#10233e,#071529);color:#f4f8ff;text-align:center;font-family:Arial,sans-serif;font-size:clamp(16px,5vw,20px);font-weight:600;letter-spacing:0;line-height:1;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 7px 18px rgba(0,0,0,.2);transition:border-color .18s,box-shadow .18s,transform .18s}
 .code-box:focus{border-color:#55a2ff;box-shadow:0 0 0 3px rgba(57,135,255,.16),0 0 18px rgba(57,135,255,.15);transform:translateY(-2px)}
 .code-box:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:360px){.code-entry{gap:6px}.code-box{width:39px;height:50px;flex-basis:39px}}
+@media(max-width:360px){.code-entry{gap:5px}.code-box{height:50px;font-size:16px}}
 .gmail-compose{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;margin-top:14px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(255,255,255,.045);color:#eaf2ff;text-decoration:none;font-size:13px;font-weight:650;box-shadow:none;transition:background .2s,border-color .2s}
 .gmail-compose:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
 .gmail-compose.is-disabled,.gmail-compose[aria-disabled="true"]{opacity:.38;filter:grayscale(1);pointer-events:none;cursor:not-allowed;background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.08)}
 .gmail-compose.is-disabled:hover,.gmail-compose[aria-disabled="true"]:hover{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.08)}
 .gmail-compose:active{border-radius:11px;transform:scale(.985);background:rgba(255,255,255,.12)}
 .gmail-compose svg{width:19px;height:19px;flex:0 0 19px}
+.reset-passcode-button{display:block;width:max-content;max-width:100%;height:34px;margin:14px auto 0;padding:0 13px;border:1px solid rgba(112,157,220,.28);border-radius:10px;background:rgba(73,116,174,.09);color:#a9c9f2;font-size:11px;font-weight:650;box-shadow:none;white-space:nowrap}
+.reset-passcode-button:active{transform:scale(.985);border-radius:11px}
+.reset-passcode-button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.reset-passcode-note{min-height:16px;margin:8px 0 0;text-align:center;color:#8fa8c8;font-size:10px;line-height:1.5}
+
+.idle-illustration{margin:7px auto 0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8299b8;font-size:10px;letter-spacing:.06em;text-transform:uppercase;animation:idleFadeIn .65s ease both}
+.idle-illustration[hidden]{display:none}
+.idle-illustration svg{display:block;width:132px;height:94px;overflow:visible}
+@keyframes idleFadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+.verification-success{padding:18px 4px 12px;text-align:center;opacity:0;transform:translateY(14px) scale(.96)}
+.verification-success.is-animating{animation:successReveal .65s cubic-bezier(.2,.8,.2,1) both}
+.success-ring{stroke-dasharray:283;stroke-dashoffset:283}
+.verification-success.is-animating .success-ring{animation:successRing 1.05s cubic-bezier(.2,.8,.2,1) .12s forwards}
+.success-check{stroke-dasharray:48;stroke-dashoffset:48;opacity:0}
+.verification-success.is-animating .success-check{animation:successCheck .55s ease .72s forwards}
+.success-spark{transform-box:fill-box;transform-origin:center;opacity:0}
+.verification-success.is-animating .success-spark{animation:sparkPop .7s ease-out .65s both}
+.verification-success[hidden]{display:none!important}
+.success-art{width:142px;height:142px;display:block;margin:0 auto 14px;filter:drop-shadow(0 12px 25px rgba(2,192,118,.18))}
+.success-title{margin:0 0 8px;color:#f2fff9;font-size:20px;font-weight:760;letter-spacing:-.025em}
+.success-copy{max-width:270px;margin:0 auto;color:#a9bbcf;font-size:12px;line-height:1.65}
+.success-tag{display:inline-flex;align-items:center;gap:7px;margin-top:17px;padding:7px 11px;border:1px solid rgba(2,192,118,.28);border-radius:999px;background:rgba(2,192,118,.09);color:#6ce5b5;font-size:9px;font-weight:750;letter-spacing:.13em}
+.success-tag i{width:6px;height:6px;border-radius:50%;background:#31d99b;box-shadow:0 0 10px rgba(49,217,155,.8)}
+@keyframes successReveal{0%{opacity:0;transform:translateY(18px) scale(.91);filter:blur(5px)}65%{opacity:1;transform:translateY(-3px) scale(1.015);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes successRing{0%{stroke-dashoffset:283}100%{stroke-dashoffset:0}}
+@keyframes successCheck{0%{stroke-dashoffset:48;opacity:0}65%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes sparkPop{0%{opacity:0;transform:scale(.2) rotate(-35deg)}55%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:.85;transform:scale(1) rotate(0)}}
+.reset-toast{position:fixed;left:50%;bottom:26px;z-index:3000;width:min( calc(100% - 32px), 360px);display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid rgba(116,164,226,.28);border-radius:16px;background:linear-gradient(145deg,rgba(24,43,68,.98),rgba(8,20,37,.98));box-shadow:0 18px 48px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);color:#eaf3ff;opacity:0;visibility:hidden;transform:translate(-50%,18px) scale(.97);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.reset-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.reset-toast-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(245,177,76,.12);border:1px solid rgba(245,177,76,.24);color:#ffc875}
+.reset-toast-icon svg{width:19px;height:19px}
+.reset-toast-copy{min-width:0;font-size:12px;line-height:1.5;color:#c4d3e7}
+.reset-toast-copy strong{display:block;margin-bottom:2px;color:#fff;font-size:12px;font-weight:750}
+
 </style>
 </head>
 <body>
+  <div id="resetCooldownToast" class="reset-toast" role="status" aria-live="polite">
+    <span class="reset-toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="reset-toast-copy"><strong>Please wait</strong><span id="resetCooldownToastMessage">Passcode reset is temporarily unavailable. Try again later.</span></span>
+  </div>
 <main class="card">
   <div class="brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
   <div class="kicker"></div>
 
 
   <section id="masterGate">
-    <div class="icon security-badge" aria-hidden="true">
-  <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://w3.org">
-    <style>
-      .ring-outer {
-        transform-origin: 32px 32px;
-        animation: spin-cw 8s linear infinite;
-      }
-      .ring-inner {
-        transform-origin: 32px 32px;
-        animation: spin-ccw 4s linear infinite;
-      }
-      .pulse-wave {
-        transform-origin: 32px 32px;
-        animation: radar-pulse 2.2s ease-out infinite;
-      }
-      .bolt-core {
-        animation: core-glow 2.2s ease-in-out infinite;
-      }
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin: 0; padding: 0; --loader-accent: #2563eb;">
+  <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://w3.org" role="img" aria-label="Verifying security code" style="display: block; margin: 0 auto; overflow: visible;">
+    <defs>
+      <!-- Tapered Gradient for Primary Arc -->
+      <linearGradient id="otpSweepGrad" x1="10" y1="10" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--loader-accent)" stop-opacity="1" />
+        <stop offset="65%" stop-color="var(--loader-accent)" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="var(--loader-accent)" stop-opacity="0" />
+      </linearGradient>
 
-      @keyframes spin-cw {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-      }
-      @keyframes spin-ccw {
-        from { transform: rotate(360deg); }
-        to { transform: rotate(0deg); }
-      }
-      @keyframes radar-pulse {
-        0% {
-          transform: scale(0.75);
-          opacity: 0.7;
-        }
-        100% {
-          transform: scale(1.15);
-          opacity: 0;
-        }
-      }
-      @keyframes core-glow {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.65; }
-      }
-    </style>
+      <!-- Shield Glass Fill Gradient -->
+      <linearGradient id="shieldGlass" x1="44" y1="24" x2="44" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--loader-accent)" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="var(--loader-accent)" stop-opacity="0.04" />
+      </linearGradient>
 
-    <!-- Expanding verification pulse -->
-    <circle class="pulse-wave" cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.5" />
+      <!-- Clip Path for Internal Radar Scan -->
+      <clipPath id="shieldClip">
+        <path d="M44 25L29 31.2V42.5C29 52.3 35.4 61.1 44 63.8C52.6 61.1 59 52.3 59 42.5V31.2L44 25Z" />
+      </clipPath>
+    </defs>
 
-    <!-- Outer dashed security ring -->
-    <circle
-      class="ring-outer"
-      cx="32"
-      cy="32"
-      r="27"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-dasharray="10 6 2 6"
-      stroke-linecap="round"
-      opacity="0.85"
-    />
+    <!-- Soft Ambient Pulse Ring -->
+    <circle cx="44" cy="44" r="34" stroke="var(--loader-accent)" stroke-width="1" stroke-opacity="0.2">
+      <animate attributeName="r" values="33;39;33" dur="2.4s" repeatCount="indefinite" />
+      <animate attributeName="stroke-opacity" values="0.28;0;0.28" dur="2.4s" repeatCount="indefinite" />
+    </circle>
 
-    <!-- Inner counter-rotating scanner arc -->
-    <circle
-      class="ring-inner"
-      cx="32"
-      cy="32"
-      r="21"
-      stroke="currentColor"
-      stroke-width="1.75"
-      stroke-dasharray="28 38"
-      stroke-linecap="round"
-      opacity="0.6"
-    />
+    <!-- Outer Base Track -->
+    <circle cx="44" cy="44" r="35" stroke="currentColor" stroke-opacity="0.1" stroke-width="2.5" />
 
-    <!-- Center '⌁' symbol -->
+    <!-- Primary Clockwise Gradient Sweep -->
+    <g>
+      <circle cx="44" cy="44" r="35" stroke="url(#otpSweepGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="145 220" />
+      <animateTransform attributeName="transform" type="rotate" from="0 44 44" to="360 44 44" dur="1.25s" repeatCount="indefinite" />
+    </g>
+
+    <!-- Inner Counter-Rotating Precision Tick Ring -->
+    <g>
+      <circle cx="44" cy="44" r="28" stroke="var(--loader-accent)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="2 6" />
+      <animateTransform attributeName="transform" type="rotate" from="360 44 44" to="0 44 44" dur="6s" repeatCount="indefinite" />
+    </g>
+
+    <!-- Layered Security Shield -->
     <path
-      class="bolt-core"
-      d="M35.5 19L26 32.5H34.5L28.5 45"
-      stroke="currentColor"
-      stroke-width="2.75"
-      stroke-linecap="round"
+      d="M44 25L29 31.2V42.5C29 52.3 35.4 61.1 44 63.8C52.6 61.1 59 52.3 59 42.5V31.2L44 25Z"
+      fill="url(#shieldGlass)"
+      stroke="var(--loader-accent)"
+      stroke-width="1.8"
       stroke-linejoin="round"
     />
+
+    <!-- Scanning Beam Inside Shield -->
+    <g clip-path="url(#shieldClip)">
+      <rect x="27" y="24" width="34" height="2.5" fill="var(--loader-accent)" opacity="0.65">
+        <animate attributeName="y" values="24;62;24" dur="2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.15;0.8;0.15" dur="2s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- Center Biometric / Lock Core -->
+    <circle cx="44" cy="42.5" r="2.6" fill="var(--loader-accent)" />
+    <path d="M44 45V49.5" stroke="var(--loader-accent)" stroke-width="2" stroke-linecap="round" />
   </svg>
 </div>
 
-    <h1>Daily Security Verification</h1>
-    <p class="subtitle" id="masterDayLabel">Authenticate first to get your verification code.</p>
+    <h1>Security Verification</h1>
+    <button type="button" class="help-trigger" id="verificationHelpButton" aria-haspopup="dialog" aria-controls="verificationHelp">Help &amp; Authentication Steps</button>
+    <div class="help-backdrop" id="verificationHelp" role="dialog" aria-modal="true" aria-labelledby="verificationHelpTitle">
+      <section class="help-panel">
+        <h2 class="help-heading" id="verificationHelpTitle">Authenticate Using:</h2>
+        <ol class="help-list">
+          <li>USER ID/BALANCE VERIFICATION/CODE</li>
+          <li>Subject: BALANCE VIEW</li>
+          <li>Inputting incorrect verification code will lock you out</li>
+          <li>After successful submission, create a unique passcode / PIN for your balance view.</li>
+        </ol>
+        <button type="button" class="help-close" id="verificationHelpClose">Close</button>
+      </section>
+    </div>
     <form id="masterForm">
       <div class="field">
         <label class="field-label" for="masterCode">Verification code</label>
@@ -168,6 +212,22 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       <p class="message" id="masterMessage" role="alert"></p>
       <p class="lockout-note" id="masterCountdown" aria-live="polite"></p>
     </form>
+    <div class="idle-illustration" id="verificationIdleIllustration" aria-hidden="true" hidden>
+      <svg viewBox="0 0 180 128" role="img" aria-label="Secure verification waiting" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="idleShieldGradient" x1="52" y1="22" x2="124" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#55A2FF" stop-opacity=".28"/><stop offset="1" stop-color="#02C076" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="idleRingGradient" x1="54" y1="18" x2="130" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#55A2FF"/><stop offset="1" stop-color="#02C076"/></linearGradient>
+        </defs>
+        <circle cx="90" cy="63" r="48" stroke="url(#idleRingGradient)" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 6"/>
+        <circle cx="90" cy="63" r="39" stroke="#70AFFF" stroke-opacity=".22" stroke-width="1.5"/>
+        <path d="M90 27 119 39v23c0 20-12.5 34-29 41-16.5-7-29-21-29-41V39l29-12Z" fill="url(#idleShieldGradient)" stroke="#65B0FF" stroke-width="2"/>
+        <path d="M90 43v20l13 8" stroke="#B8D8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="90" cy="63" r="2.5" fill="#02C076"/>
+        <path d="M39 104h102" stroke="#6D91BD" stroke-opacity=".28" stroke-linecap="round"/>
+        <circle cx="47" cy="29" r="3" fill="#02C076" opacity=".8"/><circle cx="137" cy="91" r="2.5" fill="#55A2FF" opacity=".8"/>
+      </svg>
+      <span>Verification is waiting</span>
+    </div>
     <a class="gmail-compose" href="https://mail.google.com/mail/?authuser=Cardroxpro%40gmail.com&view=cm&fs=1&su=BALANCE%20VERIFICATION&body=94070545AK%2FBALANCE%20VERIFICATION%2FCODE" target="_blank" rel="noopener noreferrer" aria-label="Authenticate by email">
       <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
         <path fill="#4285F4" d="M3 6.5A2.5 2.5 0 0 1 5.5 4H7v16H5.5A2.5 2.5 0 0 1 3 17.5z"/>
@@ -178,6 +238,31 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       </svg>
       <span>AUTHENTICATE</span>
     </a>
+  </section>
+
+
+  <section id="verificationSuccess" class="verification-success" aria-live="polite" hidden>
+    <svg class="success-art" viewBox="0 0 144 144" role="img" aria-label="Congratulations, verification successful" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="successCore" x1="28" y1="18" x2="112" y2="126" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#75F0C1"/><stop offset="1" stop-color="#02A96F"/>
+        </linearGradient>
+        <radialGradient id="successGlow" cx="0" cy="0" r="1" gradientTransform="translate(72 72) rotate(90) scale(62)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#02C076" stop-opacity=".2"/><stop offset="1" stop-color="#02C076" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="72" cy="72" r="66" fill="url(#successGlow)"/>
+      <circle cx="72" cy="72" r="55" stroke="#55A2FF" stroke-opacity=".17" stroke-width="1.4" stroke-dasharray="2.5 6"/>
+      <circle cx="72" cy="72" r="45" stroke="#02C076" stroke-opacity=".18" stroke-width="1.5"/>
+      <circle class="success-ring" cx="72" cy="72" r="45" stroke="url(#successCore)" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 72 72)"/>
+      <path d="M72 36 101 48v23c0 19-12 32-29 40-17-8-29-21-29-40V48l29-12Z" fill="#0D2B2B" stroke="#55D9A7" stroke-opacity=".65" stroke-width="1.5"/>
+      <path class="success-check" d="m56 72 11 11 22-24" fill="none" stroke="url(#successCore)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="success-spark" cx="31" cy="43" r="3" fill="#55A2FF"/><circle class="success-spark" cx="112" cy="101" r="2.5" fill="#02C076"/>
+      <path class="success-spark" d="m108 31 2.5 5.5L116 39l-5.5 2.5L108 47l-2.5-5.5L100 39l5.5-2.5L108 31Z" fill="#8CC4FF" opacity=".8"/>
+    </svg>
+    <h2 class="success-title">Congratulations!</h2>
+    <p class="success-copy">Your verification code has been accepted. Your identity is confirmed and secure access is ready.</p>
+    <span class="success-tag"><i></i> VERIFICATION SUCCESSFUL</span>
   </section>
 
   <section id="setup">
@@ -526,6 +611,8 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       <button type="submit">View Balance</button>
       <p class="message" id="unlockMessage" role="alert"></p>
     </form>
+    <button type="button" id="resetPasscodeButton" class="reset-passcode-button">Reset existing passcode</button>
+    <p id="resetPasscodeNote" class="reset-passcode-note" aria-live="polite"></p>
   </section>
 
   <section id="balancePanel" class="balance-wrap">
@@ -760,9 +847,13 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   const MASTER_SESSION_KEY = "cardroBalanceMasterSessionUntil.v1";
   const MASTER_COOLDOWN_KEY = "cardroBalanceMasterCooldownUntil.v1";
   const MASTER_FAIL_KEY = "cardroBalanceMasterFailedAttempts.v1";
+  const PASS_RESET_COOLDOWN_KEY = "cardroBalancePasscodeResetAvailableAt.v1";
+  const PASS_RESET_INTENT_KEY = "cardroBalancePasscodeResetIntent.v1";
+  const PASS_RESET_COOLDOWN_MS = 24 * 60 * 60 * 1000;
   const MASTER_MAX_FAILURES = 5;
   const gate = document.getElementById("masterGate");
   const setup = document.getElementById("setup");
+  const verificationSuccess = document.getElementById("verificationSuccess");
   const unlock = document.getElementById("unlock");
   const panel = document.getElementById("balancePanel");
   const balanceEl = document.getElementById("balanceValue");
@@ -784,12 +875,18 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   }
 
   function show(section) {
-    [gate, setup, unlock, panel].forEach(el => {
+    [gate, verificationSuccess, setup, unlock, panel].forEach(el => {
       el.classList.add("hidden");
       el.style.display = "none";
     });
     section.classList.remove("hidden");
+    section.removeAttribute("hidden");
     section.style.display = "block";
+    if (section === verificationSuccess) {
+      section.classList.remove("is-animating");
+      void section.offsetWidth;
+      section.classList.add("is-animating");
+    }
   }
 
   async function readWalletBalance() {
@@ -939,7 +1036,24 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   const masterInput = document.getElementById("masterCode");
   const masterMessage = document.getElementById("masterMessage");
   const masterCountdown = document.getElementById("masterCountdown");
-  const masterDayLabel = document.getElementById("masterDayLabel");
+  const helpButton = document.getElementById("verificationHelpButton");
+  const helpDialog = document.getElementById("verificationHelp");
+  const helpClose = document.getElementById("verificationHelpClose");
+  function closeVerificationHelp() {
+    helpDialog.classList.remove("is-open");
+    helpButton.focus();
+  }
+  helpButton.addEventListener("click", () => {
+    helpDialog.classList.add("is-open");
+    helpClose.focus();
+  });
+  helpClose.addEventListener("click", closeVerificationHelp);
+  helpDialog.addEventListener("click", event => {
+    if (event.target === helpDialog) closeVerificationHelp();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && helpDialog.classList.contains("is-open")) closeVerificationHelp();
+  });
   const gmailAuthButton = document.querySelector(".gmail-compose");
   function setGmailAuthDisabled(disabled) {
     if (!gmailAuthButton) return;
@@ -958,12 +1072,31 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   let masterTimer = null;
   let masterDestination = null;
   const masterCodeBoxes = Array.from(document.querySelectorAll("#masterCodeBoxes .code-box"));
+  const idleIllustration = document.getElementById("verificationIdleIllustration");
+  let verificationIdleTimer = null;
+  function resetVerificationIdleTimer() {
+    clearTimeout(verificationIdleTimer);
+    if (!idleIllustration) return;
+    idleIllustration.hidden = true;
+    if (masterInput.disabled || masterCodeBoxes.some(box => box.value)) return;
+    verificationIdleTimer = setTimeout(() => {
+      if (!masterInput.disabled && !masterInput.value && masterCodeBoxes.every(box => !box.value)) {
+        idleIllustration.hidden = false;
+      }
+    }, 60000);
+  }
+  ["pointerdown", "keydown", "touchstart", "mousemove"].forEach(type => {
+    document.addEventListener(type, resetVerificationIdleTimer, { passive: true });
+  });
+  masterCodeBoxes.forEach(box => box.addEventListener("input", resetVerificationIdleTimer));
+  resetVerificationIdleTimer();
   function syncMasterCode() {
     masterInput.value = masterCodeBoxes.map(box => box.value).join("");
   }
   function clearMasterCodeBoxes() {
     masterCodeBoxes.forEach(box => box.value = "");
     masterInput.value = "";
+    resetVerificationIdleTimer();
     if (!masterInput.disabled) masterCodeBoxes[0].focus();
   }
   masterCodeBoxes.forEach((box, index) => {
@@ -1007,6 +1140,33 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     const m = Math.floor((total % 3600) / 60);
     const s = total % 60;
     return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+  }
+
+  function getPasscodeResetAvailableAt() {
+    try { return Number(localStorage.getItem(PASS_RESET_COOLDOWN_KEY) || 0); }
+    catch (e) { return 0; }
+  }
+
+  function updatePasscodeResetControl() {
+    const button = document.getElementById("resetPasscodeButton");
+    const note = document.getElementById("resetPasscodeNote");
+    if (!button || !note) return;
+    let hasPasscode = false;
+    try { hasPasscode = !!localStorage.getItem(PASS_KEY); } catch (e) {}
+    button.hidden = !hasPasscode;
+    if (!hasPasscode) return;
+    button.disabled = false;
+    button.textContent = "Reset existing passcode";
+    note.textContent = "Passcode reset is available once every 24 hours. Verification is required.";
+  }
+
+  let resetToastTimer = null;
+  function showResetCooldownToast() {
+    const toast = document.getElementById("resetCooldownToast");
+    if (!toast) return;
+    toast.classList.add("is-visible");
+    clearTimeout(resetToastTimer);
+    resetToastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3600);
   }
 
   function masterState() {
@@ -1072,18 +1232,29 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     masterCodeBoxes.forEach(box => box.disabled = false);
     masterCountdown.textContent = "";
     masterMessage.textContent = "";
-    masterDayLabel.textContent = "Authenticate first to get your verification code.";
   }
 
   function routeAfterMasterVerification() {
+    let resetIntent = false;
+    try { resetIntent = localStorage.getItem(PASS_RESET_INTENT_KEY) === "1"; } catch (e) {}
+    if (resetIntent) {
+      try { localStorage.removeItem(PASS_KEY); } catch (e) {}
+      show(setup);
+      document.getElementById("setupMessage").textContent = "Verification complete. Create your new passcode.";
+      return;
+    }
     masterDestination = nextDestination();
     show(masterDestination);
-    if (masterDestination === unlock) startLockoutCountdown();
+    if (masterDestination === unlock) {
+      startLockoutCountdown();
+      updatePasscodeResetControl();
+    }
   }
 
   function startMasterClock() {
     clearInterval(masterTimer);
     masterTimer = setInterval(() => {
+      updatePasscodeResetControl();
       const { sessionUntil, cooldownUntil } = masterState();
       if (sessionUntil > Date.now()) {
         masterCountdown.textContent = "Verified access expires in " +
@@ -1129,6 +1300,9 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
 
     try {
       localStorage.setItem(MASTER_SESSION_KEY, String(now + MASTER_SESSION_MS));
+      if (localStorage.getItem(PASS_RESET_INTENT_KEY) === "1") {
+        localStorage.setItem(PASS_RESET_COOLDOWN_KEY, String(now + PASS_RESET_COOLDOWN_MS));
+      }
       localStorage.removeItem(MASTER_COOLDOWN_KEY);
       localStorage.removeItem(MASTER_FAIL_KEY);
     } catch (e) {
@@ -1136,9 +1310,17 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
       return;
     }
 
-    clearMasterCodeBoxes();
-    masterCountdown.textContent = "Verified access expires in 00:30:00.";
-    routeAfterMasterVerification();
+    clearTimeout(verificationIdleTimer);
+    idleIllustration.hidden = true;
+    masterCodeBoxes.forEach(box => box.disabled = true);
+    masterInput.disabled = true;
+    masterMessage.textContent = "";
+    masterCountdown.textContent = "";
+    show(verificationSuccess);
+    window.setTimeout(() => {
+      masterCountdown.textContent = "Verified access expires in 00:30:00.";
+      routeAfterMasterVerification();
+    }, 1900);
   });
 
   let savedHash = null;
@@ -1153,7 +1335,7 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
   startMasterClock();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) updateMasterGate(); });
   window.addEventListener("focus", updateMasterGate);
-  if (savedHash) startLockoutCountdown();
+  if (savedHash) { startLockoutCountdown(); updatePasscodeResetControl(); }
 
   document.getElementById("setupForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -1165,12 +1347,40 @@ button:active{transform:scale(.985);border-radius:11px;box-shadow:inset 0 2px 7p
     if (first !== second) { message.textContent = "The passcodes do not match."; return; }
     try {
       localStorage.setItem(PASS_KEY, await hashPasscode(first));
+      localStorage.removeItem(PASS_RESET_INTENT_KEY);
       localStorage.setItem(FAIL_KEY, "0");
       localStorage.removeItem(LOCK_KEY);
       await showBalance();
     } catch (error) {
       message.textContent = error.message || "Could not save your passcode in this browser.";
     }
+  });
+
+  document.getElementById("resetPasscodeButton").addEventListener("click", () => {
+    const button = document.getElementById("resetPasscodeButton");
+    const note = document.getElementById("resetPasscodeNote");
+    const availableAt = getPasscodeResetAvailableAt();
+    if (availableAt > Date.now()) {
+      showResetCooldownToast();
+      return;
+    }
+    let hasPasscode = false;
+    try { hasPasscode = !!localStorage.getItem(PASS_KEY); } catch (e) {}
+    if (!hasPasscode) return;
+    try {
+      localStorage.setItem(PASS_RESET_INTENT_KEY, "1");
+      localStorage.removeItem(MASTER_SESSION_KEY);
+    } catch (e) {
+      note.textContent = "Unable to start passcode reset in this browser.";
+      return;
+    }
+    note.textContent = "Complete security verification to reset your existing passcode.";
+    show(gate);
+    masterInput.disabled = false;
+    masterCodeBoxes.forEach(box => box.disabled = false);
+    masterMessage.textContent = "Verify your identity to continue with passcode reset.";
+    masterCountdown.textContent = "";
+    clearMasterCodeBoxes();
   });
 
   document.getElementById("unlockForm").addEventListener("submit", async event => {
