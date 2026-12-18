@@ -23,26 +23,42 @@
     const style = document.createElement('style');
     style.id = ID + '-style';
     style.textContent = `
-      #${ID}{position:fixed;inset:0;z-index:2147483647;display:none;background:#050b18;overflow:hidden}
-      #${ID} .crg-reference-page{display:block;width:100%;height:100%;min-width:0;min-height:100%;border:0;background:#050b18}\n      #${ID}.crg-privacy{background:rgba(3,9,19,.985)}\n      #${ID}.crg-privacy .crg-reference-page{filter:blur(16px);opacity:.18}
+      #${ID}{position:fixed;inset:0;z-index:2147483647;display:none;overflow:hidden;background:#050b18}
+      #${ID} .crg-reference-page{position:absolute;top:0;left:0;display:block;width:1280px;height:100vh;border:0;margin:0;padding:0;background:#050b18;transform-origin:top left}
+      #${ID}.crg-privacy{background:rgba(3,9,19,.985)}
+      #${ID}.crg-privacy .crg-reference-page{filter:blur(16px);opacity:.18}
     `;
     document.head.appendChild(style);
     overlay = document.createElement('div');
     overlay.id = ID;
     overlay.setAttribute('role','alertdialog');
     overlay.setAttribute('aria-modal','true');
+
     const frame = document.createElement('iframe');
     frame.className = 'crg-reference-page';
     frame.title = 'CARDRO connection status';
-    frame.src = './offline.html';
     frame.setAttribute('allow','fullscreen');
+    frame.setAttribute('scrolling','no');
+    frame.style.border = '0';
+    frame.src = new URL('offline.html', document.currentScript && document.currentScript.src
+      ? document.currentScript.src : document.baseURI).href;
     overlay.appendChild(frame);
     document.body.appendChild(overlay);
+
+    function fitReferenceViewport() {
+      const scale = Math.min(1, Math.max(0.1, window.innerWidth / 1280));
+      frame.style.width = '1280px';
+      frame.style.height = (window.innerHeight / scale) + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    fitReferenceViewport();
+    window.addEventListener('resize', fitReferenceViewport, {passive:true});
+    window.addEventListener('orientationchange', fitReferenceViewport, {passive:true});
   }
   function showOffline() {
     ensureOverlay();
     overlay.classList.remove('crg-privacy');
-    overlay.style.display = 'flex';
+    overlay.style.display = 'block';
   }
   function hideOverlay() {
     if (overlay) overlay.style.display = 'none';
@@ -51,7 +67,7 @@
     if (!privacyEnabled()) return;
     ensureOverlay();
     overlay.classList.add('crg-privacy');
-    overlay.style.display = 'flex';
+    overlay.style.display = 'block';
   }
   async function verifyConnection(force) {
     if (checking) return lastOnline;
