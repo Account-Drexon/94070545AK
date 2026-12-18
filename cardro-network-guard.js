@@ -46,40 +46,14 @@
     document.body.appendChild(overlay);
 
     function fitReferenceViewport() {
-      // iOS Safari may keep a 980px layout viewport even when the visible
-      // iPhone screen is only about 414 CSS pixels wide. Use the visual
-      // viewport (or the device screen as fallback), not window.innerWidth.
-      const vv = window.visualViewport;
-      const visibleWidth = Math.max(1,
-        vv && vv.width ? vv.width :
-        window.screen && window.screen.width ? window.screen.width :
-        window.innerWidth
-      );
-      const visibleHeight = Math.max(1,
-        vv && vv.height ? vv.height :
-        window.innerHeight
-      );
-      const offsetLeft = vv && Number.isFinite(vv.offsetLeft) ? vv.offsetLeft : 0;
-      const offsetTop = vv && Number.isFinite(vv.offsetTop) ? vv.offsetTop : 0;
-      const scale = Math.min(1, Math.max(0.1, visibleWidth / 1280));
-
-      overlay.style.left = offsetLeft + 'px';
-      overlay.style.top = offsetTop + 'px';
-      overlay.style.width = visibleWidth + 'px';
-      overlay.style.height = visibleHeight + 'px';
-
+      const scale = Math.min(1, Math.max(0.1, window.innerWidth / 1280));
       frame.style.width = '1280px';
-      frame.style.height = (visibleHeight / scale) + 'px';
-      frame.style.transformOrigin = 'top left';
+      frame.style.height = (window.innerHeight / scale) + 'px';
       frame.style.transform = 'scale(' + scale + ')';
     }
     fitReferenceViewport();
     window.addEventListener('resize', fitReferenceViewport, {passive:true});
     window.addEventListener('orientationchange', fitReferenceViewport, {passive:true});
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', fitReferenceViewport, {passive:true});
-      window.visualViewport.addEventListener('scroll', fitReferenceViewport, {passive:true});
-    }
   }
   function showOffline() {
     ensureOverlay();
