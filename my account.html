@@ -498,9 +498,9 @@ form input,
         <div class="legal-modal-viewport">
             
             <h2>Cardro Terms of Service</h2>
-            <div class="legal-meta-tag">Document Ref: TOS-v4.2-A | Released Date: November 1, 2026</div>
+            <div class="legal-meta-tag">Document Ref: TOS-v1.2-A | Released Date: November, 2025</div>
 
-            <p>This Terms of Service Agreement ("Agreement") governs the structural architectural framework, data pipelines, application program interfaces (APIs), and digital systems provisioned by our corporation. By accessing our infrastructure, you ("Licensee") execute a legally binding nexus with the company.</p>
+            <p>This Terms of Service Agreement ("Agreement") governs the structural architectural framework, data pipelines, application program interfaces (APIs), and digital systems provisioned by our corporation. By accessing our infrastructure, you ("Licensee") execute a legally binding agreement with the company.</p>
 
             <h3>1. Scope of License & Retained Rights</h3>
             <p>Subject strictly to performance of obligations herein, the Company grants Licensee a limited, non-assignable, revocable, non-transferable, and non-exclusive runtime license to access our cloud nodes. The Company asserts absolute proprietary title over all structural codebases, data models, algorithm derivatives, and UI layouts. Licensee explicitly covenants not to engineer horizontal or vertical decompilations, or structurally reverse-engineer any execution logic running inside our boundary nodes.</p>
@@ -516,9 +516,6 @@ form input,
 
             <h3>5. Dispute Resolution & Arbitral Jurisdiction</h3>
             <p>This framework is executed under and governed exclusively by the corporate statutory laws of our principal jurisdiction, explicitly bypassing international treaty frameworks such as the UN Convention on Contracts for the International Sale of Goods. Any irreconcilable dispute must be resolved exclusively via binding individual arbitration handled by a single verified arbitrator, waiving all rights to join class action proceedings.</p>
-
-            <h3>6. Severability & Entirety of Framework</h3>
-            <p>If any clause, section, or dynamic provision of this Agreement is rendered unenforceable or legally void by an authoritative court of competent jurisdiction, that isolated provision shall be surgically modified to capture the original economic intent, and all remaining frameworks within this document will preserve uncompromised operational force.</p>
 
             <!-- Interactivity Control Dock -->
             <div class="legal-action-bar">
@@ -972,7 +969,7 @@ form input,
 
 
 
-<p>Enter your PIN to view E-Statement</p>
+<p>Tag Number</p>
 
 <style>
     @keyframes spin {
@@ -2297,7 +2294,7 @@ animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
   <input id="usdtPinConfirmInput" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="Confirm PIN" aria-label="Confirm six digit PIN">
   <div class="pin-error" id="usdtPinError" aria-live="polite"></div>
   <div class="pin-actions"><button type="button" id="usdtPinCancel">Cancel</button><button type="button" id="usdtPinConfirm">Save PIN</button></div>
-  <p>Security note: this browser-only demo stores a salted PIN verifier on this device. It is not equivalent to wallet-level signing or server-side authentication.</p>
+  <p>Security note:  PIN verifier. Do not share your PIN.</p>
  </section>
 </div>
 <script id="usdt-wallet-window-controller">
@@ -3896,7 +3893,7 @@ td:last-child {
     <div class="drawer-header">
         <button class="drawer-close-btn" onclick="toggleLedger()">&times;</button>
         <h3 class="transaction-title">TRANSACTION HISTORY</h3>
-        <div class="ledger-header-meta"><span class="ledger-status-dot"></span> Account activity · Secure ledger view</div>
+        <div class="ledger-header-meta"><span class="ledger-status-dot"></span> Account Transaction · Secure ledger view</div>
         <div class="search-container">
         <svg xmlns="http://www.w3.org/2000/svg" width="50.0" height="50.0" viewBox="0 0 88.0 88.0">
   <g>
@@ -3924,8 +3921,8 @@ td:last-child {
                 <thead>
                     <tr>
                         <th><span class="ledger-head-icon">◷</span> DATE</th>
-                        <th><span class="ledger-head-icon">▤</span> TRANSACTION</th>
-                        <th><span class="ledger-head-icon">⌁</span> RECEIPT ID</th>
+                        <th><span class="ledger-head-icon">▤</span> DESCRIPTION</th>
+                        <th><span class="ledger-head-icon">⌁</span> RRR</th>
                         <th><span class="ledger-head-icon">↘</span> DEBIT</th>
                         <th><span class="ledger-head-icon">↗</span> CREDIT</th>
                         <th><span class="ledger-head-icon">◎</span> RUNNING BALANCE</th>
@@ -4152,7 +4149,7 @@ td:last-child {
                 </div>
             </div>
             <div class="ledger-footer-actions">
-                <div class="ledger-footer-tag"><span class="ledger-footer-dot" aria-hidden="true"></span>History View</div>
+                <div class="ledger-footer-tag"><span class="ledger-footer-dot" aria-hidden="true"></span>94070545AK</div>
             </div>
         </div>
     </div>
@@ -4613,7 +4610,7 @@ function filterLedger() {
     </div>
     <!-- Tracking Meta Elements -->
     <div class="session-info">
-        <span>DMS: <strong id="sessionIdDisplay">Generating...</strong> <small id="dmsRefreshCountdown" aria-live="off" style="margin-left:6px;opacity:.72;font-size:.82em;white-space:nowrap">Refreshes in 00:30</small></span>
+        <span>DMS: <strong id="sessionIdDisplay">Generating...</strong> <small id="dmsRefreshCountdown" aria-live="off" style="margin-left:6px;opacity:.72;font-size:.82em;white-space:nowrap">00:30</small></span>
         <span>ID: <strong>94070545AK</strong></span>
     </div>
 <label for="china-banks"> </label>
@@ -4751,7 +4748,7 @@ function filterLedger() {
         <!-- Gatekeeper Security Pin Step -->
         <div class="form-group pin-section" id="pinWrapper">
             <label for="securityPin">Account Diagnostics</label>
-            <input type="text" id="securityPin" class="form-control" placeholder="Enter the generated DMS code" maxlength="32" autocomplete="off" autocapitalize="characters">
+            <input type="text" id="securityPin" class="form-control" placeholder="Security Code" maxlength="20" autocomplete="off" autocapitalize="characters">
             <p id="pinFeedback" class="alert-msg">ID</p>
             
             <button 
@@ -4825,7 +4822,7 @@ function filterLedger() {
             }
             const seconds = Math.max(0, Math.ceil((window.__dmsCodeExpiresAt - Date.now()) / 1000));
             const target = document.getElementById('dmsRefreshCountdown');
-            if (target) target.textContent = 'Refreshes in 00:' + String(seconds).padStart(2, '0');
+            if (target) target.textContent = '00:' + String(seconds).padStart(2, '0');
             // Keep the global value and visible value synchronized if the view is re-rendered.
             const codeNode = document.getElementById('sessionIdDisplay');
             if (codeNode && codeNode.textContent !== window.generatedDmsCode) {
@@ -5924,7 +5921,7 @@ function filterLedger() {
 </svg>
                 <div class="company-details">
                     <h1>SOFTWARE</h1>
-                    <p>𝗦𝗦𝗥𝗡:  812400●●●</p>
+                    <p>𝗦𝗦𝗥𝗡: ●●●</p>
                 </div>
             </div>
             
@@ -7311,7 +7308,7 @@ function filterLedger() {
       finalActivateBtn.disabled = true;
       finalActivateBtn.innerHTML = 'Checking RRR<span class="rrr-checking-spinner" aria-hidden="true"></span>';
       rrrInput.disabled = true;
-      rrrTimerNote.textContent = "RRR check in progress. Please keep this window open; the result will appear when checking is complete.";
+      rrrTimerNote.textContent = "RRR check in progress. Please keep this window open; the approval will appear when checking is confirmed successful.";
 
       const submittedDigits = enteredDigits;
       const submittedPlan = activePlan;
@@ -10980,7 +10977,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
       </div>
     
       <div class="settings-section-title">PROFILE & DISPLAY</div>
-      <label class="setting-control"><span><strong>Display name</strong><small>Personal label shown in this interface</small></span><input data-persist="profile.displayName" type="text" placeholder="Account holder" maxlength="40"></label>
+      <label class="setting-control"><span><strong>Display name</strong><small>Personal label shown in this interface</small></span><input data-persist="profile.displayName" type="text" placeholder="DREXON" maxlength="6"></label>
       <label class="setting-control"><span><strong>Preferred language</strong><small>Interface language</small></span><select data-persist="profile.language"><option value="English">English</option><option value="中文">中文 (Chinese)</option></select></label>
       <label class="setting-control"><span><strong>Time zone</strong><small>Used for dates and activity times</small></span><select data-persist="profile.timezone"><option value="Asia/Shanghai">Asia/Shanghai (China Standard Time, UTC+8)</option><option value="Asia/Tokyo">Asia/Tokyo (Japan Standard Time, UTC+9)</option><option value="Asia/Singapore">Asia/Singapore (Singapore Time, UTC+8)</option><option value="Asia/Dubai">Asia/Dubai (Gulf Standard Time, UTC+4)</option><option value="UTC">UTC</option><option value="America/New_York">America/New_York</option><option value="Europe/London">Europe/London</option></select></label>
       <label class="setting-control"><span><strong>Display currency</strong><small>Preferred amount display</small></span><select data-persist="profile.currency"><option value="USDT">USDT</option></select></label>
@@ -10997,8 +10994,8 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
         <span class="badge badge-plan">Verified</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Two-Factor Authentication</span>
-        <span class="badge badge-on">Enabled</span>
+        <span class="info-label">Biometric Authentication</span>
+        <span class="badge badge-on">Supported</span>
       </div>
       <div class="info-row">
         <span class="info-label">Device Verification</span>
@@ -11006,26 +11003,26 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
       </div>
     
       <div class="settings-section-title">SECURITY & PRIVACY OPTIONS</div>
-      <label class="setting-control"><span><strong>Login alerts</strong><small>Show a local alert preference for new sign-ins</small></span><input class="setting-switch" data-persist="security.loginAlerts" type="checkbox" checked></label>
+      <label class="setting-control"><span><strong>Login alerts</strong><small>Show alert preference for new sign-ins</small></span><input class="setting-switch" data-persist="security.loginAlerts" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Session timeout reminder</strong><small>Reminder preference for inactivity</small></span><input class="setting-switch" data-persist="security.timeoutReminder" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Hide sensitive values by default</strong><small>Privacy-first display preference</small></span><input class="setting-switch" data-persist="security.hideSensitive" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Confirm before copying</strong><small>Extra confirmation preference for sensitive copy actions</small></span><input class="setting-switch" data-persist="security.copyConfirm" type="checkbox"></label>
-      <label class="setting-control"><span><strong>Screenshot protection</strong><small>Best-effort privacy shield when Cardro moves to the background. Browser PWAs cannot block operating-system screenshots.</small></span><input class="setting-switch" data-persist="security.screenshotProtection" type="checkbox" checked></label>
+      <label class="setting-control"><span><strong>Data protection</strong><small>Best-effort privacy shield ensured when Cardro moves to the background.</small></span><input class="setting-switch" data-persist="security.screenshotProtection" type="checkbox" checked></label>
 </div>
 
     <!-- Slide 3: Notifications -->
     <div class="panel">
       <div class="info-row">
-        <span class="info-label">Weekly Activity Digest</span>
+        <span class="info-label">Monthly Security Diagnostics</span>
         <span class="badge badge-on">On</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Scheduled Diagnostics</span>
+        <span class="info-label">Transaction Alerts</span>
         <span class="badge badge-plan">On</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Email Transaction Receipts</span>
-        <span class="badge badge-off">On</span>
+        <span class="info-label">Instant Balance View</span>
+        <span class="badge badge-plan">On</span>
       </div>
       <div class="info-row">
         <span class="info-label">Newsletter &amp; Updates</span>
@@ -11036,27 +11033,27 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
       <label class="setting-control"><span><strong>Transaction activity</strong><small>Incoming and outgoing activity notices</small></span><input class="setting-switch" data-persist="notifications.transactions" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Security notifications</strong><small>Security and account status notices</small></span><input class="setting-switch" data-persist="notifications.security" type="checkbox" checked></label>
       <label class="setting-control"><span><strong>Weekly summary</strong><small>Weekly activity digest</small></span><input class="setting-switch" data-persist="notifications.weekly" type="checkbox" checked></label>
-      <label class="setting-control"><span><strong>Product announcements</strong><small>Optional news and feature updates</small></span><input class="setting-switch" data-persist="notifications.announcements" type="checkbox"></label>
-      <label class="setting-control"><span><strong>Sound effects</strong><small>Interface sound preference (demo UI only)</small></span><input class="setting-switch" data-persist="notifications.sounds" type="checkbox"></label>
+      <label class="setting-control"><span><strong>Software updates</strong><small>Optional news and feature updates</small></span><input class="setting-switch" data-persist="notifications.announcements" type="checkbox"></label>
+      <label class="setting-control"><span><strong>Sound effects</strong><small>Interface sound preference (UI)</small></span><input class="setting-switch" data-persist="notifications.sounds" type="checkbox"></label>
 </div>
 
     <!-- Slide 4: Billing -->
     <div class="panel">
       <div class="info-row">
         <span class="info-label">Plan</span>
-        <span class="badge badge-plan">Pro (B)</span>
+        <span class="badge badge-plan">Pro (Yearly)</span>
       </div>
       <div class="info-row">
         <span class="info-label">Status</span>
         <span class="badge badge-plan">In Review</span>
       </div>
       <div class="info-row">
-        <span class="info-label">MDEnabled </span>
+        <span class="info-label">DMS Verification</span>
         <span class="badge badge-plan">True</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Debug info</span>
-        <span class="badge badge-plan">Registered</span>
+        <span class="info-label">Current Version l</span>
+        <span class="badge badge-plan">V 12.1.3</span>
       </div>
     
       <div class="settings-section-title">INTERFACE & BEHAVIOR</div>
@@ -11066,7 +11063,7 @@ const _0x4a2e=["\x39\x34\x30\x37\x30\x35\x34\x35\x41\x4b","\x38\x31\x32\x34\x30\
       <label class="setting-control"><span><strong>Auto-hide balances</strong><small>Remember to conceal sensitive figures</small></span><input class="setting-switch" data-persist="preferences.autoHide" type="checkbox"></label>
       <label class="setting-control"><span><strong>Default history view</strong><small>Choose how transaction history opens</small></span><select data-persist="preferences.historyView"><option value="expanded">Expanded</option><option value="collapsed">Collapsed</option></select></label>
       <div class="settings-actions"><button type="button" class="settings-reset" onclick="resetAccountSettings()">Reset preferences</button><div class="settings-save-group"><span class="settings-save-state" id="settingsSaveState" role="status" aria-live="polite">Unsaved changes</span><button type="button" class="settings-save" id="saveAccountSettings">Save settings</button></div></div>
-      <p class="settings-note">The settings on your software is different from this. Ensure you set the preferences accordingly.</p>
+      <p class="settings-note"></p>
 </div>
   </div>
 </div>
@@ -13462,7 +13459,7 @@ async function printLedgerPDF(){
       return;
     }
 
-    const meta=(drawer.querySelector('.ledger-header-meta')?.innerText||'Account activity · Secure ledger view').replace(/\s+/g,' ').trim();
+    const meta=(drawer.querySelector('.ledger-header-meta')?.innerText||'Account Transaction · Secure ledger view').replace(/\s+/g,' ').trim();
     const title=(drawer.querySelector('.transaction-title')?.innerText||'TRANSACTION HISTORY').trim();
 
     // The user password is the requested opening PIN. A separate random owner
@@ -13938,7 +13935,7 @@ body::before {
     var trigger=document.createElement('button');
     trigger.type='button';
     trigger.id='account-login-trigger';
-    trigger.textContent='ACCESS ACCOUNT';
+    trigger.textContent='ACCOUNT GATEWAY';
     trigger.setAttribute('aria-haspopup','dialog');
     trigger.setAttribute('aria-controls','account-login-panel');
     overlay.appendChild(trigger);

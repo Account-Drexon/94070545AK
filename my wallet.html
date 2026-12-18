@@ -459,13 +459,13 @@ html { min-height:100%; }
                 <span>Activated</span>
             </div>
             <div><!-- Main Trigger Button -->
-    <button class="open-btn" id="openModalBtn">Check RRR</button></div>
+    <button class="open-btn" id="openModalBtn">Transaction Checker</button></div>
         </div>
     </div>
 
     <script>
     // Data Configuration
-    const actualBalance = "72,782,000.18";
+    const actualBalance = "72,782.18";
     // Publish the master balance for the account popup when both files share an origin.
     // The actualBalance declaration above remains the only value to edit.
     try { localStorage.setItem("cardroMasterWalletBalance", actualBalance); } catch (e) {}
@@ -806,7 +806,7 @@ html { min-height:100%; }
   <path d="M12.088,2.501H4.467C4.364,2.496 4.261,2.512 4.164,2.548C4.067,2.584 3.979,2.64 3.905,2.711C3.83,2.782 3.771,2.868 3.73,2.963C3.69,3.058 3.669,3.16 3.669,3.263V14.252L4.697,13.295C4.781,13.222 4.888,13.183 4.998,13.183C5.109,13.183 5.216,13.222 5.3,13.295L6.647,14.5L7.976,13.295C8.061,13.226 8.167,13.188 8.277,13.188C8.387,13.188 8.493,13.226 8.579,13.295L9.908,14.5L11.255,13.295C11.339,13.222 11.446,13.183 11.556,13.183C11.667,13.183 11.774,13.222 11.858,13.295L12.885,14.252V3.263C12.886,3.16 12.865,3.058 12.824,2.963C12.784,2.868 12.724,2.782 12.65,2.711C12.575,2.64 12.487,2.584 12.39,2.548C12.294,2.512 12.191,2.496 12.088,2.501ZM6.079,5.159H8.348C8.419,5.159 8.486,5.187 8.536,5.237C8.586,5.287 8.614,5.355 8.614,5.425C8.614,5.496 8.586,5.563 8.536,5.613C8.486,5.663 8.419,5.691 8.348,5.691H6.079C6.009,5.691 5.941,5.663 5.891,5.613C5.842,5.563 5.814,5.496 5.814,5.425C5.814,5.355 5.842,5.287 5.891,5.237C5.941,5.187 6.009,5.159 6.079,5.159ZM10.475,10.299H6.079C6.009,10.299 5.941,10.271 5.891,10.222C5.842,10.172 5.814,10.104 5.814,10.033C5.814,9.963 5.842,9.895 5.891,9.846C5.941,9.796 6.009,9.768 6.079,9.768H10.475C10.545,9.768 10.613,9.796 10.663,9.846C10.713,9.895 10.741,9.963 10.741,10.033C10.741,10.104 10.713,10.172 10.663,10.222C10.613,10.271 10.545,10.299 10.475,10.299ZM10.475,7.995H6.079C6.009,7.995 5.941,7.967 5.891,7.917C5.842,7.868 5.814,7.8 5.814,7.729C5.814,7.659 5.842,7.591 5.891,7.541C5.941,7.492 6.009,7.464 6.079,7.464H10.475C10.545,7.464 10.613,7.492 10.663,7.541C10.713,7.591 10.741,7.659 10.741,7.729C10.741,7.8 10.713,7.868 10.663,7.917C10.613,7.967 10.545,7.995 10.475,7.995Z" fill="#48D38A" />
 </svg>
         <div class="footer">
-    <a href="my account.html" class="btn-explorer">Account Overview</a>
+    <a href="my account.html" class="btn-explorer">ACCOUNT GATEWAY</a>
 </div>
         </div>
 
@@ -2083,7 +2083,7 @@ html { min-height:100%; }
    track.innerHTML='<span class="receipt-hold-progress"></span>';
    const status=document.createElement('span');
    status.className='receipt-hold-status';
-   status.textContent='Press and hold to verify';
+   status.textContent='Press and hold to view';
    copy.append(track,status);
  }
  const status=open.querySelector('.receipt-hold-status');
@@ -2094,7 +2094,7 @@ html { min-height:100%; }
    open.querySelector('strong').textContent=value?'Receipt Verified':'View Receipt';
    if(value){
      open.classList.add('is-verified');
-     status.textContent='Verification complete';
+     status.textContent='Last transaction receipt';
      panel.scrollIntoView({behavior:'smooth',block:'nearest'});
    }
  }
@@ -2108,7 +2108,7 @@ html { min-height:100%; }
      void progress.offsetWidth;
      progress.style.transition='';
    }
-   if(status)status.textContent='Press and hold to verify';
+   if(status)status.textContent='Press and hold to view';
  }
  function startHold(){
    if(completed||!panel.hidden||holding)return;
@@ -2238,8 +2238,8 @@ body {
     <div class="wallet-info-item"><span class="wallet-info-label">Wallet status</span><strong>Activated</strong></div>
     <div class="wallet-info-item"><span class="wallet-info-label">Network</span><strong>USDT (TRC-20)</strong></div>
     <div class="wallet-info-item"><span class="wallet-info-label">Wallet address</span><div class="wallet-info-copyrow"><code id="sampleWalletAddress" class="wallet-info-sensitive blurred">TW7Fo6PB49M9kxnsMeHR4ksCrzLXR2eJ</code><button type="button" class="wallet-info-reveal" data-reveal-target="sampleWalletAddress">Show</button><button type="button" class="wallet-info-copy" data-copy-target="sampleWalletAddress">Copy</button></div></div>
-    <div class="wallet-info-item"><span class="wallet-info-label">Seed phrase (updated)</span><div class="wallet-info-copyrow wallet-info-seed"><code id="sampleWalletSeed" class="wallet-info-sensitive blurred">being orbit velvet mango cedar ribbon planet copper window gentle silver meadow</code><button type="button" class="wallet-info-reveal" data-reveal-target="sampleWalletSeed">Show</button><button type="button" class="wallet-info-copy" data-copy-target="sampleWalletSeed">Copy</button></div></div>
-    <div class="wallet-info-item"><span class="wallet-info-label">Private key</span><div class="wallet-info-value">Encrypted. Available on your application</div></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Seed phrase (connect to your app)</span><div class="wallet-info-copyrow wallet-info-seed"><code id="sampleWalletSeed" class="wallet-info-sensitive blurred">being orbit velvet mango cedar ribbon planet copper window gentle silver meadow</code><button type="button" class="wallet-info-reveal" data-reveal-target="sampleWalletSeed">Show</button><button type="button" class="wallet-info-copy" data-copy-target="sampleWalletSeed">Copy</button></div></div>
+    <div class="wallet-info-item"><span class="wallet-info-label">Private key</span><div class="wallet-info-value">Encrypted</div></div>
     <div class="wallet-info-actions"><button type="button" class="wallet-info-preferences" id="walletPreferencesOpen">Preferences</button><button type="button" class="wallet-info-done" id="walletInfoDone">Close</button></div>
   </section>
 </div>
@@ -2351,11 +2351,11 @@ body {
   <section class="wallet-preferences-modal" role="dialog" aria-modal="true" aria-labelledby="walletPreferencesTitle">
     <button type="button" class="wallet-preferences-close" id="walletPreferencesClose" aria-label="Close preferences">&times;</button>
     <h2 id="walletPreferencesTitle">Wallet Preferences</h2>
-    <p class="wallet-preferences-note">Preferences are saved for this gateway. They are different from your application preferences.</p>
+    <p class="wallet-preferences-note">Preferences are saved for this gateway. They are saved as your account preferences.</p>
     <div class="wallet-pref-row"><div><strong>Mask sensitive information</strong><small>Blur the address and seed phrase when the wallet opens.</small></div><label class="wallet-pref-switch"><input id="prefMaskSensitive" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Auto-hide revealed details</strong><small>Hide sensitive details again after the selected time.</small></div><select id="prefAutoHide"><option value="0">Never (until closed)</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></div>
     <div class="wallet-pref-row"><div><strong>Confirm before copying</strong><small>Ask before copying address or seed phrase.</small></div><label class="wallet-pref-switch"><input id="prefConfirmCopy" type="checkbox"><span></span></label></div>
-    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option><option>Ethereum Sepolia (testnet)</option><option>Polygon</option><option>BNB Smart Chain</option><option>Arbitrum One</option></select></div>
+    <div class="wallet-pref-row"><div><strong>Preferred network</strong><small>Wallet preference only.</small></div><select id="prefNetwork"><option>Tether (TRC-20)</option></select></div>
     <div class="wallet-pref-row"><div><strong>Currency display</strong><small>Preferred currency label (no live conversion).</small></div><select id="prefCurrency"><option value="USDT">USDT (₮)</option><option value="USD">USD ($)</option></select></div>
     <div class="wallet-pref-row"><div><strong>Reduce animations</strong><small>Use less motion for transitions.</small></div><label class="wallet-pref-switch"><input id="prefReduceMotion" type="checkbox"><span></span></label></div>
     <div class="wallet-pref-row"><div><strong>Copy feedback</strong><small>Show a brief copied confirmation.</small></div><label class="wallet-pref-switch"><input id="prefCopyFeedback" type="checkbox"><span></span></label></div>
@@ -2385,7 +2385,7 @@ body {
  const prefsOverlay=document.getElementById('walletPreferencesOverlay'), infoOverlay=document.getElementById('walletInfoOverlay');
  const openPrefs=document.getElementById('walletPreferencesOpen'), closePrefs=document.getElementById('walletPreferencesClose');
  const ids=['prefMaskSensitive','prefAutoHide','prefConfirmCopy','prefNetwork','prefCurrency','prefReduceMotion','prefCopyFeedback','prefIdleLock','prefBlurOnHidden','prefCompactPanel'];
- const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Ethereum (ERC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
+ const defaults={prefMaskSensitive:true,prefAutoHide:'60',prefConfirmCopy:false,prefNetwork:'Tether (TRC-20)',prefCurrency:'USDT',prefReduceMotion:false,prefCopyFeedback:true,prefIdleLock:'300',prefBlurOnHidden:true,prefCompactPanel:false};
  let hideTimer=null, idleLockTimer=null;
  function getPrefs(){try{return {...defaults,...JSON.parse(localStorage.getItem('walletPreferences')||'{}')}}catch(e){return {...defaults}}}
  function loadPrefs(){const p=getPrefs();ids.forEach(id=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=!!p[id];else el.value=p[id]??defaults[id]}})}
