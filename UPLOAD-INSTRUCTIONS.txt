@@ -1,0 +1,23 @@
+CARDRO UNIFIED GITHUB PWA
+
+Upload ALL contents of this ZIP to the ROOT of ONE GitHub repository.
+Do not upload the enclosing folder itself.
+
+PAGE ROUTING:
+- index.html = original Repository 1 index page (the only root index.html)
+- terms.html = original Repository 1 terms page
+- indexx.html = original Repository 2 index/login page
+- home.html = original Repository 2 home page
+- my account.html = original Repository 2 account page
+- my wallet.html = original Repository 2 wallet page
+
+The My Account Gateway button inside terms.html now opens ./indexx.html.
+The second repository's internal links/return-to-login navigation point to indexx.html.
+The EULA link from my account.html opens the local terms.html page.
+
+PWA:
+- One manifest.webmanifest and one service-worker.js are shared by all pages.
+- The PWA start page is index.html.
+- The service worker precaches all six HTML pages and the icons.
+
+Enable GitHub Pages and serve over HTTPS. If an already-installed PWA continues showing an older cached version, close it fully and clear/update the old site's cached data before reinstalling.

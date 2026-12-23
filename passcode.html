@@ -1,0 +1,31 @@
+<!-- Cardro X Pro authentication interface. Loaded by root index.html. -->
+    <section id="cardroLocalLock" role="dialog" aria-modal="true" aria-labelledby="cardroLocalLockTitle">
+      <div class="local-lock-panel">
+        <div class="local-lock-brand">ᴄᴀʀ<span>ᴅʀ๏</span></div>
+        <div class="local-lock-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 6 52 14v15c0 13-8 23-20 29C20 52 12 42 12 29V14L32 6Z" stroke="currentColor" stroke-width="2.2"/><path d="m22 32 7 7 14-15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h1 id="cardroLocalLockTitle">Authentication Required</h1>
+        <p class="local-lock-subtitle" id="cardroLocalLockStatus">Verify your identity to continue to Cardro.</p>
+        <div id="cardroPatternArea" aria-label="3 by 3 pattern lock">
+          <svg id="cardroPatternSvg" viewBox="0 0 270 270" aria-hidden="true"><polyline id="cardroPatternLine" points=""/></svg>
+          <div id="cardroPatternGrid"><button type="button" data-dot="0" aria-label="Pattern point 1"></button><button type="button" data-dot="1" aria-label="Pattern point 2"></button><button type="button" data-dot="2" aria-label="Pattern point 3"></button><button type="button" data-dot="3" aria-label="Pattern point 4"></button><button type="button" data-dot="4" aria-label="Pattern point 5"></button><button type="button" data-dot="5" aria-label="Pattern point 6"></button><button type="button" data-dot="6" aria-label="Pattern point 7"></button><button type="button" data-dot="7" aria-label="Pattern point 8"></button><button type="button" data-dot="8" aria-label="Pattern point 9"></button></div>
+        </div>
+        <div id="cardroPhraseBox" hidden></div>
+        <input id="cardroPhraseConfirm" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type all 12 recovery words" aria-label="Confirm recovery phrase" hidden>
+        <input id="cardroPhraseRecovery" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter your 12 recovery words" aria-label="Recovery phrase" hidden>
+        <div id="cardroPasscodeBoxes" class="cardro-passcode-boxes" role="group" aria-label="Six-digit passcode entry" hidden>
+          <div class="cardro-passcode-cells" aria-hidden="true">
+            <span class="cardro-passcode-cell"></span><span class="cardro-passcode-cell"></span><span class="cardro-passcode-cell"></span><span class="cardro-passcode-cell"></span><span class="cardro-passcode-cell"></span><span class="cardro-passcode-cell"></span>
+          </div>
+          <input id="cardroPasscodeInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Six digit app passcode" hidden>
+        </div>
+        <div class="local-lock-error" id="cardroLockError" role="status" aria-live="polite"></div>
+        <button type="button" id="cardroLocalUnlock">REGISTER PATTERN</button>
+        <div id="cardroAuthShortcuts" class="cardro-auth-shortcuts">
+          <button type="button" id="cardroBiometric" hidden>USE BIOMETRICS</button>
+          <button type="button" id="cardroLocalSecondary" hidden>RECOVER WITH SEED PHRASE</button>
+          <button type="button" id="cardroRecoveryShortcut" hidden>RECOVER WITH SEED PHRASE</button>
+        </div>
+        <div class="local-lock-meta"><span class="local-lock-dot"></span><span>DEVICE ACCESS CONTROL</span></div>
+        <p class="local-lock-note"> Keep your TAG NUMBER, SEED PHRASE and session credentials confidential at all times.</p>
+      </div>
+    </section>

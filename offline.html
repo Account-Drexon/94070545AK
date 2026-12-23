@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" id="cardro-desktop-viewport">
+
+<style id="cardro-force-desktop-layout">
+html.cardro-desktop-mode { min-width: 1280px !important; }
+body { min-width: 1280px !important; }
+</style>
+<meta name="theme-color" content="#050b18">
+<title>Cardro · Connection Required</title>
+<style>
+:root{color-scheme:dark;--bg:#050b18;--ink:#f2f7ff;--muted:#9aacc5;--blue:#58a6ff;--cyan:#59e2df;--amber:#ffbd70}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,main,main *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{-webkit-user-drag:none}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:26px 18px;background:radial-gradient(ellipse at 50% 42%,#10294a 0%,#09172b 35%,#050b18 75%)}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;background-image:linear-gradient(rgba(105,163,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(105,163,230,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+.ambient:before,.ambient:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(77,164,255,.11);border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 0 42px rgba(77,164,255,.018),0 0 0 84px rgba(77,164,255,.014),0 0 90px rgba(33,132,255,.09);animation:orbit 18s linear infinite}
+.ambient:after{width:580px;height:580px;border-style:dashed;opacity:.45;animation-direction:reverse;animation-duration:32s}
+main{position:relative;width:min(100%,470px);padding:clamp(27px,6vw,42px);border:1px solid rgba(133,184,244,.2);border-radius:30px;background:linear-gradient(145deg,rgba(18,39,67,.91),rgba(7,17,32,.96) 72%);box-shadow:0 32px 100px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.08);text-align:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both}
+main:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(99,184,255,.85),rgba(89,226,223,.55),transparent);filter:blur(.3px)}
+.brand{display:flex;justify-content:center;align-items:center;gap:11px;font-size:17px;font-weight:850;letter-spacing:.22em;color:#eaf4ff}.brand-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(99,174,255,.35);background:linear-gradient(145deg,rgba(53,137,239,.25),rgba(54,220,210,.08));box-shadow:0 0 22px rgba(52,145,255,.13)}.brand-mark svg{width:17px;height:17px}
+.eyebrow{margin:10px 0 0;color:#7894b7;font-size:9px;font-weight:750;letter-spacing:.24em;text-transform:uppercase}
+.signal{position:relative;width:112px;height:112px;margin:34px auto 25px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(38,117,204,.22),rgba(21,67,117,.09) 58%,transparent 70%)}
+.signal:before,.signal:after{content:"";position:absolute;inset:4px;border:1px solid rgba(91,169,255,.32);border-radius:50%;animation:pulse 2.8s ease-out infinite}.signal:after{inset:-8px;animation-delay:1.4s;border-color:rgba(89,226,223,.18)}
+.signal-core{width:76px;height:76px;display:grid;place-items:center;border-radius:24px;border:1px solid rgba(105,178,255,.34);background:linear-gradient(145deg,rgba(44,117,198,.32),rgba(9,27,50,.88));color:#8dcaff;box-shadow:0 12px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.09)}.signal-core svg{width:38px;height:38px;filter:drop-shadow(0 0 12px rgba(80,165,255,.45))}
+h1{margin:0;color:#f4f8ff;font-size:clamp(22px,5vw,27px);line-height:1.2;letter-spacing:-.045em;font-weight:780}.desc{max-width:345px;margin:13px auto 25px;color:var(--muted);font-size:13px;line-height:1.8}
+.status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;margin:0 0 16px;border:1px solid rgba(126,169,219,.16);border-radius:15px;background:rgba(2,11,24,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}.status-label{display:flex;align-items:center;gap:10px;color:#8da6c5;font-size:10px;font-weight:750;letter-spacing:.13em}.status-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(255,189,112,.1);color:var(--amber)}.status-icon svg{width:15px;height:15px}.status b{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:10px;letter-spacing:.15em}.status b:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;min-width:0;min-height:30px;margin:0 auto;padding:7px 11px;border:1px solid rgba(127,190,255,.48);border-radius:9px;background:linear-gradient(105deg,#2469c4,#1c579e 55%,#176b91);color:white;font:800 8px/1 system-ui,sans-serif;letter-spacing:.11em;cursor:pointer;box-shadow:0 4px 12px rgba(23,105,211,.18),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .12s ease,background-color .12s ease,box-shadow .12s ease;overflow:hidden;outline:none}button:before{content:none}button:hover,button:focus,button:focus-visible{filter:none;background:linear-gradient(105deg,#2469c4,#1c579e 55%,#176b91);box-shadow:0 4px 12px rgba(23,105,211,.18),inset 0 1px 0 rgba(255,255,255,.12);outline:none}button:active{transform:translateY(1px) scale(.97);box-shadow:inset 0 2px 5px rgba(0,0,0,.28)}button svg{width:11px;height:11px;flex:none}
+.foot{display:flex;justify-content:center;align-items:center;gap:8px;margin:23px 0 0;color:#66809f;font-size:9px;font-weight:700;letter-spacing:.17em}.foot span{width:4px;height:4px;border-radius:50%;background:#3f83c8;box-shadow:0 0 8px #3f83c8}
+@keyframes pulse{0%{transform:scale(.84);opacity:.8}100%{transform:scale(1.28);opacity:0}}@keyframes orbit{to{rotate:360deg}}@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:390px){body{padding:16px}main{border-radius:25px}.signal{margin:29px auto 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<main>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="86.0" height="54.0" viewBox="0 0 43.0 27.0">
+  <g>
+    <path d="M5,1L38.6667,1A4,4 0,0 1,42.6667 5L42.6667,22A4,4 0,0 1,38.6667 26L5,26A4,4 0,0 1,1 22L1,5A4,4 0,0 1,5 1z" fill="#1C1C1E" stroke="#C59A78" stroke-width="0.5" />
+    <path d="M14.995,13.74H16.33C17.64,13.74 18.635,13.49 19.315,12.99C19.995,12.49 20.335,11.75 20.335,10.77C20.335,10.34 20.265,9.945 20.125,9.585C19.985,9.225 19.76,8.91 19.45,8.64C19.14,8.37 18.74,8.165 18.25,8.025C17.76,7.875 17.175,7.8 16.495,7.8H11.665V8.19C12.195,8.21 12.54,8.295 12.7,8.445C12.87,8.585 12.955,8.91 12.955,9.42V16.38C12.955,16.89 12.87,17.22 12.7,17.37C12.54,17.51 12.195,17.59 11.665,17.61V18H16.375V17.61C15.805,17.59 15.43,17.51 15.25,17.37C15.08,17.22 14.995,16.89 14.995,16.38V13.74ZM14.995,8.97C14.995,8.78 15.055,8.64 15.175,8.55C15.295,8.45 15.515,8.4 15.835,8.4C16.535,8.4 17.11,8.59 17.56,8.97C18.01,9.35 18.235,9.87 18.235,10.53C18.235,11.38 17.98,12.03 17.47,12.48C16.97,12.92 16.145,13.14 14.995,13.14V8.97ZM24.1449,18V17.61C23.7649,17.6 23.4899,17.53 23.3199,17.4C23.1499,17.27 23.0649,17.03 23.0649,16.68V12.75C23.1849,12.57 23.3099,12.425 23.4399,12.315C23.5799,12.205 23.7149,12.15 23.8449,12.15C23.9549,12.15 24.0849,12.2 24.2349,12.3C24.2549,12.31 24.2799,12.33 24.3099,12.36C24.4099,12.43 24.5049,12.49 24.5949,12.54C24.6849,12.58 24.8099,12.6 24.9699,12.6C25.1999,12.6 25.3899,12.52 25.5399,12.36C25.6899,12.2 25.7649,12.005 25.7649,11.775C25.7649,11.505 25.6749,11.27 25.4949,11.07C25.3249,10.87 25.0799,10.77 24.7599,10.77C24.3799,10.77 24.0499,10.895 23.7699,11.145C23.4899,11.395 23.2649,11.7 23.0949,12.06H23.0649V10.995C23.0649,10.845 23.0399,10.77 22.9899,10.77C22.9599,10.77 22.8749,10.79 22.7349,10.83C22.5949,10.86 22.3949,10.905 22.1349,10.965C21.7449,11.065 21.4099,11.15 21.1299,11.22C20.8499,11.29 20.6149,11.34 20.4249,11.37V11.76C20.7649,11.76 20.9899,11.82 21.0999,11.94C21.2099,12.05 21.2649,12.285 21.2649,12.645V16.74C21.2649,17.04 21.2049,17.25 21.0849,17.37C20.9649,17.48 20.7449,17.56 20.4249,17.61V18H24.1449ZM32.685,14.475C32.685,13.945 32.605,13.455 32.445,13.005C32.285,12.545 32.05,12.15 31.74,11.82C31.44,11.48 31.08,11.22 30.66,11.04C30.25,10.86 29.795,10.77 29.295,10.77C28.795,10.77 28.335,10.865 27.915,11.055C27.505,11.235 27.15,11.49 26.85,11.82C26.55,12.15 26.315,12.545 26.145,13.005C25.985,13.455 25.905,13.945 25.905,14.475C25.905,15.005 25.985,15.5 26.145,15.96C26.315,16.41 26.55,16.8 26.85,17.13C27.15,17.46 27.505,17.72 27.915,17.91C28.335,18.09 28.795,18.18 29.295,18.18C29.795,18.18 30.25,18.09 30.66,17.91C31.08,17.72 31.44,17.46 31.74,17.13C32.04,16.8 32.27,16.41 32.43,15.96C32.6,15.5 32.685,15.005 32.685,14.475ZM30.795,14.475C30.795,15.565 30.675,16.355 30.435,16.845C30.205,17.335 29.825,17.58 29.295,17.58C28.765,17.58 28.38,17.335 28.14,16.845C27.91,16.355 27.795,15.565 27.795,14.475C27.795,13.385 27.91,12.595 28.14,12.105C28.38,11.615 28.765,11.37 29.295,11.37C29.825,11.37 30.205,11.615 30.435,12.105C30.675,12.595 30.795,13.385 30.795,14.475Z" fill="#B4B4B6" />
+  </g>
+</svg></span>ᴄᴀʀᴅʀ๏</div>
+  <p class="eyebrow">Network protection system</p>
+  <div class="signal" aria-hidden="true"><div class="signal-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.4 5.4 0 0 1 7 0M12 19h.01"/><path d="m3 3 18 18"/></svg></div></div>
+  <h1>NETWORK INTERRUPTED<br></h1>
+  <p class="desc">Active internet connection needed to continue securely. Check your mobile data or Wi-Fi connection, then try reconnecting.</p>
+  <div class="status" role="status" aria-live="polite"><div class="status-label"><span class="status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.4 5.4 0 0 1 7 0M12 19h.01"/></svg></span>NETWORK STATUS</div><b id="networkState">OFFLINE</b></div>
+  <button type="button" onclick="location.reload()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg>RETRY CONNECTION</button>
+  <p class="foot"><span></span> NETWORK PROTECTION <span></span></p>
+</main>
+<script>
+(function(){
+  const state=document.getElementById('networkState');
+  let checkInProgress=false;
+  function paint(online){
+    state.textContent=online?'ONLINE':'OFFLINE';
+    state.style.color=online?'#59e2b4':'#ffbd70';
+    state.setAttribute('aria-label',online?'Internet connection online':'Internet connection offline');
+  }
+  async function update(){
+    if(checkInProgress)return;
+    if(!navigator.onLine){paint(false);return;}
+    checkInProgress=true;
+    try{
+      if(location.protocol==='file:'){paint(true);}
+      else{
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),5000);
+        try{
+          const response=await fetch(location.href,{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:controller.signal});
+          paint(response.ok);
+        }finally{clearTimeout(timeout);}
+      }
+    }catch(error){paint(false);}
+    finally{checkInProgress=false;}
+  }
+  window.addEventListener('online',update);
+  window.addEventListener('offline',()=>paint(false));
+  update();
+  setInterval(update,15000);
+})();
+</script>
+<script id="cardro-disable-long-press-actions">
+(function(){
+  const stop=e=>{e.preventDefault();};
+  document.addEventListener('contextmenu',stop,{capture:true});
+  document.addEventListener('copy',stop,{capture:true});
+  document.addEventListener('cut',stop,{capture:true});
+  document.addEventListener('dragstart',stop,{capture:true});
+  document.addEventListener('selectstart',stop,{capture:true});
+})();
+</script>
+</body>
+</html>

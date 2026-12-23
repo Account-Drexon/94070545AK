@@ -1,0 +1,83 @@
+/* Cardro X Pro device authentication styles. Original design retained. */
+
+#cardroLocalLock{position:fixed;inset:0;width:100%;height:100%;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 18%,rgba(21,145,234,.18),transparent 42%),linear-gradient(145deg,#050a13,#080e19 55%,#03060c);color:#f4f8ff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
+#cardroLocalLock[hidden]{display:none!important}#cardroLocalLock *{box-sizing:border-box}#cardroLocalLock .local-lock-panel{--cardro-auth-scale:1;position:fixed;left:50%;top:50%;transform:translate3d(-50%,-50%,0) scale(var(--cardro-auth-scale));transform-origin:center center;flex:0 0 auto;width:min(430px,calc(100vw - 36px));height:auto;max-height:none;overflow:visible;overscroll-behavior:none;padding:25px 22px 20px;border:1px solid rgba(132,185,232,.2);border-radius:25px;background:linear-gradient(160deg,rgba(20,33,51,.97),rgba(8,15,26,.99));box-shadow:0 28px 90px #0009,inset 0 1px #ffffff10;backdrop-filter:blur(18px)}
+#cardroLocalLock .local-lock-brand{font-size:18px;font-weight:850;letter-spacing:1.1px;margin-bottom:15px}#cardroLocalLock .local-lock-brand span{color:#39a9ff}#cardroLocalLock .local-lock-seal{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid #39a9ff80;background:radial-gradient(circle,#2397ef2e,#0d233a33 65%);box-shadow:0 0 28px #1b8be226}#cardroLocalLock .local-lock-seal svg{width:36px;height:36px;color:#69c5ff}
+#cardroLocalLock h1{font-size:21px;letter-spacing:-.4px;margin:0 0 8px}#cardroLocalLock .local-lock-subtitle{font-size:12px;line-height:1.6;color:#aab9ca;margin:0 auto 15px;max-width:330px}
+#cardroLocalLock input{-webkit-text-size-adjust:100%;font-size:16px!important;width:100%;min-height:48px;border:1px solid #7daad34d;border-radius:12px;background:#030911;color:#f4f8ff;text-align:center;font:600 16px/1.4 system-ui;outline:none;margin:0 0 10px;padding:12px}#cardroLocalLock input:focus{border-color:#42aaff;box-shadow:0 0 0 3px #2d9df221}#cardroLocalLock input::placeholder{color:#718399}
+/* Six visible cells share one real password input, preserving the original verifier. */
+#cardroLocalLock .cardro-passcode-boxes{position:relative;width:100%;margin:2px 0 10px;touch-action:manipulation}
+#cardroLocalLock .cardro-passcode-boxes[hidden]{display:none!important}
+#cardroLocalLock .cardro-passcode-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}
+#cardroLocalLock .cardro-passcode-cell{height:52px;min-width:0;display:grid;place-items:center;border:1px solid #7daad34d;border-radius:11px;background:#030911;color:#f4f8ff;font:600 22px/1 system-ui;box-shadow:inset 0 1px #ffffff08}
+#cardroLocalLock .cardro-passcode-cell.filled:after{content:"";width:11px;height:11px;border-radius:50%;background:#eaf6ff;box-shadow:0 0 9px #42aaff80}
+#cardroLocalLock .cardro-passcode-boxes:focus-within .cardro-passcode-cell{border-color:#42aaff;box-shadow:0 0 0 1px #2d9df221}
+#cardroLocalLock #cardroPasscodeInput{font-size:16px!important;-webkit-text-size-adjust:100%;position:absolute;inset:0;width:100%;height:52px;min-height:52px;margin:0;padding:0;border:0;border-radius:11px;opacity:.015;font-size:16px;line-height:52px;letter-spacing:0;z-index:2;cursor:text;caret-color:transparent;}
+#cardroLocalLock #cardroPasscodeInput:focus{outline:none;box-shadow:none;border:0}
+
+#cardroLocalUnlock,#cardroLocalSecondary,#cardroBiometric{width:100%;min-height:48px;border:1px solid #53b1ffb0;border-radius:12px;background:linear-gradient(120deg,#1478c8,#15539b);color:white;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:7px}
+/* Compact passcode-unlock action: centered and shown only after all six digits are entered. */
+#cardroLocalUnlock{width:auto;min-width:0;min-height:32px;padding:0 20px;margin:8px auto 0;display:block;border-radius:9px;font-size:9px;letter-spacing:.8px;line-height:1;box-shadow:0 3px 12px #087bd52b}
+#cardroLocalUnlock[hidden]{display:none!important}
+#cardroLocalSecondary,#cardroBiometric{background:#101d2d;border-color:#5a76944d;color:#c5d6e9}#cardroLocalUnlock:disabled{opacity:.55;cursor:wait}
+#cardroAuthShortcuts{display:flex;flex-direction:column;gap:9px;width:100%}
+#cardroAuthShortcuts button[hidden]{display:none!important}
+#cardroAuthShortcuts.icon-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:7px}
+#cardroAuthShortcuts #cardroBiometric,#cardroAuthShortcuts #cardroLocalSecondary{box-sizing:border-box;width:100%;min-width:0;min-height:76px;margin:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-size:10px;line-height:1.25;letter-spacing:.75px;white-space:normal;text-align:center}
+#cardroAuthShortcuts #cardroBiometric:before,#cardroAuthShortcuts #cardroLocalSecondary:before{content:"";display:block;width:27px;height:27px;flex:0 0 27px;background-position:center;background-repeat:no-repeat;background-size:contain}
+#cardroAuthShortcuts #cardroBiometric:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%2369c5ff' stroke-width='2.1' stroke-linecap='round'%3E%3Cpath d='M16 19c0-5 3-8 8-8s8 3 8 8M11 20c0-8 5-13 13-13s13 5 13 13M19 20c0-3 2-5 5-5s5 2 5 5M24 21v7M16 24c0 9-2 13-5 17M32 24c0 9 2 13 5 17M21 29c0 6-1 9-3 12M27 29c0 6 1 9 3 12'/%3E%3C/svg%3E")}
+#cardroAuthShortcuts #cardroLocalSecondary:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%2369c5ff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 12L24 24L36 12L36 24L24 36' opacity='.85'/%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Ccircle cx='24' cy='12' r='3.2'/%3E%3Ccircle cx='36' cy='12' r='3.2'/%3E%3Ccircle cx='12' cy='24' r='3.2'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Ccircle cx='36' cy='24' r='3.2'/%3E%3Ccircle cx='12' cy='36' r='3.2'/%3E%3Ccircle cx='24' cy='36' r='3.2'/%3E%3Ccircle cx='36' cy='36' r='3.2'/%3E%3C/svg%3E")}
+#cardroAuthShortcuts.icon-mode #cardroBiometric,#cardroAuthShortcuts.icon-mode #cardroLocalSecondary{background:linear-gradient(155deg,#12253a,#0e1b2b);border:1px solid #5a76945c;color:#d4e4f5;box-shadow:inset 0 1px 0 #ffffff08;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+#cardroAuthShortcuts.icon-mode #cardroBiometric:active,#cardroAuthShortcuts.icon-mode #cardroLocalSecondary:active{transform:scale(.98)}
+@media(max-width:360px){#cardroAuthShortcuts.icon-mode{gap:7px}#cardroAuthShortcuts.icon-mode #cardroBiometric,#cardroAuthShortcuts.icon-mode #cardroLocalSecondary{font-size:9px;padding:10px 5px}}
+#cardroPatternArea{width:270px;height:270px;max-width:100%;margin:5px auto 13px;position:relative;touch-action:none;user-select:none}#cardroPatternSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#cardroPatternSvg polyline{fill:none;stroke:#43b5ff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #229eff)}#cardroPatternGrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}#cardroPatternGrid button{width:48px;height:48px;border-radius:50%;border:1px solid #5c8db7;background:radial-gradient(circle,#193b58,#0a1828 70%);box-shadow:0 0 0 5px #1b395226;pointer-events:none;display:grid;place-items:center;padding:0}#cardroPatternGrid button:after{content:"";width:10px;height:10px;border-radius:50%;background:#8db9da}#cardroPatternGrid button.selected{border-color:#52bcff;background:#0c72b5;box-shadow:0 0 0 6px #229eff30,0 0 20px #229eff80}#cardroPatternGrid button.selected:after{background:white;width:13px;height:13px}
+#cardroPhraseBox[hidden]{display:none!important}#cardroPhraseBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;padding:12px;border:1px solid #6686a333;border-radius:13px;background:#030911}#cardroPhraseBox span{padding:8px 4px;border-radius:7px;background:#13243a;color:#dceeff;font-size:11px;font-weight:700;overflow-wrap:anywhere}#cardroLocalLock .local-lock-note{color:#718399;font-size:10px;line-height:1.55;margin:12px auto 0;max-width:340px}#cardroLocalLock .local-lock-error{color:#ff9aa4;font-size:11px;min-height:18px;margin:7px 0}#cardroLocalLock .local-lock-meta{display:flex;justify-content:center;gap:8px;align-items:center;color:#8297ad;font-size:10px;margin:12px 0 0}#cardroLocalLock .local-lock-dot{width:6px;height:6px;border-radius:50%;background:#3bc99a;box-shadow:0 0 8px #3bc99a80}
+@media(max-height:650px){#cardroPatternArea{width:220px;height:220px}#cardroLocalLock .local-lock-panel{padding:18px}}
+
+
+/* Keep the authentication card anchored to the same layout-viewport point while the Android keyboard opens. Do not resize it to visualViewport changes. */
+#cardroLocalLock{overscroll-behavior:none;touch-action:pan-x pan-y;}
+#cardroLocalLock .local-lock-panel{will-change:transform;}
+#cardroLocalLock #cardroPasscodeInput{touch-action:manipulation;-webkit-appearance:none;appearance:none;}
+
+
+/* Passcode-only phone presentation: scale the authentication card itself,
+   without touching the document viewport or the underlying 1280px app. */
+#cardroLocalLock.cardro-passcode-phone-mode .local-lock-panel {
+  --cardro-auth-scale: 2.4;
+}
+#cardroLocalLock.cardro-passcode-phone-mode {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+}
+
+/* Dedicated recovery shortcut on the passcode screen; keep it within the existing card layout. */
+#cardroRecoveryShortcut{width:100%;min-height:42px;border:1px solid #5a76944d;border-radius:12px;background:#101d2d;color:#c5d6e9;font-size:10px;font-weight:800;letter-spacing:.8px;cursor:pointer;margin-top:0}
+#cardroRecoveryShortcut[hidden]{display:none!important}
+
+/* Give the recovery dialog more usable room without changing the page viewport or other authentication screens. */
+#cardroLocalLock.cardro-recovery-mode .local-lock-panel{
+  width:min(520px,calc(100vw - 24px));
+  padding:30px 28px 26px;
+}
+#cardroLocalLock.cardro-recovery-mode #cardroPhraseRecovery{
+  width:100%;
+  min-height:58px;
+  padding:14px 16px;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#cardroLocalLock.cardro-recovery-mode .local-lock-subtitle,
+#cardroLocalLock.cardro-recovery-mode #cardroLocalLockStatus{
+  max-width:440px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.6;
+}
+@media(max-width:560px){
+  #cardroLocalLock.cardro-recovery-mode .local-lock-panel{
+    width:calc(100vw - 20px);
+    padding:24px 16px 20px;
+  }
+}
